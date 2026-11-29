@@ -5,6 +5,7 @@ using UnityEngine;
 public class RegionManager : MonoBehaviour
 {
     private readonly Dictionary<Vector2Int, Region> regions = new();
+    public int RegionCount => regions.Count;
     public event Action<Region> RegionRegistered;
 
     public bool RegisterRegion(Region region)
