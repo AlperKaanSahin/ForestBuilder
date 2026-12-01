@@ -2,68 +2,156 @@
 
 Forest Builder is a 3D mobile incremental game currently being developed with Unity and C#.
 
-The player gathers resources, sells them, improves their abilities, and gradually progresses through the world. The goal is to build this core loop into a larger game with new regions, resources, automation, and production systems.
+Players harvest resources, collect and sell them, upgrade their abilities, and unlock new opportunities as they progress through an expanding world.
 
-This is an active project that I am building both as a game I intend to release and as a way to improve my Unity, C#, and game development skills by working on a complete project rather than isolated prototypes.
+The project focuses on building a complete gameplay experience with resource gathering, procedural world generation, progression systems, and eventually automation and production mechanics.
+
+This is an active personal project that I intend to release on mobile platforms. It also serves as an opportunity to improve my Unity, C#, software architecture, and game development skills by building a complete game rather than isolated prototypes.
 
 ## Gameplay
 
-The current gameplay loop is:
+The core gameplay loop is:
 
 **Harvest → Collect → Sell → Upgrade → Progress**
 
-At the current stage, the player can:
+The current game supports:
 
-- Harvest trees and rocks
-- Collect Wood and Stone
-- Carry multiple resource types with limited inventory capacity
-- Sell collected resources for coins
-- Unlock Stone as a new resource
-- Upgrade Carry Capacity
-- Upgrade Harvest Power
-- Upgrade Movement Speed
+- Harvesting trees, rocks, and mineral deposits
+- Collecting six resource types: Wood, Stone, Copper, Iron, Gold, and Crystal
+- Resource-specific pickup models with randomized visual variations
+- Carrying multiple resource types with limited inventory capacity
+- Visualizing collected resources as a stack on the player's back
+- Selling collected resources for coins
+- Unlocking resources through progression
+- Upgrading Carry Capacity, Harvest Power, and Movement Speed
 
-Upgrades have their own costs, level limits, and progression indicators.
+Each upgrade has configurable costs, level limits, and progression indicators.
+
+## Resources and Procedural Visuals
+
+The resource system uses a shared architecture to support different resource types without requiring separate implementations of every gameplay mechanic.
+
+The current resources are:
+
+- **Wood** — harvested from trees
+- **Stone** — collected from rocks
+- **Copper** — obtained from copper deposits
+- **Iron** — obtained from iron deposits
+- **Gold** — obtained from gold deposits
+- **Crystal** — obtained from crystal deposits
+
+Resources use ScriptableObject definitions for their configuration, including resource values and carrying visuals.
+
+### Procedural Mesh Generation
+
+Resource visuals are generated using custom C# mesh builders.
+
+The current implementation includes:
+
+- Procedural mesh generation for resource nodes and pickups
+- Five baked pickup mesh variants per resource type
+- 30 baked pickup mesh variants across six resources
+- Randomized visual selection for resource pieces
+- Resource-specific materials and low-poly geometry
+- Editor tools for baking generated meshes into reusable Unity assets
+
+Baking meshes allows the game to use reusable assets instead of generating every visual at runtime.
+
+### Carry Visuals
+
+Collected resources are displayed on the player's back using a stacking system.
+
+Each resource can define its own carry prefab, rotation, and position offset. This allows different shapes, such as logs, rocks, and crystals, to be positioned independently while using the same stacking logic.
+
+Ground pickups and carried resources use separate visual prefabs, allowing their appearances and orientations to differ without changing the underlying resource data.
 
 ## World Generation
 
-The starting area uses a procedural region system instead of relying entirely on manually placed resources.
+Forest Builder uses a procedural region generation system instead of relying entirely on manually placed resources.
 
-A region defines the playable area and contains both reserved gameplay spaces and generated resource clusters. The generator attempts to find valid positions for each cluster while keeping them inside the region and preventing overlap with reserved areas or other clusters.
+The world is divided into hexagonal regions. Each region contains reserved gameplay spaces and procedurally placed resource clusters.
 
-The current system supports:
+The generator searches for valid cluster positions while respecting region boundaries and avoiding overlaps with reserved areas and other clusters.
+
+### Biome System
+
+The world generation system has been expanded to support multiple biome configurations.
+
+The current biome assets include:
+
+- Forest
+- Rocky
+- Desert
+- Crystal Caverns
+
+Biome definitions allow regions to use different terrain materials and resource cluster configurations.
+
+The current world generation features include:
 
 - Hexagonal region boundaries
-- Forest and rock clusters
-- Configurable cluster counts
+- Biome-specific ground materials
+- Configurable resource cluster types and counts
+- Procedural resource placement
 - Reserved gameplay areas
 - Cluster overlap prevention
-- Procedural resource placement
+- Region generation settings
+- Support for multiple resource types within the world
 
-The same system is intended to support additional regions and resource types later in development.
+The system is designed to be extended with additional environments, resources, and region progression mechanics.
 
 ## Architecture
 
-As the project grows, I am trying to keep gameplay systems independent enough to be extended without rewriting existing features for every new resource or upgrade.
+As the project grows, I am working to keep gameplay systems modular and maintainable.
+
+The goal is to introduce abstractions where they provide practical benefits, while avoiding unnecessary complexity.
 
 Some of the current systems include:
 
-- `ResourceDefinition` — ScriptableObject containing resource configuration
-- `ResourceNode` — shared behaviour for harvestable resource nodes
-- `ResourceDropper` — handles resource drops when a node is depleted
-- `PlayerInventory` — manages carried resources and inventory capacity
-- `ResourceUnlockSystem` — controls progression-based resource access
-- `ResourceCluster` — represents a resource area inside a region
-- `RegionGenerator` — places resource clusters within a region
-- `RepeatableUpgrade` — base implementation for multi-level player upgrades
+### Resources
 
-The architecture is still evolving as new gameplay requirements are introduced. Part of the purpose of the project is learning where abstraction is useful in an actual game project and where keeping a system simple is the better choice.
+- `ResourceDefinition` — ScriptableObject containing resource configuration, values, and carry visual settings
+- `ResourceNode` — shared behaviour for harvestable resource nodes
+- `ResourceDropper` — spawns resource pieces when a node is depleted
+- `ResourcePiece` — represents collectible resource drops
+- `MineralSpawner` — handles mineral resource spawning
+- `ResourceUnlockSystem` — controls progression-based resource access
+
+### Visuals
+
+- `ResourcePieceVisualDefinition` — stores visual variants for resource pickups
+- `RandomPieceVisualSelector` — selects randomized resource visuals
+- `ResourcePieceMeshFactory` — provides procedural pickup mesh generation
+- `CarryStackVisual` — manages the visual stack of collected resources
+- Custom mesh builders — generate low-poly geometry for different resource shapes
+- Editor mesh bakers — save generated meshes as reusable assets
+
+### World Generation
+
+- `BiomeDefinition` — defines biome-specific generation configuration
+- `ResourceCluster` — represents a resource area inside a region
+- `RegionGenerator` — coordinates procedural region generation
+- `RegionCandidateGenerator` — generates candidate positions for region content
+- `RegionFactory` — creates region instances
+- `HexGround` — handles hexagonal ground representation
+
+### Player and Progression
+
+- `PlayerInventory` — manages collected resources and carrying capacity
+- `RepeatableUpgrade` — base implementation for multi-level upgrades
+- Player movement and mobile joystick controls
+- Resource selling and coin economy
+- Developer tools for testing resource unlocks and gameplay systems
+
+The architecture continues to evolve as new gameplay requirements are introduced. One of the main goals of this project is learning how to apply maintainable software design principles in an actual game development workflow.
 
 ## Tech Stack
 
 - Unity 6
 - C#
 - Universal Render Pipeline (URP)
+- ScriptableObjects
+- Procedural Mesh Generation
+- Unity Physics
 - TextMesh Pro
 - Git
 - GitHub
@@ -78,37 +166,41 @@ Development and testing currently focus on Android. iOS support is planned using
 
 ## Development Status
 
-Forest Builder is currently under active development and is not yet a finished game.
+Forest Builder is under active development and is not yet a finished game.
 
-The main systems implemented so far are:
+### Implemented
 
 - Player movement and mobile controls
 - Resource harvesting and collection
-- Inventory and carrying
+- Six resource types
+- Resource drops and randomized pickup visuals
+- Procedural mesh generation and editor mesh baking
+- Resource-specific carrying visuals
+- Inventory and carrying capacity
 - Resource selling and coin economy
 - Resource unlocking
-- Procedural resource regions
+- Hexagonal procedural regions
+- Multiple biome configurations
+- Resource cluster placement
 - Player upgrade progression
+- Developer tools for gameplay testing
 
 ### Planned
 
-The current development direction includes:
-
 - Region expansion and progression
-- Additional resources
-- New regions and environments
+- Additional resource types and environments
 - Workers and automation
-- Production systems
-- Save/load
+- Production and crafting systems
+- Save/load system
 - Visual changes for selected upgrade levels
 - Improved UI and gameplay feedback
 - Sound and visual effects
 - Mobile performance profiling and optimization
 - Android release preparation
-- iOS support
+- iOS testing and support
 
-These plans may change as the game develops and the core gameplay is tested.
+The development roadmap may change as the gameplay is tested and new requirements emerge.
 
 ## Screenshots
 
-Gameplay screenshots and video will be added as the visual side of the project develops further.
+Gameplay screenshots and videos will be added as the visual side of the project develops further.
