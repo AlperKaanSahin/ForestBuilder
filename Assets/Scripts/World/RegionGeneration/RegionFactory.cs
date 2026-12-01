@@ -52,6 +52,18 @@ public class RegionFactory : MonoBehaviour
 
         InitializeSystems(newRegion);
 
+        newRegion.Initialize(coordinates, data);
+
+        HexGround ground =
+            newRegion.GetComponentInChildren<HexGround>(true);
+
+        if (ground != null)
+        {
+            ground.ApplyBiomeMaterial(data.Biome);
+        }
+
+        InitializeSystems(newRegion);
+
         if (!regionManager.RegisterRegion(newRegion))
         {
             Destroy(newRegion.gameObject);

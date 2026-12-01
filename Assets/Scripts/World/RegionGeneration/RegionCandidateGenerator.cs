@@ -23,18 +23,25 @@ public class RegionCandidateGenerator : MonoBehaviour
 
         foreach (BiomeDefinition biome in settings.Biomes)
         {
-            if (biome != null && !availableBiomes.Contains(biome))
+            if (biome != null &&
+                biome.SelectionWeight > 0f &&
+                !availableBiomes.Contains(biome))
+            {
                 availableBiomes.Add(biome);
+            }
         }
 
         int count = Mathf.Min(candidateCount, availableBiomes.Count);
 
         for (int i = 0; i < count; i++)
         {
-            int biomeIndex = random.Next(availableBiomes.Count);
+            BiomeDefinition selectedBiome =
+                SelectWeightedBiome(availableBiomes, random);
 
-            BiomeDefinition selectedBiome = availableBiomes[biomeIndex];
-            availableBiomes.RemoveAt(biomeIndex);
+            if (selectedBiome == null)
+                break;
+
+            availableBiomes.Remove(selectedBiome);
 
             List<RegionFeatureDefinition> features =
                 SelectFeatures(tier, random);
@@ -51,6 +58,36 @@ public class RegionCandidateGenerator : MonoBehaviour
 
         return candidates;
     }
+
+    private BiomeDefinition SelectWeightedBiome(
+    List<BiomeDefinition> biomes,
+    System.Random random)
+    {
+        float totalWeight = 0f;
+
+        foreach (BiomeDefinition biome in biomes)
+            totalWeight += Mathf.Max(0f, biome.SelectionWeight);
+
+        if (totalWeight <= 0f)
+            return null;
+
+        double roll = random.NextDouble() * totalWeight;
+
+        foreach (BiomeDefinition biome in biomes)
+        {
+            float weight = Mathf.Max(0f, biome.SelectionWeight);
+
+            if (weight <= 0f)
+                continue;
+
+            roll -= weight;
+
+            if (roll < 0)
+                return biome;
+        }
+
+        return null;
+    }   
 
     private List<RegionFeatureDefinition> SelectFeatures(
         int tier,
@@ -101,7 +138,12 @@ public class RegionCandidateGenerator : MonoBehaviour
     [ContextMenu("Test Candidate Generation")]
     private void TestCandidates()
     {
-        List<RegionData> candidates = GenerateCandidates(1, 12345);
+        int testSeed = UnityEngine.Random.Range(1, int.MaxValue);
+
+        List<RegionData> candidates =
+            GenerateCandidates(1, testSeed);
+
+        Debug.Log($"Test Seed: {testSeed}");
 
         foreach (RegionData candidate in candidates)
         {

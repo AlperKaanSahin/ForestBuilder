@@ -15,6 +15,17 @@ public class ResourceDefinition : ScriptableObject
     [Header("Visual")]
     [SerializeField] private GameObject stackVisualPrefab;
 
+    [Header("Carry Visual Settings")]
+    [SerializeField]
+    private Vector3 carryRotation = Vector3.zero;
+
+    public Vector3 CarryRotation => carryRotation;
+
+    [SerializeField]
+    private Vector3 carryPositionOffset = Vector3.zero;
+
+    public Vector3 CarryPositionOffset => carryPositionOffset;
+
     public string DisplayName => displayName;
     public int BaseSellValue => baseSellValue;
     public GameObject StackVisualPrefab => stackVisualPrefab;

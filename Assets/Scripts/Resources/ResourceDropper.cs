@@ -38,6 +38,15 @@ public class ResourceDropper : MonoBehaviour
 
     private void DropResource()
     {
+        if (resourcePiecePrefab == null)
+        {
+            Debug.LogWarning(
+                $"Resource piece prefab is missing on {gameObject.name}.",
+                this
+            );
+            return;
+        }
+
         for (int i = 0; i < dropCount; i++)
         {
             Vector2 randomOffset =
