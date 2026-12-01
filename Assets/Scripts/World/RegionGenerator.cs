@@ -6,9 +6,6 @@ public class RegionGenerator : MonoBehaviour
     [Header("References")]
     [SerializeField] private Region region;
 
-    [Header("Cluster Generation")]
-    [SerializeField] private Transform clusterParent;
-
 
     [Header("Placement Rules")]
     [SerializeField] private ReservedArea[] reservedAreas;
@@ -16,12 +13,13 @@ public class RegionGenerator : MonoBehaviour
     [SerializeField] private int maxPlacementAttempts = 50;
 
     [Header("Cluster Generation")]
+    [SerializeField] private Transform clusterParent;
 
-    private readonly List<ResourceCluster> placedClusters =
-    new List<ResourceCluster>();
+    private readonly List<ResourceCluster> placedClusters = new();
 
     public void Generate()
     {
+        placedClusters.Clear();
         GenerateClusters();
     }
 

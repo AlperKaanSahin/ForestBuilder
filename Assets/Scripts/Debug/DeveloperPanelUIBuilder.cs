@@ -95,6 +95,7 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
             developerPanel.CapacityMax
         );
 
+
         // Progression
         CreateSectionTitle("PROGRESSION");
 
@@ -105,6 +106,13 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
 
         CreateButton(progressionRow, "+5 REROLLS", 235,
             developerPanel.AddRerolls);
+
+        // Unlock every resource for testing
+        RectTransform unlockRow = CreateRow("UnlockResourcesRow");
+
+        CreateButton(unlockRow, "UNLOCK ALL RESOURCES", 300,
+            developerPanel.UnlockAllResources);
+
 
         // Testing
         CreateSectionTitle("TESTING");

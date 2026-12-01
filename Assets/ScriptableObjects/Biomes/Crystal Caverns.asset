@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dd693014f7fbc74aa69ee3b0cf45af0, type: 3}
+  m_Name: Crystal Caverns
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeDefinition
+  displayName: Crystal
+  clusterDefinitions:
+  - prefab: {fileID: 5086671262748485652, guid: eb8e516906e7fac469dab8f2d10fbd18, type: 3}
+    minCount: 1
+    maxCount: 3
+  - prefab: {fileID: 5086671262748485652, guid: 698daa510f0b1aa439ce592cd8a16581, type: 3}
+    minCount: 2
+    maxCount: 3
+  - prefab: {fileID: 5086671262748485652, guid: 34278b531c315b94c95347e9f2109f56, type: 3}
+    minCount: 1
+    maxCount: 3
+  groundMaterial: {fileID: 2100000, guid: e28526cd17558e04db4e64f5d280b024, type: 2}
+  selectionWeight: 1

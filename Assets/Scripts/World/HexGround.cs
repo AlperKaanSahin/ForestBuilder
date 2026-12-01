@@ -73,4 +73,22 @@ public class HexGround : MonoBehaviour
         meshFilter.sharedMesh = mesh;
         meshCollider.sharedMesh = mesh;
     }
+    public void ApplyBiomeMaterial(BiomeDefinition biome)
+    {
+        if (biome == null || biome.GroundMaterial == null)
+        {
+            Debug.LogWarning(
+                "HexGround: Biome or ground material is missing.",
+                this
+            );
+            return;
+        }
+
+        MeshRenderer groundRenderer = GetComponent<MeshRenderer>();
+
+        if (groundRenderer == null)
+            return;
+
+        groundRenderer.sharedMaterial = biome.GroundMaterial;
+    }
 }

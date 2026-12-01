@@ -1118,12 +1118,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RegionGenerator
   region: {fileID: 3590585378147727059}
-  clusterParent: {fileID: 2144724647198811853}
   reservedAreas:
   - {fileID: 1055893103979617760}
   - {fileID: 2063144533078543864}
   - {fileID: 993840959871234609}
   maxPlacementAttempts: 50
+  clusterParent: {fileID: 2144724647198811853}
 --- !u!1 &4990287182428633764
 GameObject:
   m_ObjectHideFlags: 0

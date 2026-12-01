@@ -24,6 +24,10 @@ public class DeveloperPanel : MonoBehaviour
     [SerializeField] private ResourceUnlockSystem resourceUnlockSystem;
     [SerializeField] private ResourceDefinition stoneResource;
 
+    [Header("Developer Resource Unlocks")]
+    [SerializeField]
+    private ResourceDefinition[] allResources;
+
     public PlayerCurrency Currency => playerCurrency;
 
     public RepeatableUpgrade MovementSpeedUpgrade => movementSpeedUpgrade;
@@ -161,6 +165,46 @@ public class DeveloperPanel : MonoBehaviour
             Debug.Log("Stone unlocked through Developer Panel.");
         }
     }
+
+    public void UnlockAllResources()
+    {
+        if (resourceUnlockSystem == null)
+        {
+            Debug.LogWarning(
+                "ResourceUnlockSystem reference is missing."
+            );
+            return;
+        }
+
+        if (allResources == null || allResources.Length == 0)
+        {
+            Debug.LogWarning(
+                "No resources assigned to Developer Panel."
+            );
+            return;
+        }
+
+        int unlockedCount = 0;
+
+        foreach (ResourceDefinition resource in allResources)
+        {
+            if (resource == null)
+                continue;
+
+            if (resourceUnlockSystem.IsUnlocked(resource))
+                continue;
+
+            if (resourceUnlockSystem.Unlock(resource))
+            {
+                unlockedCount++;
+            }
+        }
+
+        Debug.Log(
+            $"Developer Panel: {unlockedCount} resources unlocked."
+        );
+    }
+
 
 #endif
 }

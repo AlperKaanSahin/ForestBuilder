@@ -15,8 +15,16 @@ MonoBehaviour:
   displayName: Rocky
   clusterDefinitions:
   - prefab: {fileID: 729669830499964064, guid: 2d8c3a69ed19ab44c9403b7cdf108d93, type: 3}
+    minCount: 0
+    maxCount: 1
+  - prefab: {fileID: 5086671262748485652, guid: eb8e516906e7fac469dab8f2d10fbd18, type: 3}
+    minCount: 3
+    maxCount: 4
+  - prefab: {fileID: 5086671262748485652, guid: 1c8c6a4336719fb4981f74bf52d9e759, type: 3}
+    minCount: 1
+    maxCount: 3
+  - prefab: {fileID: 5086671262748485652, guid: 698daa510f0b1aa439ce592cd8a16581, type: 3}
     minCount: 1
     maxCount: 2
-  - prefab: {fileID: 5086671262748485652, guid: eb8e516906e7fac469dab8f2d10fbd18, type: 3}
-    minCount: 4
-    maxCount: 5
+  groundMaterial: {fileID: 2100000, guid: 1a4e8d0204071c04186e844d67ffe38c, type: 2}
+  selectionWeight: 1
