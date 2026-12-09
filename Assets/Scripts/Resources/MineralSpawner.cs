@@ -6,6 +6,7 @@ public class MineralSpawner : MonoBehaviour
 {
     [Header("Resource")]
     [SerializeField] private RockResource rockPrefab;
+    public ResourceDefinition Resource => rockPrefab != null ? rockPrefab.Resource : null;
 
     [SerializeField, Min(1)]
     private int rockCount = 5;

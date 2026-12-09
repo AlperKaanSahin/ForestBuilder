@@ -6,6 +6,13 @@ public class ResourcePickup : MonoBehaviour
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private CarryStackVisual carryStackVisual;
 
+    public float PickupRadius => pickupRadius;
+
+    public void IncreaseRadius(float amount)
+    {
+        pickupRadius += Mathf.Max(0f, amount);
+    }
+
     private void Update()
     {
         Collider[] colliders = Physics.OverlapSphere(

@@ -28,6 +28,7 @@ public class SellZone : MonoBehaviour
 
     private Coroutine transferCoroutine;
     private Coroutine sellCoroutine;
+    private float SaleSpeedMultiplier => resourceValueCalculator.SaleSpeedMultiplier;
 
     private void Awake()
     {
@@ -69,25 +70,15 @@ public class SellZone : MonoBehaviour
         else if (!isInside && playerInside)
         {
             playerInside = false;
-            StopTransfer();
         }
     }
 
     private void StartTransfer()
     {
-        if (transferCoroutine != null)
+        if (transferCoroutine != null || carryStackVisual.Count == 0)
             return;
 
         transferCoroutine = StartCoroutine(TransferResources());
-    }
-
-    private void StopTransfer()
-    {
-        if (transferCoroutine == null)
-            return;
-
-        StopCoroutine(transferCoroutine);
-        transferCoroutine = null;
     }
 
     private IEnumerator TransferResources()
@@ -105,16 +96,11 @@ public class SellZone : MonoBehaviour
                     1))
             {
                 if (carryItem.Visual != null)
-                {
-                    yield return StartCoroutine(
-                        MoveResourceToSellStack(
-                            carryItem.Visual
-                        )
-                    );
-                }
+                    yield return MoveResourceToSellStack(carryItem.Visual);
 
                 sellStackVisual.AddResource(
-                    carryItem.Resource
+                    carryItem.Resource,
+                    carryItem.Visual
                 );
 
                 StartSelling();
@@ -131,7 +117,7 @@ public class SellZone : MonoBehaviour
             }
 
             yield return new WaitForSeconds(
-                transferInterval
+                transferInterval / SaleSpeedMultiplier
             );
         }
 
@@ -144,35 +130,27 @@ public class SellZone : MonoBehaviour
         Vector3 startPosition =
             resourceVisual.transform.position;
 
-        Vector3 targetPosition =
-            sellStackVisual.transform.position;
-
         Quaternion startRotation =
             resourceVisual.transform.rotation;
 
-        Quaternion targetRotation =
-            Quaternion.Euler(90f, 0f, 0f);
-
-        resourceVisual.transform.SetParent(null);
+        resourceVisual.transform.SetParent(sellStackVisual.transform, true);
 
         float elapsedTime = 0f;
 
-        while (elapsedTime < transferDuration)
+        float duration = transferDuration / SaleSpeedMultiplier;
+        while (elapsedTime < duration)
         {
             elapsedTime += Time.deltaTime;
 
             float t = Mathf.Clamp01(
-                elapsedTime / transferDuration
+                elapsedTime / duration
             );
 
             t = Mathf.SmoothStep(0f, 1f, t);
 
-            resourceVisual.transform.position =
-                Vector3.Lerp(
-                    startPosition,
-                    targetPosition,
-                    t
-                );
+            sellStackVisual.GetNextPlacement(out Vector3 targetPosition, out Quaternion targetRotation);
+            Vector3 lift = Vector3.up * (Mathf.Sin(t * Mathf.PI) * 0.45f);
+            resourceVisual.transform.position = Vector3.Lerp(startPosition, targetPosition, t) + lift;
 
             resourceVisual.transform.rotation =
                 Quaternion.Slerp(
@@ -183,8 +161,6 @@ public class SellZone : MonoBehaviour
 
             yield return null;
         }
-
-        Destroy(resourceVisual);
     }
 
     private void StartSelling()
@@ -205,7 +181,7 @@ public class SellZone : MonoBehaviour
         while (sellStackVisual.Count > 0)
         {
             yield return new WaitForSeconds(
-                currentSellInterval
+                currentSellInterval / SaleSpeedMultiplier
             );
 
             SellStackItem sellItem =
@@ -229,13 +205,14 @@ public class SellZone : MonoBehaviour
             {
                 yield return StartCoroutine(
                     sellCoinEffect.PlayCoinEffect(
-                        coinStartPosition
+                        coinStartPosition,
+                        SaleSpeedMultiplier
                     )
                 );
             }
 
             int sellValue =
-                resourceValueCalculator.GetSellValue(
+                resourceValueCalculator.CalculateSalePayout(
                     sellItem.Resource
                 );
 

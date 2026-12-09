@@ -11,7 +11,7 @@ public class SellCoinEffect : MonoBehaviour
     [SerializeField] private float flyDuration = 0.3f;
     [SerializeField] private float arcHeight = 1f;
 
-    public IEnumerator PlayCoinEffect(Vector3 startPosition)
+    public IEnumerator PlayCoinEffect(Vector3 startPosition, float speedMultiplier = 1f)
     {
         GameObject coin = Instantiate(
             coinVisualPrefab,
@@ -23,12 +23,13 @@ public class SellCoinEffect : MonoBehaviour
 
         float elapsedTime = 0f;
 
-        while (elapsedTime < flyDuration)
+        float duration = flyDuration / Mathf.Max(1f, speedMultiplier);
+        while (elapsedTime < duration)
         {
             elapsedTime += Time.deltaTime;
 
             float t = Mathf.Clamp01(
-                elapsedTime / flyDuration
+                elapsedTime / duration
             );
 
             float smoothT = Mathf.SmoothStep(0f, 1f, t);

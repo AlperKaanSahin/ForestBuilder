@@ -24,4 +24,13 @@ MonoBehaviour:
     minCount: 1
     maxCount: 3
   groundMaterial: {fileID: 2100000, guid: e28526cd17558e04db4e64f5d280b024, type: 2}
+  decorations:
+  - prefab: {fileID: 2451551339888640184, guid: 4b437df3df0b44f4f8435cb12c12940c, type: 3}
+    count: 10
+    scale: 0.25
+  - prefab: {fileID: 1576488453971893466, guid: a778b631c6253a04899cb31bad047c81, type: 3}
+    count: 6
+    scale: 0.55
+  decorationPatchCount: 4
+  decorationPatchRadius: 2.8
   selectionWeight: 1

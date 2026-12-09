@@ -29,6 +29,10 @@ public class StartingRegionInitializer : MonoBehaviour
             data
         );
 
+        HexGround ground = region.GetComponentInChildren<HexGround>(true);
+        if (ground != null)
+            ground.ApplyBiomeMaterial(biome);
+
         if (!regionManager.RegisterRegion(region))
         {
             Debug.LogError("Starting region registration failed.");

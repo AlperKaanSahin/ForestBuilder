@@ -14,9 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BiomeDefinition
   displayName: Rocky
   clusterDefinitions:
-  - prefab: {fileID: 729669830499964064, guid: 2d8c3a69ed19ab44c9403b7cdf108d93, type: 3}
-    minCount: 0
-    maxCount: 1
   - prefab: {fileID: 5086671262748485652, guid: eb8e516906e7fac469dab8f2d10fbd18, type: 3}
     minCount: 3
     maxCount: 4
@@ -27,4 +24,22 @@ MonoBehaviour:
     minCount: 1
     maxCount: 2
   groundMaterial: {fileID: 2100000, guid: 1a4e8d0204071c04186e844d67ffe38c, type: 2}
+  decorations:
+  - prefab: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
+    count: 10
+    scale: 0.8
+  - prefab: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
+    count: 5
+    scale: 1.2
+  - prefab: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
+    count: 4
+    scale: 0.42
+  - prefab: {fileID: 1576488453971893466, guid: a778b631c6253a04899cb31bad047c81, type: 3}
+    count: 7
+    scale: 0.75
+  - prefab: {fileID: 4836299451143512438, guid: 92eff41e1f7814e49a962636ca8a67a2, type: 3}
+    count: 6
+    scale: 0.65
+  decorationPatchCount: 5
+  decorationPatchRadius: 3.5
   selectionWeight: 1

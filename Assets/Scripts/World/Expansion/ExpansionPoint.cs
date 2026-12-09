@@ -18,6 +18,21 @@ public class ExpansionPoint : MonoBehaviour
         ownerRegion = region;
         regionManager = manager;
 
+        if (platformVisual != null)
+        {
+            Vector3 outward = HexGridUtility.CoordinatesToWorldPosition(
+                GetTargetCoordinates(), ownerRegion.Radius) - ownerRegion.Center;
+            outward.y = 0f;
+            if (outward.sqrMagnitude > 0.001f)
+            {
+                outward.Normalize();
+                Vector3 besidePath = Vector3.Cross(Vector3.up, outward) * 0.8f;
+                platformVisual.transform.SetPositionAndRotation(
+                    transform.position - outward * 1.1f + besidePath,
+                    Quaternion.LookRotation(-outward));
+            }
+        }
+
         regionManager.RegionRegistered += OnRegionRegistered;
 
         RefreshAvailability();
