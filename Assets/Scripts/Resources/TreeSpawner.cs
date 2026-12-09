@@ -4,6 +4,7 @@ public class TreeSpawner : MonoBehaviour
 {
     [Header("Tree")]
     [SerializeField] private TreeResource treePrefab;
+    public ResourceDefinition Resource => treePrefab != null ? treePrefab.Resource : null;
     [SerializeField] private int treeCount = 15;
 
     [Header("Spawn Area")]

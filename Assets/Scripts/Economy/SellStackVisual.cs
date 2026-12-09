@@ -4,8 +4,8 @@ using UnityEngine;
 public class SellStackVisual : MonoBehaviour
 {
     [Header("Stack Layout")]
-    [SerializeField] private int maxColumns = 10;
-    [SerializeField] private int maxRows = 10;
+    [SerializeField, Min(1)] private int maxColumns = 4;
+    [SerializeField, Min(1)] private int maxRows = 3;
 
     [SerializeField] private float horizontalSpacing = 0.6f;
     [SerializeField] private float depthSpacing = 0.5f;
@@ -16,28 +16,27 @@ public class SellStackVisual : MonoBehaviour
 
     public int Count => items.Count;
 
-    public SellStackItem AddResource(ResourceDefinition resource)
+    public SellStackItem AddResource(ResourceDefinition resource, GameObject visual)
     {
-        if (resource == null || resource.StackVisualPrefab == null)
+        if (resource == null)
             return null;
 
-        GameObject visual = Instantiate(
-            resource.StackVisualPrefab,
-            transform
-        );
+        if (visual == null)
+        {
+            if (resource.StackVisualPrefab == null)
+                return null;
 
-        visual.transform.localRotation = Quaternion.Euler(
-            90f,
-            0f,
-            0f
-        );
+            visual = Instantiate(resource.StackVisualPrefab, transform);
+        }
+
+        GetNextPlacement(out Vector3 position, out Quaternion rotation);
+        visual.transform.SetParent(transform, true);
+        visual.transform.SetPositionAndRotation(position, rotation);
 
         SellStackItem item =
             new SellStackItem(resource, visual);
 
         items.Add(item);
-
-        RefreshLayout();
 
         return item;
     }
@@ -52,54 +51,34 @@ public class SellStackVisual : MonoBehaviour
         SellStackItem item = items[lastIndex];
         items.RemoveAt(lastIndex);
 
-        RefreshLayout();
-
         return item;
     }
 
-    private void RefreshLayout()
+    public void GetNextPlacement(out Vector3 position, out Quaternion rotation)
     {
-        int totalItems = items.Count;
+        int columns = Mathf.Max(1, maxColumns);
+        int rows = Mathf.Max(1, maxRows);
+        int layerSize = columns * rows;
+        int layer = items.Count / layerSize;
+        int slot = items.Count % layerSize;
+        int column = CenterOutIndex(slot % columns, columns);
+        int row = CenterOutIndex(slot / columns, rows);
+        float stagger = (row % 2 == 0 ? -1f : 1f) * horizontalSpacing * 0.12f;
 
-        if (totalItems == 0)
-            return;
-
-        int maxItemsPerLayer = maxColumns * maxRows;
-
-        int itemsOnBaseLayer = Mathf.Min(
-            totalItems,
-            maxItemsPerLayer
+        Vector3 offset = new Vector3(
+            (column - (columns - 1) * 0.5f) * horizontalSpacing + stagger,
+            layer * verticalSpacing,
+            (row - (rows - 1) * 0.5f) * depthSpacing
         );
+        float yaw = (slot % 3 - 1) * 7f;
+        position = transform.TransformPoint(offset);
+        rotation = transform.rotation * Quaternion.Euler(90f, yaw, 0f);
+    }
 
-        int columns = Mathf.Min(
-            maxColumns,
-            Mathf.CeilToInt(Mathf.Sqrt(itemsOnBaseLayer))
-        );
-
-        int rows = Mathf.CeilToInt(
-            (float)itemsOnBaseLayer / columns
-        );
-
-        float xOffset =
-            (columns - 1) * horizontalSpacing / 2f;
-
-        float zOffset =
-            (rows - 1) * depthSpacing / 2f;
-
-        for (int i = 0; i < items.Count; i++)
-        {
-            int layer = i / maxItemsPerLayer;
-            int indexInLayer = i % maxItemsPerLayer;
-
-            int row = indexInLayer / columns;
-            int column = indexInLayer % columns;
-
-            items[i].Visual.transform.localPosition =
-                new Vector3(
-                    column * horizontalSpacing - xOffset,
-                    layer * verticalSpacing,
-                    row * depthSpacing - zOffset
-                );
-        }
+    private static int CenterOutIndex(int index, int count)
+    {
+        int middle = (count - 1) / 2;
+        int step = (index + 1) / 2;
+        return middle + (index % 2 == 0 ? -step : step);
     }
 }

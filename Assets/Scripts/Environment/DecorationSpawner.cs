@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class DecorationSpawner : MonoBehaviour
@@ -26,8 +28,31 @@ public class DecorationSpawner : MonoBehaviour
     [SerializeField] private float minScale = 0.8f;
     [SerializeField] private float maxScale = 1.2f;
 
-    private void Start()
+    private IEnumerator Start()
     {
+        // The scene's starting region receives its biome during Start.
+        yield return null;
+
+        BiomeDefinition biome = region != null ? region.Data?.Biome : null;
+        if (biome != null)
+        {
+            List<Vector3> patches = new();
+            for (int i = 0; i < biome.DecorationPatchCount; i++)
+            {
+                if (TryGetSpawnPosition(null, 0f, out Vector3 center))
+                    patches.Add(center);
+            }
+
+            foreach (BiomeDefinition.Decoration decoration in biome.Decorations)
+            {
+                for (int i = 0; i < decoration.Count; i++)
+                    SpawnDecoration(decoration.Prefab, decoration.Scale, visualOnly: true,
+                        patches, biome.DecorationPatchRadius);
+            }
+
+            yield break;
+        }
+
         SpawnDecorations(grassPrefabs, grassCount);
         SpawnDecorations(bushPrefabs, bushCount);
         SpawnDecorations(rockPrefabs, rockCount);
@@ -40,31 +65,31 @@ public class DecorationSpawner : MonoBehaviour
 
         for (int i = 0; i < count; i++)
         {
-            if (!TryGetSpawnPosition(out Vector3 spawnPosition))
-                continue;
-
             GameObject prefab = prefabs[
                 Random.Range(0, prefabs.Length)
             ];
-
-            GameObject decoration = Instantiate(
-                prefab,
-                spawnPosition,
-                Quaternion.identity,
-                transform
-            );
-
-            decoration.transform.rotation = Quaternion.Euler(
-                0f,
-                Random.Range(0f, 360f),
-                0f
-            );
-
-            float scale = Random.Range(minScale, maxScale);
-            decoration.transform.localScale *= scale;
+            SpawnDecoration(prefab, 1f, visualOnly: false);
         }
     }
-    private bool TryGetSpawnPosition(out Vector3 spawnPosition)
+
+    private void SpawnDecoration(GameObject prefab, float scale, bool visualOnly,
+        IReadOnlyList<Vector3> patches = null, float patchRadius = 0f)
+    {
+        if (prefab == null || !TryGetSpawnPosition(patches, patchRadius, out Vector3 position))
+            return;
+
+        Quaternion rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+        GameObject decoration = Instantiate(prefab, position, rotation, transform);
+        decoration.transform.localScale *= scale * Random.Range(minScale, maxScale);
+
+        if (visualOnly)
+        {
+            foreach (Collider collider in decoration.GetComponentsInChildren<Collider>(true))
+                collider.enabled = false;
+        }
+    }
+    private bool TryGetSpawnPosition(
+        IReadOnlyList<Vector3> patches, float patchRadius, out Vector3 spawnPosition)
     {
         if (region == null)
         {
@@ -74,9 +99,16 @@ public class DecorationSpawner : MonoBehaviour
 
         for (int attempt = 0; attempt < maxSpawnAttempts; attempt++)
         {
-            if (!region.TryGetRandomPoint(
-                    noSpawnRadius,
-                    out Vector3 candidatePosition))
+            Vector3 candidatePosition;
+            if (patches != null && patches.Count > 0 && Random.value < 0.75f)
+            {
+                Vector2 offset = Random.insideUnitCircle * patchRadius;
+                Vector3 center = patches[Random.Range(0, patches.Count)];
+                candidatePosition = center + new Vector3(offset.x, 0f, offset.y);
+                if (!region.CanFitCircle(candidatePosition, noSpawnRadius))
+                    continue;
+            }
+            else if (!region.TryGetRandomPoint(noSpawnRadius, out candidatePosition))
             {
                 continue;
             }

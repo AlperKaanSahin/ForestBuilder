@@ -16,6 +16,14 @@ public class ResourceUnlockUpgrade : MonoBehaviour
     public bool IsUnlocked =>
         resourceUnlockSystem.IsUnlocked(resourceToUnlock);
 
+    public void InitializeFrom(ResourceUnlockUpgrade source, ResourceDefinition resource, int price)
+    {
+        playerCurrency = source.playerCurrency;
+        resourceUnlockSystem = source.resourceUnlockSystem;
+        resourceToUnlock = resource;
+        cost = price;
+    }
+
     public bool TryPurchase()
     {
         if (IsUnlocked)

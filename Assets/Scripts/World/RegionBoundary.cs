@@ -14,7 +14,14 @@ public class RegionBoundary : MonoBehaviour
     [SerializeField] private float fenceHeight = 1.4f;
     [SerializeField] private float fenceThickness = 0.2f;
 
+    [Header("Edge Fog")]
+    [SerializeField] private bool showEdgeFog = true;
+    [SerializeField, Min(1f)] private float fogDepth = 66f;
+    [SerializeField, Min(0f)] private float fogRevealDuration = 0.65f;
+    [SerializeField] private Color fogColor = new Color(0.72f, 0.80f, 0.83f, 0.97f);
+
     private readonly GameObject[] boundaries = new GameObject[6];
+    private readonly RegionEdgeFog[] fogEdges = new RegionEdgeFog[6];
     private Region region;
     private RegionManager regionManager;
     private bool boundariesGenerated;
@@ -209,6 +216,9 @@ public class RegionBoundary : MonoBehaviour
         );
 
         boundaries[index] = boundary;
+
+        if (showEdgeFog)
+            fogEdges[index] = RegionEdgeFog.Create(transform, start, end, fogDepth, fogColor);
     }
 
     public void SetBoundaryActive(int index, bool active)
@@ -216,7 +226,12 @@ public class RegionBoundary : MonoBehaviour
         if (index < 0 || index >= boundaries.Length)
             return;
 
-        if (boundaries[index] != null)
-            boundaries[index].SetActive(active);
+        GameObject boundary = boundaries[index];
+        if (boundary == null || boundary.activeSelf == active)
+            return;
+
+        boundary.SetActive(active);
+        if (fogEdges[index] != null)
+            fogEdges[index].SetVisible(active, fogRevealDuration);
     }
 }

@@ -8,24 +8,30 @@ public class ResourceUnlockUpgradeUI : MonoBehaviour
     [SerializeField] private ResourceUnlockUpgrade upgrade;
 
     [Header("UI")]
+    [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text infoText;
     [SerializeField] private TMP_Text costText;
     [SerializeField] private Button purchaseButton;
 
+    private bool? displayedUnlocked;
+
+    public void Bind(ResourceUnlockUpgrade resourceUpgrade)
+    {
+        upgrade = resourceUpgrade;
+        displayedUnlocked = null;
+        nameText.text = $"Unlock {upgrade.ResourceToUnlock.DisplayName}";
+    }
+
     private void Update()
     {
-        if (upgrade.IsUnlocked)
-        {
-            infoText.text = "Unlocked";
-            costText.text = "";
-            purchaseButton.interactable = false;
-        }
-        else
-        {
-            infoText.text = "Locked";
-            costText.text = $"{upgrade.Cost} Coins";
-            purchaseButton.interactable = true;
-        }
+        bool unlocked = upgrade.IsUnlocked;
+        if (displayedUnlocked == unlocked)
+            return;
+
+        displayedUnlocked = unlocked;
+        infoText.text = unlocked ? "Unlocked" : "Locked";
+        costText.text = unlocked ? "" : $"{upgrade.Cost} Coins";
+        purchaseButton.interactable = !unlocked;
     }
 
     public void Purchase()

@@ -52,8 +52,6 @@ public class RegionFactory : MonoBehaviour
 
         InitializeSystems(newRegion);
 
-        newRegion.Initialize(coordinates, data);
-
         HexGround ground =
             newRegion.GetComponentInChildren<HexGround>(true);
 
@@ -97,6 +95,18 @@ public class RegionFactory : MonoBehaviour
             $"Region_{coordinates.Q}_{coordinates.R}";
 
         newRegion.gameObject.SetActive(true);
+
+        RegionGenerator generator =
+            newRegion.GetComponentInChildren<RegionGenerator>();
+
+        if (generator != null)
+        {
+            generator.Generate();
+        }
+        else
+        {
+            Debug.LogError("Region prefab is missing its RegionGenerator.", newRegion);
+        }
 
         return newRegion;
     }

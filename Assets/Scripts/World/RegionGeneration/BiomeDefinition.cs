@@ -7,6 +7,18 @@ using UnityEngine;
 )]
 public class BiomeDefinition : ScriptableObject
 {
+    [System.Serializable]
+    public struct Decoration
+    {
+        [SerializeField] private GameObject prefab;
+        [SerializeField, Min(0)] private int count;
+        [SerializeField, Min(0.01f)] private float scale;
+
+        public GameObject Prefab => prefab;
+        public int Count => count;
+        public float Scale => Mathf.Max(0.01f, scale);
+    }
+
     [Header("Identity")]
     [SerializeField] private string displayName;
 
@@ -15,6 +27,9 @@ public class BiomeDefinition : ScriptableObject
 
     [Header("Visuals")]
     [SerializeField] private Material groundMaterial;
+    [SerializeField] private List<Decoration> decorations = new();
+    [SerializeField, Min(0)] private int decorationPatchCount;
+    [SerializeField, Min(0.1f)] private float decorationPatchRadius = 4f;
 
     [Header("Generation")]
     [SerializeField, Min(0f)]
@@ -26,4 +41,7 @@ public class BiomeDefinition : ScriptableObject
     public IReadOnlyList<ClusterDefinition> ClusterDefinitions => clusterDefinitions;
 
     public Material GroundMaterial => groundMaterial;
+    public IReadOnlyList<Decoration> Decorations => decorations;
+    public int DecorationPatchCount => decorationPatchCount;
+    public float DecorationPatchRadius => decorationPatchRadius;
 }

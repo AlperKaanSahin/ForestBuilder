@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float gravity = -9.81f;
+    [SerializeField] private Transform movementCamera;
 
     private CharacterController controller;
     private float verticalVelocity;
@@ -28,8 +29,20 @@ public class PlayerMovement : MonoBehaviour
             if (Keyboard.current.dKey.isPressed) input.x += 1f;
         }
 
-        Vector3 direction = new Vector3(input.x, 0f, input.y);
-        direction = Vector3.ClampMagnitude(direction, 1f);
+        input = Vector2.ClampMagnitude(input, 1f);
+        Vector3 right = Vector3.right;
+        Vector3 forward = Vector3.forward;
+        if (movementCamera != null)
+        {
+            Vector3 cameraRight = Vector3.ProjectOnPlane(movementCamera.right, Vector3.up);
+            if (cameraRight.sqrMagnitude > 0.001f)
+            {
+                right = cameraRight.normalized;
+                forward = Vector3.Cross(right, Vector3.up);
+            }
+        }
+
+        Vector3 direction = right * input.x + forward * input.y;
 
         ApplyGravity();
 

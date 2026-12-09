@@ -35,9 +35,11 @@ public class HexGround : MonoBehaviour
         float radius = region.Radius;
 
         Vector3[] vertices = new Vector3[7];
+        Vector2[] uv = new Vector2[7];
         int[] triangles = new int[18];
 
         vertices[0] = Vector3.zero;
+        uv[0] = new Vector2(0.5f, 0.5f);
 
         for (int i = 0; i < 6; i++)
         {
@@ -47,6 +49,10 @@ public class HexGround : MonoBehaviour
                 Mathf.Cos(angle) * radius,
                 0f,
                 Mathf.Sin(angle) * radius
+            );
+            uv[i + 1] = new Vector2(
+                0.5f + 0.5f * Mathf.Cos(angle),
+                0.5f + 0.5f * Mathf.Sin(angle)
             );
         }
 
@@ -65,6 +71,7 @@ public class HexGround : MonoBehaviour
         };
 
         mesh.vertices = vertices;
+        mesh.uv = uv;
         mesh.triangles = triangles;
 
         mesh.RecalculateNormals();

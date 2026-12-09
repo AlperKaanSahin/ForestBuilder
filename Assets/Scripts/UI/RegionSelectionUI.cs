@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,8 +11,8 @@ public class RegionSelectionUI : MonoBehaviour
     private class CandidateCard
     {
         public TMP_Text biomeText;
-        public TMP_Text featureText;
-        public TMP_Text tierText;
+        public TMP_Text resourcesText;
+        public TMP_Text actionText;
         public Button selectButton;
     }
 
@@ -71,8 +72,7 @@ public class RegionSelectionUI : MonoBehaviour
 
 
 
-        costText.text =
-            $"Expansion Cost: {expansionSystem.CurrentCost} Coins";
+        costText.text = $"Expansion cost  ·  {expansionSystem.CurrentCost} coins";
 
         selectionPanel.SetActive(true);
     }
@@ -88,8 +88,8 @@ public class RegionSelectionUI : MonoBehaviour
             if (!hasCandidate)
             {
                 cards[i].biomeText.text = "Unavailable";
-                cards[i].featureText.text = "";
-                cards[i].tierText.text = "";
+                cards[i].resourcesText.text = "";
+                cards[i].actionText.text = "";
                 continue;
             }
 
@@ -97,13 +97,32 @@ public class RegionSelectionUI : MonoBehaviour
 
             cards[i].biomeText.text = candidate.Biome.DisplayName;
 
-            cards[i].featureText.text =
-                candidate.Features.Count > 0
-                    ? candidate.Features[0].DisplayName
-                    : "No special feature";
-
-            cards[i].tierText.text = $"Tier {candidate.Tier}";
+            cards[i].resourcesText.text = DescribeResources(candidate.Biome);
+            cards[i].actionText.text = "Select";
         }
+    }
+
+    private static string DescribeResources(BiomeDefinition biome)
+    {
+        HashSet<ResourceDefinition> seen = new();
+        StringBuilder names = new();
+        foreach (ClusterDefinition cluster in biome.ClusterDefinitions)
+        {
+            if (cluster?.Prefab == null || cluster.MaxCount <= 0)
+                continue;
+
+            ResourceDefinition resource = cluster.Prefab.GetComponentInChildren<TreeSpawner>(true)?.Resource
+                ?? cluster.Prefab.GetComponentInChildren<MineralSpawner>(true)?.Resource;
+            if (resource == null || !seen.Add(resource))
+                continue;
+
+            if (names.Length > 0)
+                names.Append("  ·  ");
+
+            names.Append(resource.DisplayName);
+        }
+
+        return names.ToString();
     }
     private void SelectCandidate(int index)
     {
@@ -166,7 +185,7 @@ public class RegionSelectionUI : MonoBehaviour
     {
         int remaining = rerollSystem.AvailableRerolls;
 
-        rerollButtonText.text = $"REROLL ({remaining})";
+        rerollButtonText.text = $"Reroll ({remaining})";
         rerollButton.interactable = remaining > 0;
     }
 

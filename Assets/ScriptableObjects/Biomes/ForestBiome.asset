@@ -21,4 +21,37 @@ MonoBehaviour:
     minCount: 1
     maxCount: 2
   groundMaterial: {fileID: 2100000, guid: 31a3c55c30d14ec4a9b68adb598f9389, type: 2}
+  decorations:
+  - prefab: {fileID: 8682756751827669032, guid: ba490b46ef3e8294fb4c893e5f799e4e, type: 3}
+    count: 20
+    scale: 1
+  - prefab: {fileID: 4836299451143512438, guid: 92eff41e1f7814e49a962636ca8a67a2, type: 3}
+    count: 20
+    scale: 1
+  - prefab: {fileID: 4084526565875552245, guid: b421552d6fad19041963eb73c16523ad, type: 3}
+    count: 5
+    scale: 1
+  - prefab: {fileID: 706894154420364278, guid: e7d146faebe6afc45b831f349a582392, type: 3}
+    count: 5
+    scale: 1
+  - prefab: {fileID: 4070070381539589117, guid: 4e2554f1f788aa645a6b370acb2d75ec, type: 3}
+    count: 5
+    scale: 1
+  - prefab: {fileID: 145193153495211358, guid: 09eca74c25e9fa1449e61b6e97ad6f96, type: 3}
+    count: 7
+    scale: 1.1
+  - prefab: {fileID: 9000705586663297066, guid: 2b0b84b7c79b7d0419c83e013bf95f84, type: 3}
+    count: 7
+    scale: 1.1
+  - prefab: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
+    count: 8
+    scale: 0.65
+  - prefab: {fileID: 4385080170328260021, guid: ff62b58c5a9ea164fa8ddf8038e10cd1, type: 3}
+    count: 4
+    scale: 0.75
+  - prefab: {fileID: 108507113624723981, guid: eebb56c82efbd8d4bb0eb6bd925a0e9d, type: 3}
+    count: 3
+    scale: 0.8
+  decorationPatchCount: 8
+  decorationPatchRadius: 4.5
   selectionWeight: 1
