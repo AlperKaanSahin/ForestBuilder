@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf2bc63a9a495241829d820e1ab33f9, type: 3}
+  m_Name: Pearl
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
+  displayName: Pearl
+  saveId: pearl
+  baseSellValue: 10
+  stackVisualPrefab: {fileID: 7917339823309634809, guid: eea97c037f1bf3247bdde6a10a0dd6b7, type: 3}
+  groundPiecePrefab: {fileID: 1642552597213043641, guid: f506ae11f5763e445a42b70180bcaa66, type: 3}
+  harvestToolPrefab: {fileID: 0}
+  carryRotation: {x: 0, y: 0, z: 0}
+  carryPositionOffset: {x: 0, y: 0, z: 0}

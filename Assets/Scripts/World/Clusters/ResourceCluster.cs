@@ -21,6 +21,10 @@ public class ResourceCluster : MonoBehaviour
             spawner.Spawn(this, new SeededRandom(random.NextSeed()));
         foreach (MineralSpawner spawner in GetComponentsInChildren<MineralSpawner>())
             spawner.Spawn(this, new SeededRandom(random.NextSeed()));
+        foreach (CropRowSpawner spawner in GetComponentsInChildren<CropRowSpawner>())
+            spawner.Spawn(new SeededRandom(random.NextSeed()));
+        foreach (CreekSpawner spawner in GetComponentsInChildren<CreekSpawner>())
+            spawner.Spawn(new SeededRandom(random.NextSeed()));
     }
 
     public Vector3 GetRandomPoint(SeededRandom random)

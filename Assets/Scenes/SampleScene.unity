@@ -5015,6 +5015,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceUnlockSystem
   initiallyUnlockedResources:
   - {fileID: 11400000, guid: 004f6b97c8e674647a2f975bc2742e77, type: 2}
+  - {fileID: 11400000, guid: b36268bb71bfac44aa5ed7d4a66d6565, type: 2}
+  - {fileID: 11400000, guid: f47930d48261eb748ab0977089c999aa, type: 2}
+  - {fileID: 11400000, guid: 8d7d5ad8656c3604fb3a2ded82bc31ec, type: 2}
+  - {fileID: 11400000, guid: 6560097fe46de904f94a90bb009c390f, type: 2}
+  - {fileID: 11400000, guid: df57a3ea86644044685b7f2bd7f207a4, type: 2}
+  - {fileID: 11400000, guid: 672f997c8e3e6ce4ea2fdb9f0a7c522d, type: 2}
+  - {fileID: 11400000, guid: ad2ec5fbfc02d9349b3970538473706a, type: 2}
 --- !u!1 &927853034
 GameObject:
   m_ObjectHideFlags: 0
@@ -10600,6 +10607,13 @@ MonoBehaviour:
   sellZone: {fileID: 1720056896}
   sales: {fileID: 1706144997}
   resources:
+  - {fileID: 11400000, guid: b36268bb71bfac44aa5ed7d4a66d6565, type: 2}
+  - {fileID: 11400000, guid: f47930d48261eb748ab0977089c999aa, type: 2}
+  - {fileID: 11400000, guid: 8d7d5ad8656c3604fb3a2ded82bc31ec, type: 2}
+  - {fileID: 11400000, guid: 6560097fe46de904f94a90bb009c390f, type: 2}
+  - {fileID: 11400000, guid: df57a3ea86644044685b7f2bd7f207a4, type: 2}
+  - {fileID: 11400000, guid: 672f997c8e3e6ce4ea2fdb9f0a7c522d, type: 2}
+  - {fileID: 11400000, guid: ad2ec5fbfc02d9349b3970538473706a, type: 2}
   - {fileID: 11400000, guid: 231f7d52965753040a501f25a25ab884, type: 2}
   - {fileID: 11400000, guid: 3384c6733ccf8ce43b1e94dc2ca6a18e, type: 2}
   - {fileID: 11400000, guid: 0019fc0a999d37942927fc75700a8d2e, type: 2}

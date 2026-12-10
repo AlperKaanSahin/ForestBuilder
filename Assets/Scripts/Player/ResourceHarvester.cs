@@ -27,6 +27,19 @@ public class ResourceHarvester : MonoBehaviour
 
         DetectResources();
 
+        if (currentResource is not FishingSpot)
+        {
+            foreach (ResourceNode resource in resourcesInRange)
+            {
+                if (resource is FishingSpot && CanHarvest(resource))
+                {
+                    currentResource = resource;
+                    harvestTimer = 0f;
+                    break;
+                }
+            }
+        }
+
         if (currentResource == null)
         {
             SelectNextResource();
@@ -81,7 +94,7 @@ public class ResourceHarvester : MonoBehaviour
         }
 
         if (currentResource != null &&
-            !resourcesInRange.Contains(currentResource))
+            (!resourcesInRange.Contains(currentResource) || !currentResource.CanHarvestFrom(transform.position)))
         {
             currentResource = null;
             harvestTimer = 0f;
@@ -92,7 +105,7 @@ public class ResourceHarvester : MonoBehaviour
     {
         foreach (ResourceNode resource in resourcesInRange)
         {
-            if (!resourceUnlockSystem.IsUnlocked(resource.Resource))
+            if (!CanHarvest(resource))
                 continue;
 
             currentResource = resource;
@@ -103,4 +116,7 @@ public class ResourceHarvester : MonoBehaviour
             return;
         }
     }
+
+    private bool CanHarvest(ResourceNode resource) =>
+        resourceUnlockSystem.IsUnlocked(resource.Resource) && resource.CanHarvestFrom(transform.position);
 }

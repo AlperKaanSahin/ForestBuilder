@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf2bc63a9a495241829d820e1ab33f9, type: 3}
+  m_Name: IceStone
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
+  displayName: Ice Stone
+  saveId: ice_stone
+  baseSellValue: 5
+  stackVisualPrefab: {fileID: 1766644310684810615, guid: 56dcc0a2619ecc54997639d4042b74b2, type: 3}
+  groundPiecePrefab: {fileID: 8674024744393183481, guid: 6df62de5110b50f41b19920d43fbff75, type: 3}
+  harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}
+  carryRotation: {x: 0, y: 0, z: 0}
+  carryPositionOffset: {x: 0, y: 0, z: 0}

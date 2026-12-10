@@ -34,8 +34,10 @@ public class BiomeDefinition : ScriptableObject
     [Header("Generation")]
     [SerializeField, Min(0f)]
     private float selectionWeight = 1f;
+    [SerializeField, Min(1)] private int introducedInGeneration = 1;
 
     public float SelectionWeight => selectionWeight;
+    public int IntroducedInGeneration => introducedInGeneration;
 
     public string DisplayName => displayName;
     public IReadOnlyList<ClusterDefinition> ClusterDefinitions => clusterDefinitions;

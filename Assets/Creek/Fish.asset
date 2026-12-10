@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf2bc63a9a495241829d820e1ab33f9, type: 3}
+  m_Name: Fish
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
+  displayName: Fish
+  saveId: fish
+  baseSellValue: 5
+  stackVisualPrefab: {fileID: 8952534318780845447, guid: 5b6ca74d587cbee4c8effc185b212074, type: 3}
+  groundPiecePrefab: {fileID: 6347841587061523474, guid: ba67984db11a52141a53b888f8a88bd0, type: 3}
+  harvestToolPrefab: {fileID: 7715129302299402918, guid: 4b698c0f82ef7bc4db433e76b857cd80, type: 3}
+  carryRotation: {x: 0, y: 0, z: 0}
+  carryPositionOffset: {x: 0, y: 0, z: 0}

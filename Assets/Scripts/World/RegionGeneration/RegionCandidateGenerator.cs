@@ -24,6 +24,7 @@ public class RegionCandidateGenerator : MonoBehaviour
         foreach (BiomeDefinition biome in settings.Biomes)
         {
             if (biome != null &&
+                biome.IntroducedInGeneration <= RunSeed.GenerationVersion &&
                 biome.SelectionWeight > 0f &&
                 !availableBiomes.Contains(biome))
             {
