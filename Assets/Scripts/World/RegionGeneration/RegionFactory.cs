@@ -22,6 +22,9 @@ public class RegionFactory : MonoBehaviour
     [Header("Temporary Test")]
     [SerializeField] private BiomeDefinition testBiome;
 
+    public bool CanCreateRegion(HexCoordinates coordinates) =>
+        regionManager != null && regionManager.CanRegisterMore && !regionManager.HasRegion(coordinates);
+
     public Region CreateRegion(
         HexCoordinates coordinates,
         RegionData data)
@@ -35,11 +38,8 @@ public class RegionFactory : MonoBehaviour
             return null;
         }
 
-        if (regionManager.HasRegion(coordinates))
-        {
-            Debug.LogWarning("Region already exists.");
+        if (!CanCreateRegion(coordinates))
             return null;
-        }
 
         Region newRegion = Instantiate(
             regionPrefab,

@@ -206,7 +206,8 @@ The development roadmap may change as the gameplay is tested and new requirement
 - The main menu displays a run seed. Players can replace it to replay a known run or clear it to generate a new seed. Starting `SampleScene` directly in the Editor uses seed `12345`.
 - Generate each offer from the run seed, destination hex coordinates, and that hex's reroll index. Generate each candidate's layout from its own derived seed. Unchosen candidates are generated on demand.
 - The same seed and generation version must reproduce card order, cluster and resource node types, exact positions, health, and drop counts. Keep those calculations independent of global random state and the live physics scene.
-- Saving progress and recording best times are planned separately. Records should be compared only within the same seed and rules version.
+- The current run ends at 10 regions including the starter and 500 coins held. Active time is the only score for now. Best times are stored locally per seed, generation version, scoring version and victory requirements.
+- Scoring is provisional and should be revisited after playtesting. Increment the score rules version when changes affect record comparability. Resuming an unfinished run still requires a separate save system.
 
 ## Screenshots
 

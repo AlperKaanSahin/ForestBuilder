@@ -6,12 +6,14 @@ public class RegionManager : MonoBehaviour
 {
     private readonly Dictionary<Vector2Int, Region> regions = new();
     public int RegionCount => regions.Count;
+    public int RegionLimit { get; set; } = int.MaxValue;
+    public bool CanRegisterMore => RegionCount < RegionLimit;
     public IEnumerable<Region> Regions => regions.Values;
     public event Action<Region> RegionRegistered;
 
     public bool RegisterRegion(Region region)
     {
-        if (region == null)
+        if (region == null || !CanRegisterMore)
             return false;
 
         Vector2Int key = ToKey(region.Coordinates);

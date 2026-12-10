@@ -67,7 +67,7 @@ public class ExpansionPoint : MonoBehaviour
             if (ownerRegion == null || regionManager == null)
                 return false;
 
-            return !regionManager.HasRegion(GetTargetCoordinates());
+            return regionManager.CanRegisterMore && !regionManager.HasRegion(GetTargetCoordinates());
         }
     }
 
