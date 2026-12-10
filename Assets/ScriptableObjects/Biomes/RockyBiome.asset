@@ -25,18 +25,12 @@ MonoBehaviour:
     maxCount: 2
   groundMaterial: {fileID: 2100000, guid: 1a4e8d0204071c04186e844d67ffe38c, type: 2}
   decorations:
-  - prefab: {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
-    count: 10
-    scale: 0.8
-  - prefab: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
-    count: 5
-    scale: 1.2
-  - prefab: {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
-    count: 4
-    scale: 0.42
-  - prefab: {fileID: 1576488453971893466, guid: a778b631c6253a04899cb31bad047c81, type: 3}
-    count: 7
-    scale: 0.75
+  - prefab: {fileID: 8783306491908617939, guid: b376b906ba324c668c742860ca651af4, type: 3}
+    count: 11
+    scale: 1
+  - prefab: {fileID: 8783306491908617939, guid: b376b906ba324c668c742860ca651af4, type: 3}
+    count: 8
+    scale: 0.45
   - prefab: {fileID: 4836299451143512438, guid: 92eff41e1f7814e49a962636ca8a67a2, type: 3}
     count: 6
     scale: 0.65
