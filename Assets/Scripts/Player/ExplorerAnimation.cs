@@ -19,6 +19,8 @@ public sealed class ExplorerAnimation : MonoBehaviour
     private GameObject equippedToolPrefab;
     private bool sweeping;
     private bool fishing;
+    private bool foraging;
+    private float reachBlend;
 
     private void Awake()
     {
@@ -52,11 +54,13 @@ public sealed class ExplorerAnimation : MonoBehaviour
         {
             sweeping = target is CropResource;
             fishing = target is FishingSpot;
+            foraging = target is ForageResource;
         }
         else if (!recovering)
         {
             sweeping = false;
             fishing = false;
+            foraging = false;
         }
         UpdateTool(target, recovering);
         if (!walking && target != null)
@@ -75,11 +79,17 @@ public sealed class ExplorerAnimation : MonoBehaviour
         float swing = Mathf.Sin(stride) * gait;
         float idle = Mathf.Sin(Time.time * 2.6f);
         float bob = Mathf.Abs(Mathf.Cos(stride)) * 0.045f * gait + idle * 0.014f * (1f - gait);
-        transform.localPosition = restPosition + Vector3.up * bob;
-        transform.localRotation = Quaternion.Euler(gait * 5f, 0f, swing * 3f);
+        float reach = foraging
+            ? recovering
+                ? 1f - Mathf.Clamp01((Time.time - harvester.LastHitTime) / 0.13f)
+                : Mathf.SmoothStep(0f, 1f, harvester.SwingProgress)
+            : 0f;
+        reachBlend = Mathf.MoveTowards(reachBlend, reach, 15f * Time.deltaTime);
+        transform.localPosition = restPosition + Vector3.up * (bob - 0.2f * reachBlend);
+        transform.localRotation = Quaternion.Euler(gait * 5f + 34f * reachBlend, 0f, swing * 3f);
 
-        leftLeg.localRotation = Quaternion.Euler(swing * 29f, 0f, 0f);
-        rightLeg.localRotation = Quaternion.Euler(-swing * 29f, 0f, 0f);
+        leftLeg.localRotation = Quaternion.Euler(swing * 29f - 23f * reachBlend, 0f, 0f);
+        rightLeg.localRotation = Quaternion.Euler(-swing * 29f - 23f * reachBlend, 0f, 0f);
         leftArm.localRotation = Quaternion.Euler(-swing * 23f + idle * 2f - 12f * harvestBlend, 0f, 0f);
 
         float chop = recovering
@@ -89,7 +99,9 @@ public sealed class ExplorerAnimation : MonoBehaviour
             ? Mathf.Lerp(45f, 0f, (Time.time - harvester.LastHitTime) / 0.13f)
             : target != null ? Mathf.Lerp(-65f, 45f, Mathf.SmoothStep(0f, 1f, harvester.SwingProgress)) : 0f;
         float cast = target != null ? Mathf.Lerp(-120f, -48f, Mathf.SmoothStep(0f, 1f, harvester.SwingProgress)) : -48f;
-        rightArm.localRotation = fishing
+        rightArm.localRotation = foraging || reachBlend > 0f
+            ? Quaternion.Euler(Mathf.Lerp(swing * 23f, -67f, reachBlend), 0f, -7f * reachBlend)
+            : fishing
             ? Quaternion.Euler(Mathf.Lerp(swing * 23f, cast, harvestBlend), 0f, 8f * harvestBlend)
             : sweeping
             ? Quaternion.Euler(Mathf.Lerp(swing * 23f, -55f, harvestBlend), sweep * harvestBlend, 13f * harvestBlend)

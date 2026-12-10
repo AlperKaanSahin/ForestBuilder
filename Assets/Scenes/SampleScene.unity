@@ -5018,6 +5018,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b36268bb71bfac44aa5ed7d4a66d6565, type: 2}
   - {fileID: 11400000, guid: f47930d48261eb748ab0977089c999aa, type: 2}
   - {fileID: 11400000, guid: 8d7d5ad8656c3604fb3a2ded82bc31ec, type: 2}
+  - {fileID: 11400000, guid: 6560097fe46de904f94a90bb009c390f, type: 2}
 --- !u!1 &927853034
 GameObject:
   m_ObjectHideFlags: 0
@@ -10606,6 +10607,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b36268bb71bfac44aa5ed7d4a66d6565, type: 2}
   - {fileID: 11400000, guid: f47930d48261eb748ab0977089c999aa, type: 2}
   - {fileID: 11400000, guid: 8d7d5ad8656c3604fb3a2ded82bc31ec, type: 2}
+  - {fileID: 11400000, guid: 6560097fe46de904f94a90bb009c390f, type: 2}
   - {fileID: 11400000, guid: 231f7d52965753040a501f25a25ab884, type: 2}
   - {fileID: 11400000, guid: 3384c6733ccf8ce43b1e94dc2ca6a18e, type: 2}
   - {fileID: 11400000, guid: 0019fc0a999d37942927fc75700a8d2e, type: 2}
