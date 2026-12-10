@@ -8,6 +8,9 @@ public class ResourceHarvester : MonoBehaviour
     [SerializeField] private int damagePerHit = 1;
 
     public int DamagePerHit => damagePerHit;
+    public ResourceNode Target => currentResource;
+    public float SwingProgress => Mathf.Clamp01(harvestTimer / Mathf.Max(0.01f, harvestInterval));
+    public float LastHitTime { get; private set; } = float.NegativeInfinity;
 
     [SerializeField] private ResourceUnlockSystem resourceUnlockSystem;
 
@@ -19,6 +22,9 @@ public class ResourceHarvester : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale <= 0f)
+            return;
+
         DetectResources();
 
         if (currentResource == null)
@@ -31,6 +37,7 @@ public class ResourceHarvester : MonoBehaviour
 
         if (harvestTimer >= harvestInterval)
         {
+            LastHitTime = Time.time;
             bool depleted =
                 currentResource.TakeDamage(damagePerHit);
 

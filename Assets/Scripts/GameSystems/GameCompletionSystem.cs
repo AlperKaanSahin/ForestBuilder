@@ -6,16 +6,19 @@ public class GameCompletionSystem : MonoBehaviour
 {
     [SerializeField] private RegionManager regionManager;
     [SerializeField] private PlayerCurrency playerCurrency;
+    [SerializeField] private ExpansionSystem expansion;
+    [SerializeField] private ResourceUnlockSystem resourceUnlocks;
 
     [Header("Victory Requirements")]
     [SerializeField, Min(1)] private int requiredRegions = 10;
     [SerializeField, Min(0)] private int requiredCoins = 500;
 
-    private const int ScoreRulesVersion = 1;
+    public const int ScoreRulesVersion = 2;
     private double elapsedSeconds;
     private float previousTimeScale;
     private bool applicationPaused;
     private bool applicationFocused;
+    private float nextResourceCheck;
 
     public bool IsCompleted { get; private set; }
     public int RequiredRegions => requiredRegions;
@@ -29,6 +32,7 @@ public class GameCompletionSystem : MonoBehaviour
     public bool IsNewRecord { get; private set; }
 
     public event Action GameCompleted;
+    public event Action StarterWoodRegrew;
 
     public void RestoreElapsedTime(double seconds) => elapsedSeconds = seconds;
 
@@ -55,6 +59,39 @@ public class GameCompletionSystem : MonoBehaviour
         elapsedSeconds += Time.unscaledDeltaTime;
         if (CurrentRegions >= requiredRegions && CurrentCoins >= requiredCoins)
             CompleteGame();
+        else if (Time.time >= nextResourceCheck)
+        {
+            nextResourceCheck = Time.time + 1f;
+            RegrowStarterWoodIfNeeded();
+        }
+    }
+
+    private void RegrowStarterWoodIfNeeded()
+    {
+        int target = CurrentRegions < requiredRegions ? expansion.CurrentCost : requiredCoins;
+        if (CurrentCoins >= target || !regionManager.TryGetRegion(new HexCoordinates(0, 0), out Region starter))
+            return;
+
+        foreach (Region region in regionManager.Regions)
+        {
+            foreach (ResourceNode node in region.GeneratedNodes)
+            {
+                if (node != null && node.RemainingHealth > 0 && resourceUnlocks.IsUnlocked(node.Resource))
+                    return;
+            }
+        }
+
+        bool regrew = false;
+        foreach (ResourceNode node in starter.GeneratedNodes)
+        {
+            if (node != null && node.CanRegrow && node.RemainingHealth == 0)
+            {
+                node.Regrow();
+                regrew = true;
+            }
+        }
+        if (regrew)
+            StarterWoodRegrew?.Invoke();
     }
 
     private void CompleteGame()

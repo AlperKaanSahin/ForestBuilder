@@ -15,6 +15,7 @@ public sealed class RunSaveData
     public float facing;
     public int coins;
     public long pendingPayout;
+    public int saleBonusRemainder;
     public List<SavedAmount> inventory = new();
     public List<SavedAmount> upgrades = new();
     public List<string> unlocks = new();
@@ -93,7 +94,7 @@ public struct SavedAmount
 
 public static class RunSaveStore
 {
-    private const int FormatVersion = 3;
+    private const int FormatVersion = 4;
     private static bool launchPending;
     private static RunSaveData resumeData;
     private static string SavePath
@@ -142,6 +143,7 @@ public static class RunSaveStore
             if (data == null || data.completed || data.format < 1 || data.format > FormatVersion ||
                 data.generation != RunSeed.GenerationVersion || data.coins < 0 ||
                 data.pendingPayout < 0 || data.pendingPayout > int.MaxValue ||
+                data.saleBonusRemainder < 0 || data.saleBonusRemainder >= 100 ||
                 data.elapsedSeconds < 0 || !double.IsFinite(data.elapsedSeconds) ||
                 !float.IsFinite(data.position.x) || !float.IsFinite(data.position.y) ||
                 !float.IsFinite(data.position.z) || !float.IsFinite(data.facing) ||

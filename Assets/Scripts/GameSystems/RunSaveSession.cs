@@ -15,6 +15,7 @@ public sealed class RunSaveSession : MonoBehaviour
     [SerializeField] private CarryStackVisual carryStack;
     [SerializeField] private ResourceUnlockSystem resourceUnlocks;
     [SerializeField] private SellZone sellZone;
+    [SerializeField] private ResourceValueCalculator sales;
     [SerializeField] private ResourceDefinition[] resources;
 
     private const float SaveInterval = 5f;
@@ -24,8 +25,17 @@ public sealed class RunSaveSession : MonoBehaviour
     private bool ready;
     private bool completionWritten;
     private bool saveRequested;
+    private bool lastSaveSucceeded;
 
     public bool IsManaged { get; private set; }
+
+    public bool TryCheckpoint()
+    {
+        if (!IsManaged)
+            return true;
+        Save();
+        return lastSaveSucceeded;
+    }
 
     private void Start()
     {
@@ -58,6 +68,7 @@ public sealed class RunSaveSession : MonoBehaviour
 
         ready = true;
         run.GameCompleted += Save;
+        run.StarterWoodRegrew += RequestSave;
         expansion.WorldChanged += RequestSave;
         rerolls.RerollsChanged += OnRerollsChanged;
         Save();
@@ -89,7 +100,10 @@ public sealed class RunSaveSession : MonoBehaviour
     private void OnDestroy()
     {
         if (run != null)
+        {
             run.GameCompleted -= Save;
+            run.StarterWoodRegrew -= RequestSave;
+        }
         if (expansion != null)
             expansion.WorldChanged -= RequestSave;
         if (rerolls != null)
@@ -124,6 +138,7 @@ public sealed class RunSaveSession : MonoBehaviour
                 carryStack.AddResource(resource);
         }
 
+        sales.RestoreBonusRemainder(snapshot.saleBonusRemainder);
         currency.AddCoins((int)Math.Min(int.MaxValue, snapshot.coins + snapshot.pendingPayout));
         run.RestoreElapsedTime(snapshot.elapsedSeconds);
 
@@ -242,7 +257,7 @@ public sealed class RunSaveSession : MonoBehaviour
         nextSave = Time.unscaledTime + SaveInterval;
         if (run.IsCompleted)
         {
-            completionWritten = RunSaveStore.Write(new RunSaveData { completed = true });
+            lastSaveSucceeded = completionWritten = RunSaveStore.Write(new RunSaveData { completed = true });
             return;
         }
 
@@ -253,17 +268,18 @@ public sealed class RunSaveSession : MonoBehaviour
             position = player.transform.position,
             facing = player.transform.eulerAngles.y,
             coins = currency.Coins,
-            pendingPayout = sellZone.PendingPayout,
             availableRerolls = rerolls.AvailableRerolls
         };
 
+        long pendingBaseValue = sellZone.PendingBaseValue;
         foreach (Region region in regions.Regions)
         {
             CaptureResourceNodes(region, snapshot);
             SellZone station = region.GetComponentInChildren<SellZone>();
             if (station != null && station != sellZone)
-                snapshot.pendingPayout += station.PendingPayout;
+                pendingBaseValue += station.PendingBaseValue;
         }
+        snapshot.pendingPayout = sales.PreviewPayout(pendingBaseValue, out snapshot.saleBonusRemainder);
         CaptureGroundPieces(snapshot);
 
         expansion.CaptureWorld(snapshot);
@@ -277,6 +293,6 @@ public sealed class RunSaveSession : MonoBehaviour
                 snapshot.unlocks.Add(resource.SaveId);
         }
 
-        RunSaveStore.Write(snapshot);
+        lastSaveSucceeded = RunSaveStore.Write(snapshot);
     }
 }

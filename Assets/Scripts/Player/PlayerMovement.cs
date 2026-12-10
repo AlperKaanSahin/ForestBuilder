@@ -19,6 +19,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale <= 0f)
+            return;
+
         Vector2 input = movementInput;
 
         if (Keyboard.current != null)

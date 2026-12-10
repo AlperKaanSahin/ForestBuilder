@@ -23,10 +23,19 @@ public class ResourceValueCalculator : MonoBehaviour
         if (resource == null)
             return 0;
 
-        int baseValue = resource.BaseSellValue;
+        long payout = PreviewPayout(resource.BaseSellValue, out int remainingBonus);
+        pendingBonusHundredths = remainingBonus;
+        return (int)payout;
+    }
+
+    public long PreviewPayout(long baseValue, out int remainingBonus)
+    {
         // Carry fractional bonuses across sales, including one-coin resources.
         long bonusHundredths = (long)baseValue * ValueBonusPercent + pendingBonusHundredths;
-        pendingBonusHundredths = (int)(bonusHundredths % 100);
-        return baseValue + (int)(bonusHundredths / 100);
+        remainingBonus = (int)(bonusHundredths % 100);
+        return baseValue + bonusHundredths / 100;
     }
+
+    public void RestoreBonusRemainder(int hundredths) =>
+        pendingBonusHundredths = Mathf.Clamp(hundredths, 0, 99);
 }

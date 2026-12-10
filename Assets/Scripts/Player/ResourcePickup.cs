@@ -15,6 +15,9 @@ public class ResourcePickup : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale <= 0f)
+            return;
+
         Collider[] colliders = Physics.OverlapSphere(
             transform.position,
             pickupRadius

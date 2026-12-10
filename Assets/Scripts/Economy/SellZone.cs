@@ -32,13 +32,13 @@ public class SellZone : MonoBehaviour
     private readonly List<ResourceDefinition> pendingSales = new();
     private float SaleSpeedMultiplier => resourceValueCalculator.SaleSpeedMultiplier;
 
-    public long PendingPayout
+    public long PendingBaseValue
     {
         get
         {
             long total = 0;
             foreach (ResourceDefinition resource in pendingSales)
-                total += resourceValueCalculator.CalculateSalePayout(resource);
+                total += resource.BaseSellValue;
             return total;
         }
     }
@@ -64,7 +64,7 @@ public class SellZone : MonoBehaviour
 
     private void Update()
     {
-        if (player == null)
+        if (player == null || Time.timeScale <= 0f)
             return;
 
         Bounds bounds = zoneCollider.bounds;
