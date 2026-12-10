@@ -201,6 +201,13 @@ Forest Builder is under active development and is not yet a finished game.
 
 The development roadmap may change as the gameplay is tested and new requirements emerge.
 
+## Planned seeded runs
+
+- Choose the run seed at the start, and let players reuse it from the main menu or results screen.
+- Generate each offer from the run seed, destination hex coordinates, and that hex's reroll index. Generate each candidate's layout from its own derived seed. Unchosen candidates are generated on demand.
+- The same seed and generation version must reproduce card order, cluster and resource node types, exact positions, health, and drop counts. Keep those calculations independent of global random state and the live physics scene.
+- Save the player's chosen regions, reroll counts, depleted nodes, and progress separately. Compare records only for the same seed and rules version.
+
 ## Screenshots
 
 Gameplay screenshots and videos will be added as the visual side of the project develops further.
