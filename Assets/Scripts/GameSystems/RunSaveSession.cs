@@ -7,6 +7,8 @@ public sealed class RunSaveSession : MonoBehaviour
 {
     [SerializeField] private GameCompletionSystem run;
     [SerializeField] private RegionManager regions;
+    [SerializeField] private ExpansionSystem expansion;
+    [SerializeField] private RerollSystem rerolls;
     [SerializeField] private PlayerCurrency currency;
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private CharacterController player;
@@ -21,6 +23,7 @@ public sealed class RunSaveSession : MonoBehaviour
     private float nextSave;
     private bool ready;
     private bool completionWritten;
+    private bool saveRequested;
 
     public bool IsManaged { get; private set; }
 
@@ -35,18 +38,34 @@ public sealed class RunSaveSession : MonoBehaviour
             resourcesById.Add(resource.SaveId, resource);
 
         if (snapshot != null)
+        {
+            if (snapshot.format >= 2)
+            {
+                if (!expansion.RestoreWorld(snapshot, run.RequiredRegions))
+                {
+                    Debug.LogError("The saved region layout could not be restored. The save file was preserved.", this);
+                    return;
+                }
+                rerolls.RestoreCount(snapshot.availableRerolls);
+            }
             Restore(snapshot);
+        }
 
         ready = true;
         run.GameCompleted += Save;
+        expansion.WorldChanged += RequestSave;
+        rerolls.RerollsChanged += OnRerollsChanged;
         Save();
     }
 
     private void LateUpdate()
     {
-        if (Application.isFocused && Time.unscaledTime >= nextSave)
+        if (saveRequested || (Application.isFocused && Time.unscaledTime >= nextSave))
             Save();
     }
+
+    private void RequestSave() => saveRequested = true;
+    private void OnRerollsChanged(int _) => RequestSave();
 
     private void OnApplicationPause(bool paused)
     {
@@ -66,6 +85,10 @@ public sealed class RunSaveSession : MonoBehaviour
     {
         if (run != null)
             run.GameCompleted -= Save;
+        if (expansion != null)
+            expansion.WorldChanged -= RequestSave;
+        if (rerolls != null)
+            rerolls.RerollsChanged -= OnRerollsChanged;
     }
 
     private void Restore(RunSaveData snapshot)
@@ -99,19 +122,22 @@ public sealed class RunSaveSession : MonoBehaviour
         currency.AddCoins((int)Math.Min(int.MaxValue, snapshot.coins + snapshot.pendingPayout));
         run.RestoreElapsedTime(snapshot.elapsedSeconds);
 
-        // Expanded regions will be restored in a later save format.
-        if (regions.TryGetRegion(new HexCoordinates(0, 0), out Region start) &&
-            start.ContainsPoint(snapshot.position) && Mathf.Abs(snapshot.position.y - start.Center.y) < 2f)
+        foreach (Region region in regions.Regions)
         {
+            if (!region.ContainsPoint(snapshot.position) || Mathf.Abs(snapshot.position.y - region.Center.y) >= 2f)
+                continue;
+
             player.enabled = false;
             player.transform.SetPositionAndRotation(snapshot.position, Quaternion.Euler(0f, snapshot.facing, 0f));
             player.enabled = true;
             Physics.SyncTransforms();
+            break;
         }
     }
 
     private void Save()
     {
+        saveRequested = false;
         if (!ready || completionWritten)
             return;
 
@@ -129,9 +155,18 @@ public sealed class RunSaveSession : MonoBehaviour
             position = player.transform.position,
             facing = player.transform.eulerAngles.y,
             coins = currency.Coins,
-            pendingPayout = sellZone.PendingPayout
+            pendingPayout = sellZone.PendingPayout,
+            availableRerolls = rerolls.AvailableRerolls
         };
 
+        foreach (Region region in regions.Regions)
+        {
+            SellZone station = region.GetComponentInChildren<SellZone>();
+            if (station != null && station != sellZone)
+                snapshot.pendingPayout += station.PendingPayout;
+        }
+
+        expansion.CaptureWorld(snapshot);
         foreach (var item in inventory.Resources)
             snapshot.inventory.Add(new SavedAmount(item.Key.SaveId, item.Value));
         foreach (RepeatableUpgrade upgrade in upgrades)

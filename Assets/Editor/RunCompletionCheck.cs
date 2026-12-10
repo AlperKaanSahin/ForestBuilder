@@ -42,7 +42,7 @@ public static class RunCompletionCheck
                     return;
 
                 Require(Time.timeScale > 0, "Returning to the menu must resume simulation.");
-                Debug.Log("Run completion check passed: victory thresholds, region cap, results buttons, seed replay and best-time persistence.");
+                Debug.Log("Run completion check passed: victory thresholds, region cap, seed clipboard, results buttons, seed replay and best-time persistence.");
                 Stop();
                 return;
             }
@@ -83,6 +83,17 @@ public static class RunCompletionCheck
                     firstTime = run.ElapsedMilliseconds;
                     Require(firstTime > 0 && run.IsNewRecord && run.BestMilliseconds == firstTime && Time.timeScale == 0,
                         "The first finish must freeze the timer and set the record.");
+                    string previousClipboard = GUIUtility.systemCopyBuffer;
+                    try
+                    {
+                        ClickResultButton("Copy seed");
+                        Require(GUIUtility.systemCopyBuffer == FormattableString.Invariant($"{seed}"),
+                            "Copy seed did not place the run seed on the clipboard.");
+                    }
+                    finally
+                    {
+                        GUIUtility.systemCopyBuffer = previousClipboard;
+                    }
                     phase++;
                     ClickResultButton("Replay same seed");
                     break;

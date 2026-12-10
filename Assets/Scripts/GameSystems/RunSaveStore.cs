@@ -18,6 +18,38 @@ public sealed class RunSaveData
     public List<SavedAmount> inventory = new();
     public List<SavedAmount> upgrades = new();
     public List<string> unlocks = new();
+    public List<SavedExpansion> expansions = new();
+    public List<SavedOffer> rerolledOffers = new();
+    public int availableRerolls;
+}
+
+[Serializable]
+public struct SavedOffer
+{
+    public int q;
+    public int r;
+    public int rerollIndex;
+    public HexCoordinates Coordinates => new(q, r);
+
+    public SavedOffer(HexCoordinates coordinates, int rerollIndex)
+    {
+        q = coordinates.Q;
+        r = coordinates.R;
+        this.rerollIndex = rerollIndex;
+    }
+}
+
+[Serializable]
+public struct SavedExpansion
+{
+    public SavedOffer offer;
+    public int candidateIndex;
+
+    public SavedExpansion(SavedOffer offer, int candidateIndex)
+    {
+        this.offer = offer;
+        this.candidateIndex = candidateIndex;
+    }
 }
 
 [Serializable]
@@ -35,7 +67,7 @@ public struct SavedAmount
 
 public static class RunSaveStore
 {
-    private const int FormatVersion = 1;
+    private const int FormatVersion = 2;
     private static bool launchPending;
     private static RunSaveData resumeData;
     private static string SavePath
@@ -81,13 +113,15 @@ public static class RunSaveStore
                 return null;
 
             RunSaveData data = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(SavePath));
-            if (data == null || data.completed || data.format != FormatVersion ||
+            if (data == null || data.completed || data.format < 1 || data.format > FormatVersion ||
                 data.generation != RunSeed.GenerationVersion || data.coins < 0 ||
                 data.pendingPayout < 0 || data.pendingPayout > int.MaxValue ||
                 data.elapsedSeconds < 0 || !double.IsFinite(data.elapsedSeconds) ||
                 !float.IsFinite(data.position.x) || !float.IsFinite(data.position.y) ||
                 !float.IsFinite(data.position.z) || !float.IsFinite(data.facing) ||
-                data.inventory == null || data.upgrades == null || data.unlocks == null)
+                data.inventory == null || data.upgrades == null || data.unlocks == null ||
+                (data.format >= 2 && (data.expansions == null || data.rerolledOffers == null ||
+                    data.availableRerolls < 0)))
                 return null;
 
             return data;
