@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf2bc63a9a495241829d820e1ab33f9, type: 3}
+  m_Name: Obsidian
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
+  displayName: Obsidian
+  saveId: obsidian
+  baseSellValue: 8
+  stackVisualPrefab: {fileID: 2028023881883197815, guid: dce37ac1ce1df184591f0ebd553a3079, type: 3}
+  groundPiecePrefab: {fileID: 2651497399681047002, guid: 2ce52e4e6ede15d41927a8adb6e4582a, type: 3}
+  harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}
+  carryRotation: {x: 0, y: 0, z: 0}
+  carryPositionOffset: {x: 0, y: 0, z: 0}
