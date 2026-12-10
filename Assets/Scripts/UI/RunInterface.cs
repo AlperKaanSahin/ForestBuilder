@@ -1,0 +1,211 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public sealed class RunInterface : MonoBehaviour
+{
+    [SerializeField] private GameCompletionSystem run;
+    [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private TMP_FontAsset font;
+    [SerializeField] private Sprite panelSprite;
+    [SerializeField] private RectTransform minimap;
+
+    private static readonly Color32 Panel = new Color32(28, 47, 41, 250);
+    private static readonly Color32 Card = new Color32(53, 80, 69, 255);
+    private static readonly Color32 Cream = new Color32(248, 242, 221, 255);
+    private static readonly Color32 Sage = new Color32(202, 219, 203, 255);
+    private static readonly Color32 Gold = new Color32(253, 207, 115, 255);
+
+    private Canvas canvas;
+    private RectTransform hud;
+    private TMP_Text carryValue, coinValue, regionValue, timeValue;
+    private RectTransform results;
+    private TMP_Text finishTime, bestTime, resultSeed;
+    private Button replayButton, menuButton;
+    private long shownSecond = -1;
+    private int shownCoins = -1, shownRegions = -1, shownCarry = -1, shownCapacity = -1;
+    private float previousTopInset = -1f;
+    private bool loading;
+
+    private void Awake()
+    {
+        canvas = GetComponent<Canvas>();
+        BuildHud();
+        BuildResults();
+        run.GameCompleted += ShowResults;
+    }
+
+    private void OnDestroy()
+    {
+        if (run != null)
+            run.GameCompleted -= ShowResults;
+    }
+
+    private void Update()
+    {
+        float topInset = (Screen.height - Screen.safeArea.yMax) / canvas.scaleFactor;
+        if (!Mathf.Approximately(previousTopInset, topInset))
+        {
+            previousTopInset = topInset;
+            hud.anchoredPosition = new Vector2(0f, -24f - topInset);
+            minimap.anchoredPosition = new Vector2(-38f, -159f - topInset);
+        }
+
+        if (shownCarry != inventory.TotalAmount || shownCapacity != inventory.MaxCapacity)
+        {
+            shownCarry = inventory.TotalAmount;
+            shownCapacity = inventory.MaxCapacity;
+            carryValue.text = $"{shownCarry} / {shownCapacity}";
+        }
+
+        if (shownCoins != run.CurrentCoins)
+        {
+            shownCoins = run.CurrentCoins;
+            coinValue.text = $"{shownCoins} / {run.RequiredCoins}";
+        }
+
+        if (shownRegions != run.CurrentRegions)
+        {
+            shownRegions = run.CurrentRegions;
+            regionValue.text = $"{shownRegions} / {run.RequiredRegions}";
+        }
+
+        long second = run.ElapsedMilliseconds / 1000;
+        if (shownSecond != second)
+        {
+            shownSecond = second;
+            timeValue.text = FormatTime(run.ElapsedMilliseconds, false);
+        }
+    }
+
+    private void BuildHud()
+    {
+        hud = AddRect("Run HUD", transform, Vector2.up, Vector2.one, new Vector2(0.5f, 1f),
+            new Vector2(0f, -24f), new Vector2(-72f, 116f));
+        hud.SetAsFirstSibling();
+        Paint(hud, Panel, false);
+        carryValue = AddHudCell("Carry", 0f, Cream);
+        coinValue = AddHudCell("Coins", 0.25f, Gold);
+        regionValue = AddHudCell("Regions", 0.5f, Cream);
+        timeValue = AddHudCell("Time", 0.75f, Cream);
+    }
+
+    private TMP_Text AddHudCell(string title, float left, Color tint)
+    {
+        RectTransform cell = AddRect(title, hud, new Vector2(left, 0f),
+            new Vector2(left + 0.25f, 1f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+        Label(title, cell, new Vector2(0f, 20f), 36f, 24f, Sage);
+        return Label("", cell, new Vector2(0f, -17f), 42f, 34f, tint, true);
+    }
+
+    private void BuildResults()
+    {
+        results = AddRect("Run Results", transform, Vector2.zero, Vector2.one,
+            new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+        Image backdrop = results.gameObject.AddComponent<Image>();
+        backdrop.color = new Color32(7, 15, 12, 183);
+
+        RectTransform panel = AddRect("Results Panel", results, new Vector2(0.1f, 0.5f),
+            new Vector2(0.9f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, 640f));
+        Paint(panel, Panel, false);
+        Label("Run complete", panel, new Vector2(0f, 252f), 72f, 53f, Cream, true);
+        resultSeed = Label("", panel, new Vector2(0f, 188f), 42f, 29f, Sage);
+        finishTime = Label("", panel, new Vector2(0f, 88f), 92f, 74f, Gold, true);
+        bestTime = Label("", panel, new Vector2(0f, -4f), 84f, 32f, Cream);
+        replayButton = AddButton("Replay same seed", panel, -129f, Gold, Panel, RepeatSeed);
+        menuButton = AddButton("Main menu", panel, -226f, Card, Cream, ReturnToMenu);
+        results.gameObject.SetActive(false);
+    }
+
+    private Button AddButton(string text, Transform parent, float y, Color background, Color foreground, Action action)
+    {
+        RectTransform rect = AddRect(text, parent, new Vector2(0.08f, 0.5f), new Vector2(0.92f, 0.5f),
+            new Vector2(0.5f, 0.5f), new Vector2(0f, y), new Vector2(0f, 76f));
+        Button button = rect.gameObject.AddComponent<Button>();
+        button.targetGraphic = Paint(rect, background, true);
+        button.onClick.AddListener(() => action());
+        Label(text, rect, Vector2.zero, 74f, 35f, foreground, true);
+        return button;
+    }
+
+    private void ShowResults()
+    {
+        resultSeed.text = $"Seed {run.Seed}";
+        finishTime.text = FormatTime(run.ElapsedMilliseconds, true);
+        string best = FormatTime(run.BestMilliseconds, true);
+        bestTime.text = run.IsNewRecord ? $"New seed record  ·  {best}" : $"Best on this seed  ·  {best}";
+        results.SetAsLastSibling();
+        results.gameObject.SetActive(true);
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(replayButton.gameObject);
+    }
+
+    private void RepeatSeed() => Load("SampleScene", true);
+
+    private void ReturnToMenu() => Load("MainMenu", false);
+
+    private void Load(string scene, bool sameSeed)
+    {
+        if (loading)
+            return;
+
+        loading = true;
+        replayButton.interactable = false;
+        menuButton.interactable = false;
+        if (sameSeed)
+            RunSeed.Begin(run.Seed);
+
+        SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
+    }
+
+    private static string FormatTime(long milliseconds, bool showMilliseconds)
+    {
+        long seconds = milliseconds / 1000;
+        string time = $"{seconds / 60:00}:{seconds % 60:00}";
+        return showMilliseconds ? $"{time}.{milliseconds % 1000:000}" : time;
+    }
+
+    private Image Paint(RectTransform rect, Color tint, bool raycast)
+    {
+        Image image = rect.gameObject.AddComponent<Image>();
+        image.sprite = panelSprite;
+        image.type = Image.Type.Sliced;
+        image.color = tint;
+        image.raycastTarget = raycast;
+        return image;
+    }
+
+    private TMP_Text Label(string text, Transform parent, Vector2 position, float height, float size,
+        Color tint, bool bold = false)
+    {
+        RectTransform rect = AddRect("Label", parent, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f),
+            new Vector2(0.5f, 0.5f), position, new Vector2(0f, height));
+        TMP_Text label = rect.gameObject.AddComponent<TextMeshProUGUI>();
+        label.font = font;
+        label.text = text;
+        label.alignment = TextAlignmentOptions.Center;
+        label.fontSize = size;
+        label.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
+        label.color = tint;
+        label.raycastTarget = false;
+        return label;
+    }
+
+    private static RectTransform AddRect(string name, Transform parent, Vector2 min, Vector2 max,
+        Vector2 pivot, Vector2 position, Vector2 size)
+    {
+        GameObject child = new GameObject(name, typeof(RectTransform));
+        child.layer = parent.gameObject.layer;
+        RectTransform rect = child.GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.anchorMin = min;
+        rect.anchorMax = max;
+        rect.pivot = pivot;
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+        return rect;
+    }
+}

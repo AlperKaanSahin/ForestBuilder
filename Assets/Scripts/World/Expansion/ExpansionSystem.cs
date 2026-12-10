@@ -35,7 +35,7 @@ public class ExpansionSystem : MonoBehaviour
             return false;
         }
 
-        if (data == null || data.Biome == null)
+        if (data == null || data.Biome == null || !regionFactory.CanCreateRegion(coordinates))
             return false;
 
         int cost = CurrentCost;

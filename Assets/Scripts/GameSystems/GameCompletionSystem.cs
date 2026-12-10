@@ -1,10 +1,9 @@
-
 using System;
+using System.Globalization;
 using UnityEngine;
 
 public class GameCompletionSystem : MonoBehaviour
 {
-    [Header("References")]
     [SerializeField] private RegionManager regionManager;
     [SerializeField] private PlayerCurrency playerCurrency;
 
@@ -12,100 +11,75 @@ public class GameCompletionSystem : MonoBehaviour
     [SerializeField, Min(1)] private int requiredRegions = 10;
     [SerializeField, Min(0)] private int requiredCoins = 500;
 
-    private bool isCompleted;
+    private const int ScoreRulesVersion = 1;
+    private double elapsedSeconds;
+    private float previousTimeScale;
+    private bool applicationPaused;
+    private bool applicationFocused;
 
-    public bool IsCompleted => isCompleted;
-
+    public bool IsCompleted { get; private set; }
     public int RequiredRegions => requiredRegions;
     public int RequiredCoins => requiredCoins;
-
-    public int CurrentRegions =>
-        regionManager != null ? regionManager.RegionCount : 0;
-
-    public int CurrentCoins =>
-        playerCurrency != null ? playerCurrency.Coins : 0;
+    public int CurrentRegions => regionManager.RegionCount;
+    public int CurrentCoins => playerCurrency.Coins;
+    public int Seed { get; private set; }
+    public long ElapsedMilliseconds => (long)(elapsedSeconds * 1000);
+    public long BestMilliseconds { get; private set; }
+    public bool IsNewRecord { get; private set; }
 
     public event Action GameCompleted;
 
-    private void Start()
+    private void Awake()
     {
-        Debug.Log("GameCompletionSystem started!");
+        Seed = RunSeed.Value;
+        applicationFocused = Application.isFocused;
 
         if (regionManager == null || playerCurrency == null)
         {
-            Debug.LogError(
-                "GameCompletionSystem: Missing references.",
-                this
-            );
-
+            Debug.LogError("GameCompletionSystem requires a region manager and player currency.", this);
             enabled = false;
             return;
         }
 
-        regionManager.RegionRegistered += OnRegionRegistered;
-        playerCurrency.CoinsChanged += OnCoinsChanged;
-
-        Debug.Log(
-            $"Initial state | Regions: {CurrentRegions} | " +
-            $"Coins: {CurrentCoins}"
-        );
-
-        CheckCompletion();
+        regionManager.RegionLimit = requiredRegions;
     }
 
-    private void OnDestroy()
+    private void LateUpdate()
     {
-        if (regionManager != null)
-            regionManager.RegionRegistered -= OnRegionRegistered;
-
-        if (playerCurrency != null)
-            playerCurrency.CoinsChanged -= OnCoinsChanged;
-    }
-
-    private void OnRegionRegistered(Region region)
-    {
-        CheckCompletion();
-    }
-
-    private void OnCoinsChanged(int coins)
-    {
-        CheckCompletion();
-    }
-
-    private void CheckCompletion()
-    {
-        bool regionsCompleted = CurrentRegions >= requiredRegions;
-        bool coinsCompleted = CurrentCoins >= requiredCoins;
-
-        Debug.Log(
-            $"Completion check | " +
-            $"Regions: {CurrentRegions}/{requiredRegions} ({regionsCompleted}) | " +
-            $"Coins: {CurrentCoins}/{requiredCoins} ({coinsCompleted}) | " +
-            $"Already Completed: {isCompleted}"
-        );
-
-        if (isCompleted)
+        if (IsCompleted || applicationPaused || !applicationFocused || Time.timeScale <= 0f)
             return;
 
-        if (!regionsCompleted || !coinsCompleted)
-            return;
-
-        CompleteGame();
+        elapsedSeconds += Time.unscaledDeltaTime;
+        if (CurrentRegions >= requiredRegions && CurrentCoins >= requiredCoins)
+            CompleteGame();
     }
 
     private void CompleteGame()
     {
-        if (isCompleted)
-            return;
+        IsCompleted = true;
+        string recordKey = FormattableString.Invariant(
+            $"ForestBuilder.BestTime.g{RunSeed.GenerationVersion}.s{ScoreRulesVersion}.{Seed}.{requiredRegions}.{requiredCoins}");
+        IsNewRecord = !long.TryParse(PlayerPrefs.GetString(recordKey), NumberStyles.None,
+            CultureInfo.InvariantCulture, out long previousBest) || ElapsedMilliseconds < previousBest;
+        BestMilliseconds = IsNewRecord ? ElapsedMilliseconds : previousBest;
+        if (IsNewRecord)
+        {
+            PlayerPrefs.SetString(recordKey, BestMilliseconds.ToString(CultureInfo.InvariantCulture));
+            PlayerPrefs.Save();
+        }
 
-        Debug.LogWarning(
-            $"GAME COMPLETED! " +
-            $"Regions: {CurrentRegions}/{requiredRegions} | " +
-            $"Coins: {CurrentCoins}/{requiredCoins}"
-        );
-
-        isCompleted = true;
-
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
         GameCompleted?.Invoke();
+    }
+
+    private void OnApplicationFocus(bool hasFocus) => applicationFocused = hasFocus;
+
+    private void OnApplicationPause(bool paused) => applicationPaused = paused;
+
+    private void OnDestroy()
+    {
+        if (IsCompleted)
+            Time.timeScale = previousTimeScale;
     }
 }
