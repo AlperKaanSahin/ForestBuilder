@@ -21,6 +21,32 @@ public sealed class RunSaveData
     public List<SavedExpansion> expansions = new();
     public List<SavedOffer> rerolledOffers = new();
     public int availableRerolls;
+    public List<SavedNodeState> harvestedNodes = new();
+    public List<SavedGroundPiece> groundPieces = new();
+}
+
+[Serializable]
+public struct SavedNodeState
+{
+    public int q;
+    public int r;
+    public int index;
+    public int health;
+}
+
+[Serializable]
+public struct SavedGroundPiece
+{
+    public string resourceId;
+    public int amount;
+    public Vector3 position;
+    public Quaternion rotation;
+    public Vector3 velocity;
+    public Vector3 angularVelocity;
+    public bool collectible;
+    public bool sleeping;
+    public int visualVariant;
+    public Vector3 visualScale;
 }
 
 [Serializable]
@@ -67,7 +93,7 @@ public struct SavedAmount
 
 public static class RunSaveStore
 {
-    private const int FormatVersion = 2;
+    private const int FormatVersion = 3;
     private static bool launchPending;
     private static RunSaveData resumeData;
     private static string SavePath
@@ -121,7 +147,8 @@ public static class RunSaveStore
                 !float.IsFinite(data.position.z) || !float.IsFinite(data.facing) ||
                 data.inventory == null || data.upgrades == null || data.unlocks == null ||
                 (data.format >= 2 && (data.expansions == null || data.rerolledOffers == null ||
-                    data.availableRerolls < 0)))
+                    data.availableRerolls < 0)) ||
+                (data.format >= 3 && (data.harvestedNodes == null || data.groundPieces == null)))
                 return null;
 
             return data;

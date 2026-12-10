@@ -16,3 +16,4 @@ MonoBehaviour:
   saveId: stone
   baseSellValue: 2
   stackVisualPrefab: {fileID: 4037907804712432584, guid: 8e604366f03f1714cae7b7d4cdd9e5b7, type: 3}
+  groundPiecePrefab: {fileID: 6010537983715921436, guid: 5ed904b487eb9ca46b90f16b02468b87, type: 3}

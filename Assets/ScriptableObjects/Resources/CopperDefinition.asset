@@ -16,3 +16,4 @@ MonoBehaviour:
   saveId: copper
   baseSellValue: 6
   stackVisualPrefab: {fileID: 4849460273637974007, guid: 018658479cb2c574c9980cb64997f4c3, type: 3}
+  groundPiecePrefab: {fileID: 6010537983715921436, guid: bcea4bbedd0f4e34c8807f282e04f1a9, type: 3}

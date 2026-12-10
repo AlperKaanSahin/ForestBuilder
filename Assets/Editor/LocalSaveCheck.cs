@@ -25,6 +25,10 @@ public static class LocalSaveCheck
     private static Vector3 testPosition;
     private static string[] expectedWorld;
     private static string[] expectedOffer;
+    private static SavedGroundPiece[] expectedPieces;
+    private static int damagedNodeIndex;
+    private static int depletedNodeIndex;
+    private static int damagedHealth;
     private static double deadline;
 
     [MenuItem("Forest Builder/Verify Local Save")]
@@ -90,7 +94,6 @@ public static class LocalSaveCheck
                     rerolls.GrantRerolls(1);
                     remainingRerolls = rerolls.AvailableRerolls;
                     nextCost = expansion.CurrentCost;
-                    expectedWorld = WorldSignature(manager);
                     expectedOffer = OfferSignature(offer);
                     Require(manager.TryGetRegion(SecondHex, out Region destination), "The second region was not registered.");
                     testPosition = destination.Center + new Vector3(0f, 0.15f, 0f);
@@ -104,12 +107,19 @@ public static class LocalSaveCheck
                     controller.enabled = false;
                     controller.transform.SetPositionAndRotation(testPosition, Quaternion.Euler(0f, 71f, 0f));
                     controller.enabled = true;
+                    HarvestTestNodes(manager, destination);
+                    expectedWorld = WorldSignature(manager);
                     run.RestoreElapsedTime(42.375);
                     run.gameObject.SendMessage("OnApplicationPause", true);
                     RunSaveData snapshot = RunSaveStore.Load();
                     Require(snapshot.seed == seed && snapshot.elapsedSeconds == 42.375 && snapshot.coins == SavedCoins &&
                         snapshot.expansions.Count == 2 && snapshot.rerolledOffers.Count == 1,
                         "Pause did not write the live state.");
+                    Require(snapshot.harvestedNodes.Count == 2, "Expected one depleted and one damaged node.");
+                    expectedPieces = snapshot.groundPieces.ToArray();
+                    Require(expectedPieces.Length >= 2 && expectedPieces.Any(piece => piece.collectible) &&
+                        expectedPieces.Any(piece => !piece.collectible && piece.velocity.y > 0f),
+                        "The save did not capture both resting and airborne pieces.");
                     SceneManager.LoadSceneAsync("MainMenu");
                     phase++;
                     break;
@@ -134,9 +144,19 @@ public static class LocalSaveCheck
                         Mathf.Abs(Mathf.DeltaAngle(71f, player.eulerAngles.y)) < 0.1f,
                         "Continue did not restore the player's position or facing.");
                     var restored = Object.FindFirstObjectByType<ExpansionSystem>();
+                    var restoredManager = Object.FindFirstObjectByType<RegionManager>();
                     Require(restored.ExpansionCount == 2 && restored.CurrentCost == nextCost &&
-                        expectedWorld.SequenceEqual(WorldSignature(Object.FindFirstObjectByType<RegionManager>())),
+                        expectedWorld.SequenceEqual(WorldSignature(restoredManager)),
                         "Continue did not reproduce the selected regions or their resource placement.");
+                    Require(restoredManager.TryGetRegion(new HexCoordinates(0, 0), out Region starter) &&
+                        (starter.GeneratedNodes[depletedNodeIndex] == null ||
+                            !starter.GeneratedNodes[depletedNodeIndex].gameObject.activeSelf),
+                        "A depleted node returned after Continue.");
+                    Require(restoredManager.TryGetRegion(SecondHex, out Region destinationRegion) &&
+                        destinationRegion.GeneratedNodes[damagedNodeIndex].RemainingHealth == damagedHealth,
+                        "The partially harvested node recovered health after Continue.");
+                    VerifyGroundPieces(RunSaveStore.Load());
+                    VerifyRestoredPickup(run, player.position);
                     var restoredOffer = restored.GetOrCreateOffer(FrontierHex);
                     Require(restoredOffer.RerollIndex == 1 && expectedOffer.SequenceEqual(OfferSignature(restoredOffer)) &&
                         Object.FindFirstObjectByType<RerollSystem>().AvailableRerolls == remainingRerolls,
@@ -152,7 +172,7 @@ public static class LocalSaveCheck
                 case 4 when run != null && run.ElapsedSeconds > 42.375:
                     File.WriteAllText(SavePath, "{invalid json");
                     Require(RunSaveStore.Load() == null, "A corrupt save was accepted.");
-                    Debug.Log("Local save check passed: player state, timer, expanded hexes, resource placement, offer order, next reroll and corrupt file.");
+                    Debug.Log("Local save check passed: hexes, rerolls, partial and depleted nodes, ground piece restore and pickup, player state and corrupt file.");
                     Finish(true);
                     break;
             }
@@ -162,6 +182,73 @@ public static class LocalSaveCheck
             Debug.LogException(exception);
             Finish(false);
         }
+    }
+
+    private static void HarvestTestNodes(RegionManager manager, Region destination)
+    {
+        Require(manager.TryGetRegion(new HexCoordinates(0, 0), out Region starter), "Missing starter region.");
+        damagedHealth = 0;
+        for (int index = 0; index < destination.GeneratedNodes.Count; index++)
+        {
+            ResourceNode node = destination.GeneratedNodes[index];
+            if (node.InitialHealth <= 1)
+                continue;
+            damagedNodeIndex = index;
+            node.TakeDamage(1);
+            damagedHealth = node.RemainingHealth;
+            break;
+        }
+        Require(damagedHealth > 0, "No partially harvestable node in the destination.");
+        ResourceNode depleted = starter.GeneratedNodes[0];
+        depletedNodeIndex = 0;
+        Require(depleted.TakeDamage(depleted.InitialHealth), "Could not deplete the starter node.");
+
+        var pieces = Object.FindObjectsByType<ResourcePiece>(FindObjectsSortMode.None);
+        Require(pieces.Length >= 3, "The depleted node did not spawn enough pieces for the test.");
+        pieces[0].Collect();
+        pieces[1].RestorePickupState(2, true);
+        pieces[1].GetComponent<Rigidbody>().Sleep();
+        Rigidbody airborne = pieces[2].GetComponent<Rigidbody>();
+        airborne.linearVelocity = Vector3.up * 2f;
+        airborne.angularVelocity = Vector3.right;
+    }
+
+    private static void VerifyGroundPieces(RunSaveData snapshot)
+    {
+        Require(snapshot != null && snapshot.groundPieces.Count == expectedPieces.Length &&
+            Object.FindObjectsByType<ResourcePiece>(FindObjectsSortMode.None).Length == expectedPieces.Length,
+            "A ground piece was lost, duplicated or respawned from a depleted node.");
+        foreach (SavedGroundPiece expected in expectedPieces)
+        {
+            Require(snapshot.groundPieces.Any(actual => actual.resourceId == expected.resourceId &&
+                actual.amount == expected.amount && Vector3.Distance(actual.position, expected.position) < 0.001f &&
+                Quaternion.Angle(actual.rotation, expected.rotation) < 0.1f &&
+                Vector3.Distance(actual.velocity, expected.velocity) < 0.001f &&
+                Vector3.Distance(actual.angularVelocity, expected.angularVelocity) < 0.001f &&
+                actual.collectible == expected.collectible && actual.visualVariant == expected.visualVariant &&
+                Vector3.Distance(actual.visualScale, expected.visualScale) < 0.001f),
+                "A ground piece changed state when restored.");
+        }
+    }
+
+    private static void VerifyRestoredPickup(GameCompletionSystem run, Vector3 playerPosition)
+    {
+        ResourcePiece piece = Object.FindObjectsByType<ResourcePiece>(FindObjectsSortMode.None)
+            .First(candidate => candidate.IsCollectible);
+        var inventory = Object.FindFirstObjectByType<PlayerInventory>();
+        int carriedBefore = inventory.GetAmount(piece.Resource);
+        int amount = piece.Amount;
+        piece.transform.position = playerPosition + Vector3.up * 0.25f;
+        Physics.SyncTransforms();
+        Object.FindFirstObjectByType<ResourcePickup>().SendMessage("Update");
+        Require(!piece.gameObject.activeSelf && inventory.GetAmount(piece.Resource) == carriedBefore + amount,
+            "A restored piece was not collectible.");
+
+        run.gameObject.SendMessage("OnApplicationPause", true);
+        RunSaveData snapshot = RunSaveStore.Load();
+        Require(snapshot != null && snapshot.groundPieces.Count == expectedPieces.Length - 1,
+            "A collected piece was included in the next save.");
+        run.gameObject.SendMessage("OnApplicationPause", false);
     }
 
     private static void AddResource(PlayerInventory inventory, CarryStackVisual carry, string resourceName, int amount)

@@ -16,3 +16,4 @@ MonoBehaviour:
   saveId: gold
   baseSellValue: 18
   stackVisualPrefab: {fileID: 765331798459691638, guid: c2ea6f8352cb3014fa51d7c909c62122, type: 3}
+  groundPiecePrefab: {fileID: 2955302404762544362, guid: 8a3a596a2adb3874b9e036cb483eeb68, type: 3}

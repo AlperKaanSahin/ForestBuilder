@@ -42,7 +42,7 @@ public class ResourcePickup : MonoBehaviour
                     );
                 }
 
-                Destroy(resourcePiece.gameObject);
+                resourcePiece.Collect();
             }
             else
             {

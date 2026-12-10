@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Region : MonoBehaviour
@@ -21,6 +22,14 @@ public class Region : MonoBehaviour
 
     public float Radius => radius;
     public Vector3 Center => transform.position;
+    public IReadOnlyList<ResourceNode> GeneratedNodes => generatedNodes;
+
+    private readonly List<ResourceNode> generatedNodes = new();
+
+    public void ClearGeneratedNodes() => generatedNodes.Clear();
+
+    public void RegisterGeneratedNodes(ResourceCluster cluster) =>
+        generatedNodes.AddRange(cluster.GetComponentsInChildren<ResourceNode>());
 
     public bool ContainsPoint(Vector3 worldPosition)
     {
