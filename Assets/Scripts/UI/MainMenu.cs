@@ -75,10 +75,13 @@ public sealed class MainMenu : MonoBehaviour
 
         string text = seedInput.text.Trim();
         int generation = RunSeed.LatestGenerationVersion;
-        if (text.StartsWith("v1:", StringComparison.Ordinal))
+        int separator = text.IndexOf(':');
+        if (separator > 1 && text[0] == 'v' &&
+            int.TryParse(text.Substring(1, separator - 1), NumberStyles.None, CultureInfo.InvariantCulture, out int version) &&
+            version >= 1 && version <= RunSeed.LatestGenerationVersion)
         {
-            generation = 1;
-            text = text.Substring(3);
+            generation = version;
+            text = text.Substring(separator + 1);
         }
         int seed;
         if (text.Length == 0)

@@ -18,6 +18,7 @@ public sealed class ExplorerAnimation : MonoBehaviour
     private GameObject equippedTool;
     private GameObject equippedToolPrefab;
     private bool sweeping;
+    private bool fishing;
 
     private void Awake()
     {
@@ -48,13 +49,20 @@ public sealed class ExplorerAnimation : MonoBehaviour
         ResourceNode target = harvester != null ? harvester.Target : null;
         bool recovering = harvester != null && Time.time - harvester.LastHitTime < 0.13f;
         if (target != null)
+        {
             sweeping = target is CropResource;
+            fishing = target is FishingSpot;
+        }
         else if (!recovering)
+        {
             sweeping = false;
+            fishing = false;
+        }
         UpdateTool(target, recovering);
         if (!walking && target != null)
         {
-            heading = target.transform.position - player.position;
+            Vector3 lookPosition = target is FishingSpot spot ? spot.LookPosition : target.transform.position;
+            heading = lookPosition - player.position;
             heading.y = 0f;
         }
 
@@ -80,7 +88,10 @@ public sealed class ExplorerAnimation : MonoBehaviour
         float sweep = recovering
             ? Mathf.Lerp(45f, 0f, (Time.time - harvester.LastHitTime) / 0.13f)
             : target != null ? Mathf.Lerp(-65f, 45f, Mathf.SmoothStep(0f, 1f, harvester.SwingProgress)) : 0f;
-        rightArm.localRotation = sweeping
+        float cast = target != null ? Mathf.Lerp(-120f, -48f, Mathf.SmoothStep(0f, 1f, harvester.SwingProgress)) : -48f;
+        rightArm.localRotation = fishing
+            ? Quaternion.Euler(Mathf.Lerp(swing * 23f, cast, harvestBlend), 0f, 8f * harvestBlend)
+            : sweeping
             ? Quaternion.Euler(Mathf.Lerp(swing * 23f, -55f, harvestBlend), sweep * harvestBlend, 13f * harvestBlend)
             : Quaternion.Euler(Mathf.Lerp(swing * 23f - idle * 2f, chop, harvestBlend), 0f, 14f * harvestBlend);
     }

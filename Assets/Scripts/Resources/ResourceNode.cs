@@ -16,6 +16,8 @@ public abstract class ResourceNode : MonoBehaviour
 
     public event Action Depleted;
 
+    public virtual bool CanHarvestFrom(Vector3 position) => true;
+
     protected void InitializeNode(int health)
     {
         InitialHealth = health;

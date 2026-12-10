@@ -2,7 +2,7 @@ using UnityEngine;
 
 public static class RunSeed
 {
-    public const int LatestGenerationVersion = 2;
+    public const int LatestGenerationVersion = 3;
     public static int GenerationVersion { get; private set; } = LatestGenerationVersion;
     public const int DefaultSeed = 12345;
     public static int Value { get; private set; } = DefaultSeed;
