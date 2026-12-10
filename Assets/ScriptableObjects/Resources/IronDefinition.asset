@@ -16,3 +16,4 @@ MonoBehaviour:
   saveId: iron
   baseSellValue: 10
   stackVisualPrefab: {fileID: 5697685208253651003, guid: a78a5a7635d48f84e8358dc58bf3b7c5, type: 3}
+  groundPiecePrefab: {fileID: 2497757833108795593, guid: 34862a0dbe4081741aad949c4015412d, type: 3}

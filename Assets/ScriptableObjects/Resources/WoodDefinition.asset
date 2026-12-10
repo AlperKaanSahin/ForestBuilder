@@ -16,3 +16,4 @@ MonoBehaviour:
   saveId: wood
   baseSellValue: 1
   stackVisualPrefab: {fileID: 4037907804712432584, guid: d997cb2938efd58478e6de29021aa392, type: 3}
+  groundPiecePrefab: {fileID: 6010537983715921436, guid: e5320b9eddb59924c88214e7a3d5fa9a, type: 3}

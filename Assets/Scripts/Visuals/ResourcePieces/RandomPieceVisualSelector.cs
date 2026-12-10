@@ -20,6 +20,7 @@ public class RandomPieceVisualSelector : MonoBehaviour
 
     private MeshFilter meshFilter;
     private MeshRenderer meshRenderer;
+    public int VariantIndex { get; private set; } = -1;
 
     private void Awake()
     {
@@ -41,6 +42,17 @@ public class RandomPieceVisualSelector : MonoBehaviour
         }
 
         int index = Random.Range(0, meshVariants.Length);
+        Vector3 scale = transform.localScale;
+        if (randomizeScale)
+            scale = Vector3.one * Random.Range(Mathf.Min(scaleRange.x, scaleRange.y), Mathf.Max(scaleRange.x, scaleRange.y));
+
+        ApplyVariant(index, scale);
+    }
+
+    public void ApplyVariant(int index, Vector3 scale)
+    {
+        if (meshVariants == null || index < 0 || index >= meshVariants.Length)
+            return;
 
         Mesh selectedMesh = meshVariants[index];
 
@@ -54,6 +66,8 @@ public class RandomPieceVisualSelector : MonoBehaviour
         }
 
         meshFilter.sharedMesh = selectedMesh;
+        VariantIndex = index;
+        transform.localScale = scale;
 
         if (primaryMaterial != null)
         {
@@ -74,16 +88,6 @@ public class RandomPieceVisualSelector : MonoBehaviour
                     primaryMaterial
                 };
             }
-        }
-
-        if (randomizeScale)
-        {
-            float scale = Random.Range(
-                Mathf.Min(scaleRange.x, scaleRange.y),
-                Mathf.Max(scaleRange.x, scaleRange.y)
-            );
-
-            transform.localScale = Vector3.one * scale;
         }
 
         ResourcePiece piece = GetComponentInParent<ResourcePiece>();

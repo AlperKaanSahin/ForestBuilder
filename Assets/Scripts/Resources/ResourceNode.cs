@@ -10,14 +10,24 @@ public abstract class ResourceNode : MonoBehaviour
     private bool isDepleted;
 
     public ResourceDefinition Resource => resource;
+    public int InitialHealth { get; private set; }
+    public int RemainingHealth => Mathf.Max(0, currentHealth);
 
     public event Action Depleted;
 
     protected void InitializeNode(int health)
     {
+        InitialHealth = health;
         currentHealth = health;
         isInitialized = true;
         isDepleted = false;
+    }
+
+    public void RestoreHealth(int health)
+    {
+        currentHealth = Mathf.Clamp(health, 0, InitialHealth);
+        if (currentHealth == 0)
+            RemoveNode();
     }
 
     public bool TakeDamage(int damage)
@@ -47,6 +57,13 @@ public abstract class ResourceNode : MonoBehaviour
 
         Depleted?.Invoke();
 
+        RemoveNode();
+    }
+
+    private void RemoveNode()
+    {
+        isDepleted = true;
+        gameObject.SetActive(false);
         Destroy(gameObject);
     }
 }

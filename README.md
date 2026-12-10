@@ -191,7 +191,6 @@ Forest Builder is under active development and is not yet a finished game.
 - Additional resource types and environments
 - Workers and automation
 - Production and crafting systems
-- World state persistence for harvested resources and ground pickups
 - Visual changes for selected upgrade levels
 - Improved UI and gameplay feedback
 - Sound and visual effects
@@ -212,6 +211,7 @@ The development roadmap may change as the gameplay is tested and new requirement
 ## Local run save
 
 - Continue restores the seed, elapsed active time, coins, inventory, upgrades, resource unlocks, unlocked hexes and the player's position. Each purchased hex is regenerated from its original offer and selected card. The remaining rerolls and the current offer index for each rerolled frontier are restored.
+- Damaged nodes retain their remaining health. Depleted nodes stay removed, and uncollected resource pieces return with their original quantity, visual variant, pose and physics state.
 - The results screen displays the run seed and can copy it to the clipboard.
 - The game writes a single versioned save during play and on application pause, focus loss and exit. Pending sales are settled once on resume. A completed run leaves its seed record and clears Continue.
 - In the Unity Editor, run **Forest Builder > Verify Local Save** outside Play Mode. The check uses a temporary slot separate from the player's save.

@@ -48,6 +48,11 @@ public sealed class RunSaveSession : MonoBehaviour
                 }
                 rerolls.RestoreCount(snapshot.availableRerolls);
             }
+            if (snapshot.format >= 3 && !RestoreResources(snapshot))
+            {
+                Debug.LogError("The saved resource state could not be restored. The save file was preserved.", this);
+                return;
+            }
             Restore(snapshot);
         }
 
@@ -135,6 +140,99 @@ public sealed class RunSaveSession : MonoBehaviour
         }
     }
 
+    private bool RestoreResources(RunSaveData snapshot)
+    {
+        var nodes = new Dictionary<ResourceNode, int>();
+        foreach (SavedNodeState state in snapshot.harvestedNodes)
+        {
+            if (!regions.TryGetRegion(new HexCoordinates(state.q, state.r), out Region region) ||
+                state.index < 0 || state.index >= region.GeneratedNodes.Count)
+                return false;
+
+            ResourceNode node = region.GeneratedNodes[state.index];
+            if (node == null || state.health < 0 || state.health >= node.InitialHealth ||
+                !nodes.TryAdd(node, state.health))
+                return false;
+        }
+
+        foreach (SavedGroundPiece state in snapshot.groundPieces)
+        {
+            if (state.amount <= 0 || string.IsNullOrEmpty(state.resourceId) ||
+                !resourcesById.TryGetValue(state.resourceId, out ResourceDefinition resource) ||
+                resource.GroundPiecePrefab == null || resource.GroundPiecePrefab.Resource != resource ||
+                !IsFinite(state.position) || !IsFinite(state.velocity) || !IsFinite(state.angularVelocity) ||
+                !IsFinite(state.visualScale) || !IsFinite(new Vector3(state.rotation.x, state.rotation.y, state.rotation.z)) ||
+                !float.IsFinite(state.rotation.w))
+                return false;
+        }
+
+        foreach (var node in nodes)
+            node.Key.RestoreHealth(node.Value);
+
+        foreach (SavedGroundPiece state in snapshot.groundPieces)
+        {
+            ResourcePiece piece = Instantiate(resourcesById[state.resourceId].GroundPiecePrefab,
+                state.position, state.rotation);
+            piece.RestorePickupState(state.amount, state.collectible);
+            var visual = piece.GetComponentInChildren<RandomPieceVisualSelector>();
+            if (visual != null)
+                visual.ApplyVariant(state.visualVariant, state.visualScale);
+
+            Rigidbody body = piece.GetComponent<Rigidbody>();
+            body.linearVelocity = state.velocity;
+            body.angularVelocity = state.angularVelocity;
+            if (state.sleeping)
+                body.Sleep();
+        }
+
+        Physics.SyncTransforms();
+        return true;
+    }
+
+    private static bool IsFinite(Vector3 vector) =>
+        float.IsFinite(vector.x) && float.IsFinite(vector.y) && float.IsFinite(vector.z);
+
+    private static void CaptureResourceNodes(Region region, RunSaveData snapshot)
+    {
+        // Generation order defines stable slots. Destroyed nodes leave their slot empty.
+        for (int index = 0; index < region.GeneratedNodes.Count; index++)
+        {
+            ResourceNode node = region.GeneratedNodes[index];
+            if (node != null && node.RemainingHealth == node.InitialHealth)
+                continue;
+
+            snapshot.harvestedNodes.Add(new SavedNodeState
+            {
+                q = region.Coordinates.Q,
+                r = region.Coordinates.R,
+                index = index,
+                health = node != null ? node.RemainingHealth : 0
+            });
+        }
+    }
+
+    private static void CaptureGroundPieces(RunSaveData snapshot)
+    {
+        foreach (ResourcePiece piece in FindObjectsByType<ResourcePiece>(FindObjectsSortMode.None))
+        {
+            var visual = piece.GetComponentInChildren<RandomPieceVisualSelector>();
+            Rigidbody body = piece.GetComponent<Rigidbody>();
+            snapshot.groundPieces.Add(new SavedGroundPiece
+            {
+                resourceId = piece.Resource.SaveId,
+                amount = piece.Amount,
+                position = body.position,
+                rotation = body.rotation,
+                velocity = body.linearVelocity,
+                angularVelocity = body.angularVelocity,
+                collectible = piece.IsCollectible,
+                sleeping = body.IsSleeping(),
+                visualVariant = visual != null ? visual.VariantIndex : -1,
+                visualScale = visual != null ? visual.transform.localScale : Vector3.one
+            });
+        }
+    }
+
     private void Save()
     {
         saveRequested = false;
@@ -161,10 +259,12 @@ public sealed class RunSaveSession : MonoBehaviour
 
         foreach (Region region in regions.Regions)
         {
+            CaptureResourceNodes(region, snapshot);
             SellZone station = region.GetComponentInChildren<SellZone>();
             if (station != null && station != sellZone)
                 snapshot.pendingPayout += station.PendingPayout;
         }
+        CaptureGroundPieces(snapshot);
 
         expansion.CaptureWorld(snapshot);
         foreach (var item in inventory.Resources)

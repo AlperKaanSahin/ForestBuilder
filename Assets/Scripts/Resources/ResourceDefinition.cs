@@ -15,6 +15,7 @@ public class ResourceDefinition : ScriptableObject
 
     [Header("Visual")]
     [SerializeField] private GameObject stackVisualPrefab;
+    [SerializeField] private ResourcePiece groundPiecePrefab;
 
     [Header("Carry Visual Settings")]
     [SerializeField]
@@ -31,4 +32,5 @@ public class ResourceDefinition : ScriptableObject
     public string SaveId => saveId;
     public int BaseSellValue => baseSellValue;
     public GameObject StackVisualPrefab => stackVisualPrefab;
+    public ResourcePiece GroundPiecePrefab => groundPiecePrefab;
 }

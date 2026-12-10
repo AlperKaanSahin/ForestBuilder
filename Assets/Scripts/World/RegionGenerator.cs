@@ -20,6 +20,8 @@ public class RegionGenerator : MonoBehaviour
     public void Generate()
     {
         placedClusters.Clear();
+        if (region != null)
+            region.ClearGeneratedNodes();
         GenerateClusters();
     }
 
@@ -52,6 +54,7 @@ public class RegionGenerator : MonoBehaviour
                 if (TryPlaceCluster(cluster, random))
                 {
                     cluster.SpawnResources(random.NextSeed());
+                    region.RegisterGeneratedNodes(cluster);
                 }
                 else
                 {
