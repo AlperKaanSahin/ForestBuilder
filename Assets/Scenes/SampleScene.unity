@@ -10574,6 +10574,8 @@ MonoBehaviour:
   playerCurrency: {fileID: 1752994986}
   requiredRegions: 10
   requiredCoins: 500
+  expansion: {fileID: 764031814}
+  resourceUnlocks: {fileID: 889624729}
 --- !u!114 &2029242549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10596,6 +10598,7 @@ MonoBehaviour:
   carryStack: {fileID: 662840253}
   resourceUnlocks: {fileID: 889624729}
   sellZone: {fileID: 1720056896}
+  sales: {fileID: 1706144997}
   resources:
   - {fileID: 11400000, guid: 231f7d52965753040a501f25a25ab884, type: 2}
   - {fileID: 11400000, guid: 3384c6733ccf8ce43b1e94dc2ca6a18e, type: 2}

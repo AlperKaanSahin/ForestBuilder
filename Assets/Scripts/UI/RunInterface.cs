@@ -3,6 +3,7 @@ using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -24,6 +25,9 @@ public sealed class RunInterface : MonoBehaviour
     private RectTransform hud;
     private TMP_Text carryValue, coinValue, regionValue, timeValue;
     private RectTransform results;
+    private RectTransform pauseMenu;
+    private TMP_Text pauseStatus, recoveryNotice;
+    private float resumeTimeScale, recoveryNoticeUntil;
     private TMP_Text finishTime, bestTime, resultSeed;
     private TMP_Text copySeedLabel;
     private Button replayButton, menuButton, copySeedButton;
@@ -37,17 +41,29 @@ public sealed class RunInterface : MonoBehaviour
         canvas = GetComponent<Canvas>();
         BuildHud();
         BuildResults();
+        BuildPauseMenu();
         run.GameCompleted += ShowResults;
+        run.StarterWoodRegrew += ShowRecoveryNotice;
     }
 
     private void OnDestroy()
     {
         if (run != null)
+        {
             run.GameCompleted -= ShowResults;
+            run.StarterWoodRegrew -= ShowRecoveryNotice;
+        }
+        if (pauseMenu != null && pauseMenu.gameObject.activeSelf)
+            Time.timeScale = resumeTimeScale;
     }
 
     private void Update()
     {
+        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            TogglePause();
+        if (recoveryNotice.gameObject.activeSelf && Time.unscaledTime >= recoveryNoticeUntil)
+            recoveryNotice.gameObject.SetActive(false);
+
         float topInset = (Screen.height - Screen.safeArea.yMax) / canvas.scaleFactor;
         if (!Mathf.Approximately(previousTopInset, topInset))
         {
@@ -66,7 +82,7 @@ public sealed class RunInterface : MonoBehaviour
         if (shownCoins != run.CurrentCoins)
         {
             shownCoins = run.CurrentCoins;
-            coinValue.text = $"{shownCoins} / {run.RequiredCoins}";
+            coinValue.text = shownCoins.ToString(CultureInfo.InvariantCulture);
         }
 
         if (shownRegions != run.CurrentRegions)
@@ -87,12 +103,18 @@ public sealed class RunInterface : MonoBehaviour
     {
         hud = AddRect("Run HUD", transform, Vector2.up, Vector2.one, new Vector2(0.5f, 1f),
             new Vector2(0f, -24f), new Vector2(-72f, 116f));
-        hud.SetAsFirstSibling();
+        hud.SetAsLastSibling();
         Paint(hud, Panel, false);
         carryValue = AddHudCell("Carry", 0f, Cream);
         coinValue = AddHudCell("Coins", 0.25f, Gold);
         regionValue = AddHudCell("Regions", 0.5f, Cream);
         timeValue = AddHudCell("Time", 0.75f, Cream);
+        RectTransform pauseButton = AddRect("Pause", hud, Vector2.zero, Vector2.zero,
+            new Vector2(0f, 1f), new Vector2(0f, -14f), new Vector2(148f, 74f));
+        AddButton(pauseButton, "Pause", Card, Cream, TogglePause);
+        recoveryNotice = Label("Wood regrew in the starting region", hud, new Vector2(0f, -116f),
+            50f, 26f, Cream, true);
+        recoveryNotice.gameObject.SetActive(false);
     }
 
     private TMP_Text AddHudCell(string title, float left, Color tint)
@@ -124,10 +146,77 @@ public sealed class RunInterface : MonoBehaviour
         results.gameObject.SetActive(false);
     }
 
+    private void BuildPauseMenu()
+    {
+        pauseMenu = AddRect("Pause Menu", transform, Vector2.zero, Vector2.one,
+            new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+        pauseMenu.gameObject.AddComponent<Image>().color = new Color32(7, 15, 12, 205);
+        RectTransform panel = AddRect("Pause Panel", pauseMenu, new Vector2(0.1f, 0.5f),
+            new Vector2(0.9f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, 590f));
+        Paint(panel, Panel, false);
+        Label("Paused", panel, new Vector2(0f, 215f), 76f, 52f, Cream, true);
+        Label($"Finish with {run.RequiredRegions} regions and {run.RequiredCoins} coins", panel,
+            new Vector2(0f, 151f), 56f, 27f, Sage);
+        AddButton("Resume", panel, 65f, Gold, Panel, TogglePause);
+        AddButton("Save and main menu", panel, -30f, Card, Cream, () => LeavePausedRun(false));
+        if (!Application.isMobilePlatform)
+            AddButton("Save and quit", panel, -125f, Card, Cream, () => LeavePausedRun(true));
+        pauseStatus = Label("", panel, new Vector2(0f, -220f), 60f, 27f, Cream);
+        pauseMenu.gameObject.SetActive(false);
+    }
+
+    private void TogglePause()
+    {
+        if (loading || run.IsCompleted)
+            return;
+
+        bool pause = !pauseMenu.gameObject.activeSelf;
+        if (pause)
+        {
+            resumeTimeScale = Time.timeScale;
+            Time.timeScale = 0f;
+            pauseStatus.text = "";
+            pauseMenu.SetAsLastSibling();
+            EventSystem.current?.SetSelectedGameObject(null);
+        }
+        else
+            Time.timeScale = resumeTimeScale;
+
+        pauseMenu.gameObject.SetActive(pause);
+    }
+
+    private void LeavePausedRun(bool quit)
+    {
+        if (loading)
+            return;
+        if (run.TryGetComponent(out RunSaveSession session) && !session.TryCheckpoint())
+        {
+            pauseStatus.text = "Could not save. Try again.";
+            return;
+        }
+        if (quit)
+        {
+            Application.Quit();
+            return;
+        }
+        Load("MainMenu", false);
+    }
+
+    private void ShowRecoveryNotice()
+    {
+        recoveryNotice.gameObject.SetActive(true);
+        recoveryNoticeUntil = Time.unscaledTime + 6f;
+    }
+
     private Button AddButton(string text, Transform parent, float y, Color background, Color foreground, Action action)
     {
         RectTransform rect = AddRect(text, parent, new Vector2(0.08f, 0.5f), new Vector2(0.92f, 0.5f),
             new Vector2(0.5f, 0.5f), new Vector2(0f, y), new Vector2(0f, 76f));
+        return AddButton(rect, text, background, foreground, action);
+    }
+
+    private Button AddButton(RectTransform rect, string text, Color background, Color foreground, Action action)
+    {
         Button button = rect.gameObject.AddComponent<Button>();
         button.targetGraphic = Paint(rect, background, true);
         button.onClick.AddListener(() => action());

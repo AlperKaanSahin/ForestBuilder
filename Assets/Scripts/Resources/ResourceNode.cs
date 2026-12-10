@@ -12,6 +12,7 @@ public abstract class ResourceNode : MonoBehaviour
     public ResourceDefinition Resource => resource;
     public int InitialHealth { get; private set; }
     public int RemainingHealth => Mathf.Max(0, currentHealth);
+    public bool CanRegrow { get; set; }
 
     public event Action Depleted;
 
@@ -48,6 +49,12 @@ public abstract class ResourceNode : MonoBehaviour
         return false;
     }
 
+    public void Regrow()
+    {
+        InitializeNode(InitialHealth);
+        gameObject.SetActive(true);
+    }
+
     private void Deplete()
     {
         if (isDepleted)
@@ -64,6 +71,7 @@ public abstract class ResourceNode : MonoBehaviour
     {
         isDepleted = true;
         gameObject.SetActive(false);
-        Destroy(gameObject);
+        if (!CanRegrow)
+            Destroy(gameObject);
     }
 }

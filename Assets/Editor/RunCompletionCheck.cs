@@ -19,7 +19,7 @@ public static class RunCompletionCheck
     private static void Verify()
     {
         seed = BitConverter.ToInt32(Guid.NewGuid().ToByteArray(), 0);
-        recordKey = FormattableString.Invariant($"ForestBuilder.BestTime.g{RunSeed.GenerationVersion}.s1.{seed}.10.500");
+        recordKey = FormattableString.Invariant($"ForestBuilder.BestTime.g{RunSeed.GenerationVersion}.s{GameCompletionSystem.ScoreRulesVersion}.{seed}.10.500");
         RunSeed.Begin(seed);
         phase = 1;
         deadline = EditorApplication.timeSinceStartup + 30;

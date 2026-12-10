@@ -19,6 +19,9 @@ public class ResourceHarvester : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale <= 0f)
+            return;
+
         DetectResources();
 
         if (currentResource == null)

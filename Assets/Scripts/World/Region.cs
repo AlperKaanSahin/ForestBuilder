@@ -28,8 +28,14 @@ public class Region : MonoBehaviour
 
     public void ClearGeneratedNodes() => generatedNodes.Clear();
 
-    public void RegisterGeneratedNodes(ResourceCluster cluster) =>
-        generatedNodes.AddRange(cluster.GetComponentsInChildren<ResourceNode>());
+    public void RegisterGeneratedNodes(ResourceCluster cluster)
+    {
+        foreach (ResourceNode node in cluster.GetComponentsInChildren<ResourceNode>())
+        {
+            node.CanRegrow = coordinates.Q == 0 && coordinates.R == 0 && node.Resource.SaveId == "wood";
+            generatedNodes.Add(node);
+        }
+    }
 
     public bool ContainsPoint(Vector3 worldPosition)
     {
