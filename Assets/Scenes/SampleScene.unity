@@ -3168,7 +3168,6 @@ MonoBehaviour:
   regionGenerator: {fileID: 247630012}
   expansionUI: {fileID: 868219250}
   biome: {fileID: 11400000, guid: bc7482fb14269a6448185ec66d2059df, type: 2}
-  seed: 12345
   regionManager: {fileID: 971942101}
 --- !u!1 &511037991
 GameObject:

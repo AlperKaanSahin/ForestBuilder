@@ -9,16 +9,16 @@ public class RockResource : ResourceNode
         visualSelector = GetComponent<RandomVisualSelector>();
     }
 
-    public void Initialize(int health, float scale)
+    public void Initialize(int health, float scale, SeededRandom random)
     {
         transform.localScale = Vector3.one * scale;
         transform.rotation = Quaternion.Euler(
             0f,
-            Random.Range(0f, 360f),
+            random.Range(0f, 360f),
             0f
         );
 
-        visualSelector?.SelectRandomVariant();
+        visualSelector?.SelectRandomVariant(random);
 
         InitializeNode(health);
 

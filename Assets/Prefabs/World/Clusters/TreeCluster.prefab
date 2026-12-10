@@ -46,9 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TreeSpawner
   treePrefab: {fileID: 5891805568956154745, guid: 3e48f63a975332943aeae1cc9f4294e8, type: 3}
   treeCount: 8
-  noSpawnLayer:
-    serializedVersion: 2
-    m_Bits: 256
   noSpawnRadius: 1.5
   maxSpawnAttempts: 30
   minScale: 0.8

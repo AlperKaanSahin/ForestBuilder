@@ -10,18 +10,18 @@ public class TreeResource : ResourceNode
         treeVisual = GetComponent<TreeVisual>();
     }
 
-    public void Initialize(int health, float scale)
+    public void Initialize(int health, float scale, SeededRandom random)
     {
 
 
         transform.localScale = Vector3.one * scale;
         transform.rotation = Quaternion.Euler(
             0f,
-            Random.Range(0f, 360f),
+            random.Range(0f, 360f),
             0f
         );
 
-        treeVisual?.SelectRandomVariant();
+        treeVisual?.SelectRandomVariant(random);
 
         InitializeNode(health);
 

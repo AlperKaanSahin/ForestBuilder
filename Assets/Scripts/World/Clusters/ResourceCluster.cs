@@ -14,9 +14,18 @@ public class ResourceCluster : MonoBehaviour
         Gizmos.DrawWireSphere(Center, radius);
     }
 
-    public Vector3 GetRandomPoint()
+    public void SpawnResources(int seed)
     {
-        Vector2 randomPoint = Random.insideUnitCircle * radius;
+        SeededRandom random = new SeededRandom(seed);
+        foreach (TreeSpawner spawner in GetComponentsInChildren<TreeSpawner>())
+            spawner.Spawn(this, new SeededRandom(random.NextSeed()));
+        foreach (MineralSpawner spawner in GetComponentsInChildren<MineralSpawner>())
+            spawner.Spawn(this, new SeededRandom(random.NextSeed()));
+    }
+
+    public Vector3 GetRandomPoint(SeededRandom random)
+    {
+        Vector2 randomPoint = random.InsideUnitCircle() * radius;
 
         return Center + new Vector3(
             randomPoint.x,

@@ -4,6 +4,7 @@ public class RegionOffer
 {
     public HexCoordinates Coordinates { get; }
     public IReadOnlyList<RegionData> Candidates { get; private set; }
+    public int RerollIndex { get; private set; }
 
     public RegionOffer(
         HexCoordinates coordinates,
@@ -16,5 +17,6 @@ public class RegionOffer
     public void UpdateCandidates(List<RegionData> candidates)
     {
         Candidates = candidates;
+        RerollIndex++;
     }
 }
