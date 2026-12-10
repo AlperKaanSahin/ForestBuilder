@@ -85,6 +85,29 @@ public class RandomPieceVisualSelector : MonoBehaviour
 
             transform.localScale = Vector3.one * scale;
         }
+
+        ResourcePiece piece = GetComponentInParent<ResourcePiece>();
+        if (piece != null && piece.TryGetComponent(out BoxCollider collider))
+            FitDropCollider(collider, selectedMesh.bounds);
+    }
+
+    private void FitDropCollider(BoxCollider collider, Bounds meshBounds)
+    {
+        Matrix4x4 visualToCollider =
+            collider.transform.worldToLocalMatrix * transform.localToWorldMatrix;
+        Bounds colliderBounds = new Bounds(
+            visualToCollider.MultiplyPoint3x4(meshBounds.center), Vector3.zero);
+
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 corner = meshBounds.center + Vector3.Scale(meshBounds.extents, new Vector3(
+                (i & 1) == 0 ? -1f : 1f,
+                (i & 2) == 0 ? -1f : 1f,
+                (i & 4) == 0 ? -1f : 1f));
+            colliderBounds.Encapsulate(visualToCollider.MultiplyPoint3x4(corner));
+        }
+
+        collider.center = colliderBounds.center;
+        collider.size = colliderBounds.size;
     }
 }
-    
