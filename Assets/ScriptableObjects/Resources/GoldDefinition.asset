@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: GoldDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Gold
+  saveId: gold
   baseSellValue: 18
   stackVisualPrefab: {fileID: 765331798459691638, guid: c2ea6f8352cb3014fa51d7c909c62122, type: 3}

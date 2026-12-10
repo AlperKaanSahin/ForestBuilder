@@ -156,7 +156,12 @@ public sealed class RunInterface : MonoBehaviour
         replayButton.interactable = false;
         menuButton.interactable = false;
         if (sameSeed)
-            RunSeed.Begin(run.Seed);
+        {
+            if (run.TryGetComponent(out RunSaveSession session) && session.IsManaged)
+                RunSaveStore.PrepareLaunch(run.Seed);
+            else
+                RunSeed.Begin(run.Seed);
+        }
 
         SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
     }

@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: CopperDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Copper
+  saveId: copper
   baseSellValue: 6
   stackVisualPrefab: {fileID: 4849460273637974007, guid: 018658479cb2c574c9980cb64997f4c3, type: 3}

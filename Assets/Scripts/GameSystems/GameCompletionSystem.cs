@@ -24,10 +24,13 @@ public class GameCompletionSystem : MonoBehaviour
     public int CurrentCoins => playerCurrency.Coins;
     public int Seed { get; private set; }
     public long ElapsedMilliseconds => (long)(elapsedSeconds * 1000);
+    public double ElapsedSeconds => elapsedSeconds;
     public long BestMilliseconds { get; private set; }
     public bool IsNewRecord { get; private set; }
 
     public event Action GameCompleted;
+
+    public void RestoreElapsedTime(double seconds) => elapsedSeconds = seconds;
 
     private void Awake()
     {

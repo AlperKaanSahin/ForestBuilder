@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: CrystalDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Crystal
+  saveId: crystal
   baseSellValue: 30
   stackVisualPrefab: {fileID: 341845810767599889, guid: 145e0aed50be6784cacaf2a5fce862be, type: 3}
   carryRotation: {x: 0, y: 0, z: 90}
