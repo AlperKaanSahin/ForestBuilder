@@ -11,6 +11,9 @@ public sealed class MainMenu : MonoBehaviour
 
     private TMP_InputField seedInput;
     private TMP_Text seedLabel;
+    private Button continueButton;
+    private RunSaveData savedRun;
+    private bool confirmReplacement;
 
     private void Awake()
     {
@@ -46,7 +49,23 @@ public sealed class MainMenu : MonoBehaviour
         seedInput.contentType = TMP_InputField.ContentType.IntegerNumber;
         seedInput.characterLimit = 11;
         seedInput.text = CreateSeed().ToString(CultureInfo.InvariantCulture);
-        seedInput.onValueChanged.AddListener(_ => seedLabel.text = "Run seed");
+        seedInput.onValueChanged.AddListener(_ =>
+        {
+            confirmReplacement = false;
+            seedLabel.text = "Run seed";
+        });
+
+        savedRun = RunSaveStore.Load();
+        if (savedRun != null)
+        {
+            continueButton = Instantiate(newGameButton, transform);
+            continueButton.name = "Continue Button";
+            var rect = (RectTransform)continueButton.transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.14f);
+            continueButton.GetComponentInChildren<TMP_Text>().text = "Continue";
+            continueButton.onClick = new Button.ButtonClickedEvent();
+            continueButton.onClick.AddListener(() => Launch(savedRun.seed, savedRun));
+        }
     }
 
     public void StartNewGame()
@@ -64,8 +83,25 @@ public sealed class MainMenu : MonoBehaviour
             return;
         }
 
-        RunSeed.Begin(seed);
+        if (savedRun != null && !confirmReplacement)
+        {
+            confirmReplacement = true;
+            seedLabel.text = "Tap again to replace save";
+            return;
+        }
+
+        Launch(seed);
+    }
+
+    private void Launch(int seed, RunSaveData snapshot = null)
+    {
+        if (!newGameButton.interactable)
+            return;
+
+        RunSaveStore.PrepareLaunch(seed, snapshot);
         newGameButton.interactable = false;
+        if (continueButton != null)
+            continueButton.interactable = false;
         SceneManager.LoadSceneAsync("SampleScene", LoadSceneMode.Single);
     }
 

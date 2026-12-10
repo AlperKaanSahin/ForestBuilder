@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -24,7 +25,8 @@ public sealed class RunInterface : MonoBehaviour
     private TMP_Text carryValue, coinValue, regionValue, timeValue;
     private RectTransform results;
     private TMP_Text finishTime, bestTime, resultSeed;
-    private Button replayButton, menuButton;
+    private TMP_Text copySeedLabel;
+    private Button replayButton, menuButton, copySeedButton;
     private long shownSecond = -1;
     private int shownCoins = -1, shownRegions = -1, shownCarry = -1, shownCapacity = -1;
     private float previousTopInset = -1f;
@@ -109,14 +111,16 @@ public sealed class RunInterface : MonoBehaviour
         backdrop.color = new Color32(7, 15, 12, 183);
 
         RectTransform panel = AddRect("Results Panel", results, new Vector2(0.1f, 0.5f),
-            new Vector2(0.9f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, 640f));
+            new Vector2(0.9f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, 720f));
         Paint(panel, Panel, false);
-        Label("Run complete", panel, new Vector2(0f, 252f), 72f, 53f, Cream, true);
-        resultSeed = Label("", panel, new Vector2(0f, 188f), 42f, 29f, Sage);
-        finishTime = Label("", panel, new Vector2(0f, 88f), 92f, 74f, Gold, true);
-        bestTime = Label("", panel, new Vector2(0f, -4f), 84f, 32f, Cream);
-        replayButton = AddButton("Replay same seed", panel, -129f, Gold, Panel, RepeatSeed);
-        menuButton = AddButton("Main menu", panel, -226f, Card, Cream, ReturnToMenu);
+        Label("Run complete", panel, new Vector2(0f, 288f), 72f, 53f, Cream, true);
+        resultSeed = Label("", panel, new Vector2(0f, 220f), 42f, 29f, Sage);
+        copySeedButton = AddButton("Copy seed", panel, 155f, Card, Cream, CopySeed);
+        copySeedLabel = copySeedButton.GetComponentInChildren<TMP_Text>();
+        finishTime = Label("", panel, new Vector2(0f, 54f), 92f, 74f, Gold, true);
+        bestTime = Label("", panel, new Vector2(0f, -41f), 84f, 32f, Cream);
+        replayButton = AddButton("Replay same seed", panel, -156f, Gold, Panel, RepeatSeed);
+        menuButton = AddButton("Main menu", panel, -253f, Card, Cream, ReturnToMenu);
         results.gameObject.SetActive(false);
     }
 
@@ -133,7 +137,7 @@ public sealed class RunInterface : MonoBehaviour
 
     private void ShowResults()
     {
-        resultSeed.text = $"Seed {run.Seed}";
+        resultSeed.text = $"Seed {run.Seed.ToString(CultureInfo.InvariantCulture)}";
         finishTime.text = FormatTime(run.ElapsedMilliseconds, true);
         string best = FormatTime(run.BestMilliseconds, true);
         bestTime.text = run.IsNewRecord ? $"New seed record  ·  {best}" : $"Best on this seed  ·  {best}";
@@ -141,6 +145,12 @@ public sealed class RunInterface : MonoBehaviour
         results.gameObject.SetActive(true);
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(replayButton.gameObject);
+    }
+
+    private void CopySeed()
+    {
+        GUIUtility.systemCopyBuffer = run.Seed.ToString(CultureInfo.InvariantCulture);
+        copySeedLabel.text = "Seed copied";
     }
 
     private void RepeatSeed() => Load("SampleScene", true);
@@ -155,8 +165,14 @@ public sealed class RunInterface : MonoBehaviour
         loading = true;
         replayButton.interactable = false;
         menuButton.interactable = false;
+        copySeedButton.interactable = false;
         if (sameSeed)
-            RunSeed.Begin(run.Seed);
+        {
+            if (run.TryGetComponent(out RunSaveSession session) && session.IsManaged)
+                RunSaveStore.PrepareLaunch(run.Seed);
+            else
+                RunSeed.Begin(run.Seed);
+        }
 
         SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
     }

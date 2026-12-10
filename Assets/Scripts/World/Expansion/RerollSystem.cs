@@ -17,6 +17,12 @@ public class RerollSystem : MonoBehaviour
         availableRerolls = startingRerolls;
     }
 
+    public void RestoreCount(int count)
+    {
+        availableRerolls = count;
+        RerollsChanged?.Invoke(availableRerolls);
+    }
+
     public bool TrySpendReroll()
     {
         if (availableRerolls <= 0)

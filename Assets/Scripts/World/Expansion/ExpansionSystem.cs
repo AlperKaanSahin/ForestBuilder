@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,13 +14,14 @@ public class ExpansionSystem : MonoBehaviour
     [SerializeField, Min(1)] private int startingCost = 50;
     [SerializeField, Min(0)] private int costIncrease = 50;
 
-    private int expansionCount;
-
-    public int ExpansionCount => expansionCount;
     private readonly Dictionary<Vector2Int, RegionOffer> offers = new();
+    private readonly List<SavedExpansion> expansions = new();
+
+    public int ExpansionCount => expansions.Count;
+    public event Action WorldChanged;
 
     public int CurrentCost =>
-        startingCost + expansionCount * costIncrease;
+        startingCost + ExpansionCount * costIncrease;
 
     public bool CanAffordExpansion =>
         playerCurrency != null &&
@@ -36,6 +38,19 @@ public class ExpansionSystem : MonoBehaviour
         }
 
         if (data == null || data.Biome == null || !regionFactory.CanCreateRegion(coordinates))
+            return false;
+
+        Vector2Int key = Key(coordinates);
+        if (!offers.TryGetValue(key, out RegionOffer offer))
+            return false;
+
+        int selectedIndex = -1;
+        for (int index = 0; index < offer.Candidates.Count; index++)
+        {
+            if (offer.Candidates[index] == data)
+                selectedIndex = index;
+        }
+        if (selectedIndex < 0)
             return false;
 
         int cost = CurrentCost;
@@ -62,12 +77,14 @@ public class ExpansionSystem : MonoBehaviour
             return false;
         }
 
-        expansionCount++;
+        expansions.Add(new SavedExpansion(new SavedOffer(coordinates, offer.RerollIndex), selectedIndex));
+        offers.Remove(key);
+        WorldChanged?.Invoke();
 
         Debug.Log(
             $"Expansion successful | " +
             $"Cost: {cost} | " +
-            $"Total expansions: {expansionCount} | " +
+            $"Total expansions: {ExpansionCount} | " +
             $"Next cost: {CurrentCost}"
         );
 
@@ -75,10 +92,7 @@ public class ExpansionSystem : MonoBehaviour
     }
     public RegionOffer GetOrCreateOffer(HexCoordinates coordinates)
     {
-        Vector2Int key = new Vector2Int(
-            coordinates.Q,
-            coordinates.R
-        );
+        Vector2Int key = Key(coordinates);
 
         if (offers.TryGetValue(key, out RegionOffer existingOffer))
             return existingOffer;
@@ -89,21 +103,12 @@ public class ExpansionSystem : MonoBehaviour
             return null;
         }
 
-        int seed = RunSeed.OfferSeed(coordinates, 0);
-
-        List<RegionData> candidates =
-            candidateGenerator.GenerateCandidates(1, seed);
-
-        if (candidates.Count == 0)
+        RegionOffer offer = GenerateOffer(new SavedOffer(coordinates, 0));
+        if (offer.Candidates.Count == 0)
         {
             Debug.LogWarning("No candidates generated.");
             return null;
         }
-
-        RegionOffer offer = new RegionOffer(
-            coordinates,
-            candidates
-        );
 
         offers.Add(key, offer);
 
@@ -111,10 +116,7 @@ public class ExpansionSystem : MonoBehaviour
     }
     public bool TryReroll(HexCoordinates coordinates)
     {
-        Vector2Int key = new Vector2Int(
-            coordinates.Q,
-            coordinates.R
-        );
+        Vector2Int key = Key(coordinates);
 
         if (!offers.TryGetValue(key, out RegionOffer offer))
             return false;
@@ -122,7 +124,7 @@ public class ExpansionSystem : MonoBehaviour
         if (candidateGenerator == null || rerollSystem == null)
             return false;
 
-        if (rerollSystem.AvailableRerolls <= 0)
+        if (rerollSystem.AvailableRerolls <= 0 || offer.RerollIndex == int.MaxValue)
             return false;
 
         int seed = RunSeed.OfferSeed(coordinates, offer.RerollIndex + 1);
@@ -137,6 +139,7 @@ public class ExpansionSystem : MonoBehaviour
             return false;
 
         offer.UpdateCandidates(newCandidates);
+        WorldChanged?.Invoke();
 
         Debug.Log(
             $"Region offer rerolled: ({coordinates.Q}, {coordinates.R})"
@@ -144,4 +147,81 @@ public class ExpansionSystem : MonoBehaviour
 
         return true;
     }
+
+    public void CaptureWorld(RunSaveData snapshot)
+    {
+        snapshot.expansions.AddRange(expansions);
+        foreach (RegionOffer offer in offers.Values)
+        {
+            if (offer.RerollIndex > 0)
+                snapshot.rerolledOffers.Add(new SavedOffer(offer.Coordinates, offer.RerollIndex));
+        }
+    }
+
+    public bool RestoreWorld(RunSaveData snapshot, int regionLimit)
+    {
+        if (snapshot.expansions.Count >= regionLimit || snapshot.rerolledOffers.Count > regionLimit * 6)
+            return false;
+
+        var visited = new HashSet<Vector2Int> { Vector2Int.zero };
+        var selections = new List<RegionData>();
+        foreach (SavedExpansion expansion in snapshot.expansions)
+        {
+            SavedOffer saved = expansion.offer;
+            if (!IsFrontier(saved, visited, regionLimit) || !visited.Add(Key(saved.Coordinates)))
+                return false;
+
+            RegionOffer offer = GenerateOffer(saved);
+            if (expansion.candidateIndex < 0 || expansion.candidateIndex >= offer.Candidates.Count)
+                return false;
+            selections.Add(offer.Candidates[expansion.candidateIndex]);
+        }
+
+        var restoredOffers = new Dictionary<Vector2Int, RegionOffer>();
+        foreach (SavedOffer saved in snapshot.rerolledOffers)
+        {
+            Vector2Int key = Key(saved.Coordinates);
+            if (saved.rerollIndex <= 0 || visited.Contains(key) ||
+                restoredOffers.ContainsKey(key) || !IsFrontier(saved, visited, regionLimit))
+                return false;
+
+            RegionOffer offer = GenerateOffer(saved);
+            if (offer.Candidates.Count == 0)
+                return false;
+            restoredOffers.Add(key, offer);
+        }
+
+        for (int index = 0; index < selections.Count; index++)
+        {
+            SavedExpansion expansion = snapshot.expansions[index];
+            if (regionFactory.CreateRegion(expansion.offer.Coordinates, selections[index]) == null)
+                return false;
+            expansions.Add(expansion);
+        }
+
+        foreach (var item in restoredOffers)
+            offers.Add(item.Key, item.Value);
+        return true;
+    }
+
+    private RegionOffer GenerateOffer(SavedOffer saved)
+    {
+        int seed = RunSeed.OfferSeed(saved.Coordinates, saved.rerollIndex);
+        return new RegionOffer(saved.Coordinates, candidateGenerator.GenerateCandidates(1, seed), saved.rerollIndex);
+    }
+
+    private static bool IsFrontier(SavedOffer saved, HashSet<Vector2Int> visited, int limit)
+    {
+        if (saved.rerollIndex < 0 || Math.Abs((long)saved.q) > limit || Math.Abs((long)saved.r) > limit)
+            return false;
+
+        for (int direction = 0; direction < 6; direction++)
+        {
+            if (visited.Contains(Key(saved.Coordinates.GetNeighbor((HexDirection)direction))))
+                return true;
+        }
+        return false;
+    }
+
+    private static Vector2Int Key(HexCoordinates coordinates) => new(coordinates.Q, coordinates.R);
 }

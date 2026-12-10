@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: WoodDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Wood
+  saveId: wood
   baseSellValue: 1
   stackVisualPrefab: {fileID: 4037907804712432584, guid: d997cb2938efd58478e6de29021aa392, type: 3}

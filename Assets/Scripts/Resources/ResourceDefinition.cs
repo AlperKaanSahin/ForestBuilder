@@ -8,6 +8,7 @@ public class ResourceDefinition : ScriptableObject
 {
     [Header("Identity")]
     [SerializeField] private string displayName;
+    [SerializeField] private string saveId;
 
     [Header("Economy")]
     [SerializeField] private int baseSellValue = 1;
@@ -27,6 +28,7 @@ public class ResourceDefinition : ScriptableObject
     public Vector3 CarryPositionOffset => carryPositionOffset;
 
     public string DisplayName => displayName;
+    public string SaveId => saveId;
     public int BaseSellValue => baseSellValue;
     public GameObject StackVisualPrefab => stackVisualPrefab;
 }

@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: StoneDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Stone
+  saveId: stone
   baseSellValue: 2
   stackVisualPrefab: {fileID: 4037907804712432584, guid: 8e604366f03f1714cae7b7d4cdd9e5b7, type: 3}

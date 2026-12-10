@@ -10,6 +10,7 @@ public class PlayerInventory : MonoBehaviour
         new Dictionary<ResourceDefinition, int>();
 
     public int MaxCapacity => maxCapacity;
+    public IReadOnlyDictionary<ResourceDefinition, int> Resources => resources;
     public int TotalAmount => GetTotalAmount();
     public bool IsFull => TotalAmount >= maxCapacity;
 

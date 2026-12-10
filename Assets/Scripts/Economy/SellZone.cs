@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider))]
@@ -28,7 +29,19 @@ public class SellZone : MonoBehaviour
 
     private Coroutine transferCoroutine;
     private Coroutine sellCoroutine;
+    private readonly List<ResourceDefinition> pendingSales = new();
     private float SaleSpeedMultiplier => resourceValueCalculator.SaleSpeedMultiplier;
+
+    public long PendingPayout
+    {
+        get
+        {
+            long total = 0;
+            foreach (ResourceDefinition resource in pendingSales)
+                total += resourceValueCalculator.CalculateSalePayout(resource);
+            return total;
+        }
+    }
 
     private void Awake()
     {
@@ -95,6 +108,7 @@ public class SellZone : MonoBehaviour
                     carryItem.Resource,
                     1))
             {
+                pendingSales.Add(carryItem.Resource);
                 if (carryItem.Visual != null)
                     yield return MoveResourceToSellStack(carryItem.Visual);
 
@@ -216,6 +230,7 @@ public class SellZone : MonoBehaviour
                     sellItem.Resource
                 );
 
+            pendingSales.Remove(sellItem.Resource);
             playerCurrency.AddCoins(sellValue);
 
             currentSellInterval = Mathf.Max(

@@ -10535,6 +10535,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2029242547}
   - component: {fileID: 2029242548}
+  - component: {fileID: 2029242549}
   m_Layer: 0
   m_Name: GameCompletionSystem
   m_TagString: Untagged
@@ -10573,6 +10574,35 @@ MonoBehaviour:
   playerCurrency: {fileID: 1752994986}
   requiredRegions: 10
   requiredCoins: 500
+--- !u!114 &2029242549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029242546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 452c069125b54ca9b27ef8e711fdacbb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RunSaveSession
+  run: {fileID: 2029242548}
+  regions: {fileID: 971942101}
+  expansion: {fileID: 764031814}
+  rerolls: {fileID: 979490885}
+  currency: {fileID: 1752994986}
+  inventory: {fileID: 1752994985}
+  player: {fileID: 1752994982}
+  carryStack: {fileID: 662840253}
+  resourceUnlocks: {fileID: 889624729}
+  sellZone: {fileID: 1720056896}
+  resources:
+  - {fileID: 11400000, guid: 231f7d52965753040a501f25a25ab884, type: 2}
+  - {fileID: 11400000, guid: 3384c6733ccf8ce43b1e94dc2ca6a18e, type: 2}
+  - {fileID: 11400000, guid: 0019fc0a999d37942927fc75700a8d2e, type: 2}
+  - {fileID: 11400000, guid: 46cc3762e3308424687cc191cecb13ea, type: 2}
+  - {fileID: 11400000, guid: 9189c451970d6564da976cc027ec3608, type: 2}
+  - {fileID: 11400000, guid: 004f6b97c8e674647a2f975bc2742e77, type: 2}
 --- !u!1 &2041899842
 GameObject:
   m_ObjectHideFlags: 0

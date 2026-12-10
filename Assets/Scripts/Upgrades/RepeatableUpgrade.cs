@@ -38,14 +38,15 @@ public abstract class RepeatableUpgrade : MonoBehaviour
         if (!playerCurrency.TrySpendCoins(currentCost))
             return false;
 
-        ApplyUpgrade();
-
-        currentLevel++;
-        currentCost = GetNextCost();
-
-        LevelChanged?.Invoke(currentLevel);
-
+        AdvanceLevel();
         return true;
+    }
+
+    public void RestoreLevel(int level)
+    {
+        int target = Mathf.Clamp(level, 0, maxLevel);
+        while (currentLevel < target)
+            AdvanceLevel();
     }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -54,16 +55,18 @@ public abstract class RepeatableUpgrade : MonoBehaviour
         if (IsMaxLevel)
             return false;
 
-        ApplyUpgrade();
-
-        currentLevel++;
-        currentCost = GetNextCost();
-
-        LevelChanged?.Invoke(currentLevel);
-
+        AdvanceLevel();
         return true;
     }
 #endif
+
+    private void AdvanceLevel()
+    {
+        ApplyUpgrade();
+        currentLevel++;
+        currentCost = GetNextCost();
+        LevelChanged?.Invoke(currentLevel);
+    }
 
     protected abstract void ApplyUpgrade();
 

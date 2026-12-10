@@ -8,10 +8,12 @@ public class RegionOffer
 
     public RegionOffer(
         HexCoordinates coordinates,
-        List<RegionData> candidates)
+        List<RegionData> candidates,
+        int rerollIndex = 0)
     {
         Coordinates = coordinates;
         Candidates = candidates;
+        RerollIndex = rerollIndex;
     }
 
     public void UpdateCandidates(List<RegionData> candidates)
