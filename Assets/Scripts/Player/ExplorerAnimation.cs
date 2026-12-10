@@ -15,6 +15,9 @@ public sealed class ExplorerAnimation : MonoBehaviour
     private float stride;
     private float gait;
     private float harvestBlend;
+    private GameObject equippedTool;
+    private GameObject equippedToolPrefab;
+    private bool sweeping;
 
     private void Awake()
     {
@@ -44,6 +47,11 @@ public sealed class ExplorerAnimation : MonoBehaviour
         bool walking = speed > 0.12f;
         ResourceNode target = harvester != null ? harvester.Target : null;
         bool recovering = harvester != null && Time.time - harvester.LastHitTime < 0.13f;
+        if (target != null)
+            sweeping = target is CropResource;
+        else if (!recovering)
+            sweeping = false;
+        UpdateTool(target, recovering);
         if (!walking && target != null)
         {
             heading = target.transform.position - player.position;
@@ -69,8 +77,28 @@ public sealed class ExplorerAnimation : MonoBehaviour
         float chop = recovering
             ? Mathf.Lerp(-57f, -12f, (Time.time - harvester.LastHitTime) / 0.13f)
             : target != null ? SwingAngle(harvester.SwingProgress) : 0f;
-        rightArm.localRotation = Quaternion.Euler(Mathf.Lerp(swing * 23f - idle * 2f, chop, harvestBlend),
-            0f, 14f * harvestBlend);
+        float sweep = recovering
+            ? Mathf.Lerp(45f, 0f, (Time.time - harvester.LastHitTime) / 0.13f)
+            : target != null ? Mathf.Lerp(-65f, 45f, Mathf.SmoothStep(0f, 1f, harvester.SwingProgress)) : 0f;
+        rightArm.localRotation = sweeping
+            ? Quaternion.Euler(Mathf.Lerp(swing * 23f, -55f, harvestBlend), sweep * harvestBlend, 13f * harvestBlend)
+            : Quaternion.Euler(Mathf.Lerp(swing * 23f - idle * 2f, chop, harvestBlend), 0f, 14f * harvestBlend);
+    }
+
+    private void UpdateTool(ResourceNode target, bool recovering)
+    {
+        if (target == null && recovering)
+            return;
+
+        GameObject toolPrefab = target != null ? target.Resource.HarvestToolPrefab : null;
+        if (toolPrefab == equippedToolPrefab)
+            return;
+
+        if (equippedTool != null)
+            Destroy(equippedTool);
+        equippedToolPrefab = toolPrefab;
+        if (toolPrefab != null)
+            equippedTool = Instantiate(toolPrefab, rightArm, false);
     }
 
     private static float SwingAngle(float progress)

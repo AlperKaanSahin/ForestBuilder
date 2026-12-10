@@ -46,8 +46,8 @@ public sealed class MainMenu : MonoBehaviour
         valueRect.offsetMax = Vector2.zero;
         seedInput.textViewport = viewport;
         seedInput.textComponent = value;
-        seedInput.contentType = TMP_InputField.ContentType.IntegerNumber;
-        seedInput.characterLimit = 11;
+        seedInput.contentType = TMP_InputField.ContentType.Standard;
+        seedInput.characterLimit = 14;
         seedInput.text = CreateSeed().ToString(CultureInfo.InvariantCulture);
         seedInput.onValueChanged.AddListener(_ =>
         {
@@ -74,6 +74,12 @@ public sealed class MainMenu : MonoBehaviour
             return;
 
         string text = seedInput.text.Trim();
+        int generation = RunSeed.LatestGenerationVersion;
+        if (text.StartsWith("v1:", StringComparison.Ordinal))
+        {
+            generation = 1;
+            text = text.Substring(3);
+        }
         int seed;
         if (text.Length == 0)
             seed = CreateSeed();
@@ -90,15 +96,15 @@ public sealed class MainMenu : MonoBehaviour
             return;
         }
 
-        Launch(seed);
+        Launch(seed, generation: generation);
     }
 
-    private void Launch(int seed, RunSaveData snapshot = null)
+    private void Launch(int seed, RunSaveData snapshot = null, int generation = RunSeed.LatestGenerationVersion)
     {
         if (!newGameButton.interactable)
             return;
 
-        RunSaveStore.PrepareLaunch(seed, snapshot);
+        RunSaveStore.PrepareLaunch(seed, snapshot, generation);
         newGameButton.interactable = false;
         if (continueButton != null)
             continueButton.interactable = false;

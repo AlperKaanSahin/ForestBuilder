@@ -226,7 +226,7 @@ public sealed class RunInterface : MonoBehaviour
 
     private void ShowResults()
     {
-        resultSeed.text = $"Seed {run.Seed.ToString(CultureInfo.InvariantCulture)}";
+        resultSeed.text = $"Seed {SeedCode()}";
         finishTime.text = FormatTime(run.ElapsedMilliseconds, true);
         string best = FormatTime(run.BestMilliseconds, true);
         bestTime.text = run.IsNewRecord ? $"New seed record  ·  {best}" : $"Best on this seed  ·  {best}";
@@ -238,8 +238,15 @@ public sealed class RunInterface : MonoBehaviour
 
     private void CopySeed()
     {
-        GUIUtility.systemCopyBuffer = run.Seed.ToString(CultureInfo.InvariantCulture);
+        GUIUtility.systemCopyBuffer = SeedCode();
         copySeedLabel.text = "Seed copied";
+    }
+
+    private string SeedCode()
+    {
+        string number = run.Seed.ToString(CultureInfo.InvariantCulture);
+        return RunSeed.GenerationVersion == RunSeed.LatestGenerationVersion
+            ? number : FormattableString.Invariant($"v{RunSeed.GenerationVersion}:{number}");
     }
 
     private void RepeatSeed() => Load("SampleScene", true);
@@ -258,9 +265,9 @@ public sealed class RunInterface : MonoBehaviour
         if (sameSeed)
         {
             if (run.TryGetComponent(out RunSaveSession session) && session.IsManaged)
-                RunSaveStore.PrepareLaunch(run.Seed);
+                RunSaveStore.PrepareLaunch(run.Seed, generation: RunSeed.GenerationVersion);
             else
-                RunSeed.Begin(run.Seed);
+                RunSeed.Begin(run.Seed, RunSeed.GenerationVersion);
         }
 
         SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);

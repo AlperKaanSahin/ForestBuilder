@@ -117,9 +117,9 @@ public static class RunSaveStore
         resumeData = null;
     }
 
-    public static void PrepareLaunch(int seed, RunSaveData snapshot = null)
+    public static void PrepareLaunch(int seed, RunSaveData snapshot = null, int generation = RunSeed.LatestGenerationVersion)
     {
-        RunSeed.Begin(seed);
+        RunSeed.Begin(seed, snapshot?.generation ?? generation);
         resumeData = snapshot;
         launchPending = true;
     }
@@ -141,7 +141,7 @@ public static class RunSaveStore
 
             RunSaveData data = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(SavePath));
             if (data == null || data.completed || data.format < 1 || data.format > FormatVersion ||
-                data.generation != RunSeed.GenerationVersion || data.coins < 0 ||
+                data.generation < 1 || data.generation > RunSeed.LatestGenerationVersion || data.coins < 0 ||
                 data.pendingPayout < 0 || data.pendingPayout > int.MaxValue ||
                 data.saleBonusRemainder < 0 || data.saleBonusRemainder >= 100 ||
                 data.elapsedSeconds < 0 || !double.IsFinite(data.elapsedSeconds) ||

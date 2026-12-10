@@ -2,14 +2,19 @@ using UnityEngine;
 
 public static class RunSeed
 {
-    public const int GenerationVersion = 1;
+    public const int LatestGenerationVersion = 2;
+    public static int GenerationVersion { get; private set; } = LatestGenerationVersion;
     public const int DefaultSeed = 12345;
     public static int Value { get; private set; } = DefaultSeed;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Reset() => Value = DefaultSeed;
+    private static void Reset() => Begin(DefaultSeed);
 
-    public static void Begin(int seed) => Value = seed;
+    public static void Begin(int seed, int generation = LatestGenerationVersion)
+    {
+        Value = seed;
+        GenerationVersion = generation;
+    }
 
     public static int StartingRegionSeed => Derive(Value, 0, 0, 0, 1);
 

@@ -16,6 +16,7 @@ public class ResourceDefinition : ScriptableObject
     [Header("Visual")]
     [SerializeField] private GameObject stackVisualPrefab;
     [SerializeField] private ResourcePiece groundPiecePrefab;
+    [SerializeField] private GameObject harvestToolPrefab;
 
     [Header("Carry Visual Settings")]
     [SerializeField]
@@ -33,4 +34,5 @@ public class ResourceDefinition : ScriptableObject
     public int BaseSellValue => baseSellValue;
     public GameObject StackVisualPrefab => stackVisualPrefab;
     public ResourcePiece GroundPiecePrefab => groundPiecePrefab;
+    public GameObject HarvestToolPrefab => harvestToolPrefab;
 }
