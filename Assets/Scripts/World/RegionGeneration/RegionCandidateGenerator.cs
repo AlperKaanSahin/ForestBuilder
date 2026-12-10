@@ -17,7 +17,7 @@ public class RegionCandidateGenerator : MonoBehaviour
             return candidates;
         }
 
-        System.Random random = new System.Random(seed);
+        SeededRandom random = new SeededRandom(seed);
 
         List<BiomeDefinition> availableBiomes = new();
 
@@ -49,7 +49,7 @@ public class RegionCandidateGenerator : MonoBehaviour
             RegionData candidate = new RegionData(
                 selectedBiome,
                 tier,
-                random.Next(),
+                random.NextSeed(),
                 features
             );
 
@@ -61,7 +61,7 @@ public class RegionCandidateGenerator : MonoBehaviour
 
     private BiomeDefinition SelectWeightedBiome(
     List<BiomeDefinition> biomes,
-    System.Random random)
+    SeededRandom random)
     {
         float totalWeight = 0f;
 
@@ -91,7 +91,7 @@ public class RegionCandidateGenerator : MonoBehaviour
 
     private List<RegionFeatureDefinition> SelectFeatures(
         int tier,
-        System.Random random)
+        SeededRandom random)
     {
         List<RegionFeatureDefinition> selected = new();
         List<RegionFeatureDefinition> eligible = new();

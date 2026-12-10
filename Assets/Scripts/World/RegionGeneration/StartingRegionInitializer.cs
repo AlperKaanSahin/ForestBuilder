@@ -10,17 +10,18 @@ public class StartingRegionInitializer : MonoBehaviour
 
     [Header("Starting Region")]
     [SerializeField] private BiomeDefinition biome;
-    [SerializeField] private int seed = 12345;
     [SerializeField] private RegionManager regionManager;
 
 
 
     private void Start()
     {
+        Debug.Log($"Run seed: {RunSeed.Value} (generation v{RunSeed.GenerationVersion})", this);
+
         RegionData data = new RegionData(
             biome,
             0,
-            seed,
+            RunSeed.StartingRegionSeed,
             new List<RegionFeatureDefinition>()
         );
 

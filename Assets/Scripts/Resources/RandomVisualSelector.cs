@@ -4,7 +4,7 @@ public class RandomVisualSelector : MonoBehaviour
 {
     [SerializeField] private GameObject[] visualVariants;
 
-    public void SelectRandomVariant()
+    public void SelectRandomVariant(SeededRandom random)
     {
         if (visualVariants == null || visualVariants.Length == 0)
             return;
@@ -15,11 +15,7 @@ public class RandomVisualSelector : MonoBehaviour
                 variant.SetActive(false);
         }
 
-        int randomIndex = Random.Range(0, visualVariants.Length);
-        Debug.Log(
-    $"{name} selected visual: " +
-    $"{visualVariants[randomIndex].name}"
-);
+        int randomIndex = random.Range(0, visualVariants.Length);
 
         if (visualVariants[randomIndex] != null)
             visualVariants[randomIndex].SetActive(true);

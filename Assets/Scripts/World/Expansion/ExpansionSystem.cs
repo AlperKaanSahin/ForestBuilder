@@ -89,7 +89,7 @@ public class ExpansionSystem : MonoBehaviour
             return null;
         }
 
-        int seed = Random.Range(0, int.MaxValue);
+        int seed = RunSeed.OfferSeed(coordinates, 0);
 
         List<RegionData> candidates =
             candidateGenerator.GenerateCandidates(1, seed);
@@ -125,7 +125,7 @@ public class ExpansionSystem : MonoBehaviour
         if (rerollSystem.AvailableRerolls <= 0)
             return false;
 
-        int seed = Random.Range(0, int.MaxValue);
+        int seed = RunSeed.OfferSeed(coordinates, offer.RerollIndex + 1);
 
         List<RegionData> newCandidates =
             candidateGenerator.GenerateCandidates(1, seed);

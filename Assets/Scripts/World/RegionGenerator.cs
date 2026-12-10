@@ -31,12 +31,13 @@ public class RegionGenerator : MonoBehaviour
             return;
         }
 
+        SeededRandom random = new SeededRandom(region.Data.Seed);
         foreach (ClusterDefinition definition in region.Data.Biome.ClusterDefinitions)
         {
             if (definition == null || definition.Prefab == null)
                 continue;
 
-            int clusterCount = Random.Range(
+            int clusterCount = random.Range(
                 definition.MinCount,
                 definition.MaxCount + 1
             );
@@ -48,7 +49,11 @@ public class RegionGenerator : MonoBehaviour
                     clusterParent
                 );
 
-                if (!TryPlaceCluster(cluster))
+                if (TryPlaceCluster(cluster, random))
+                {
+                    cluster.SpawnResources(random.NextSeed());
+                }
+                else
                 {
                     Destroy(cluster.gameObject);
 
@@ -60,16 +65,12 @@ public class RegionGenerator : MonoBehaviour
         }
     }
 
-    private bool TryPlaceCluster(ResourceCluster cluster)
+    private bool TryPlaceCluster(ResourceCluster cluster, SeededRandom random)
     {
         for (int attempt = 0; attempt < maxPlacementAttempts; attempt++)
         {
-            if (!region.TryGetRandomPoint(
-                    cluster.Radius,
-                    out Vector3 position))
-            {
-                continue;
-            }
+            Vector2 offset = random.InsideUnitCircle() * region.Radius;
+            Vector3 position = region.Center + new Vector3(offset.x, 0f, offset.y);
 
             if (!region.CanFitCircle(position, cluster.Radius))
                 continue;

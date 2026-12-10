@@ -36,19 +36,7 @@ public class MineralSpawner : MonoBehaviour
     [SerializeField, Min(1)] private int mediumHealth = 6;
     [SerializeField, Min(1)] private int largeHealth = 8;
 
-    private ResourceCluster cluster;
-
-    private void Awake()
-    {
-        cluster = GetComponentInParent<ResourceCluster>();
-    }
-
-    private void Start()
-    {
-        SpawnRocks();
-    }
-
-    private void SpawnRocks()
+    public void Spawn(ResourceCluster cluster, SeededRandom random)
     {
         if (cluster == null || rockPrefab == null)
         {
@@ -61,14 +49,12 @@ public class MineralSpawner : MonoBehaviour
 
         for (int i = 0; i < rockCount; i++)
         {
-            SpawnRock();
+            SpawnRock(cluster.GetRandomPoint(random), random);
         }
     }
 
-    private void SpawnRock()
+    private void SpawnRock(Vector3 position, SeededRandom random)
     {
-        Vector3 position = cluster.GetRandomPoint();
-
         RockResource rock = Instantiate(
             rockPrefab,
             position,
@@ -76,7 +62,7 @@ public class MineralSpawner : MonoBehaviour
             transform
         );
 
-        float scale = Random.Range(
+        float scale = random.Range(
             Mathf.Min(minScale, maxScale),
             Mathf.Max(minScale, maxScale)
         );
@@ -87,20 +73,20 @@ public class MineralSpawner : MonoBehaviour
         if (scale < 0.95f)
         {
             health = smallHealth;
-            resourceAmount = RandomAmount(smallResourceRange);
+            resourceAmount = RandomAmount(smallResourceRange, random);
         }
         else if (scale < 1.1f)
         {
             health = mediumHealth;
-            resourceAmount = RandomAmount(mediumResourceRange);
+            resourceAmount = RandomAmount(mediumResourceRange, random);
         }
         else
         {
             health = largeHealth;
-            resourceAmount = RandomAmount(largeResourceRange);
+            resourceAmount = RandomAmount(largeResourceRange, random);
         }
 
-        rock.Initialize(health, scale);
+        rock.Initialize(health, scale, random);
 
 
         ResourceDropper dropper =
@@ -119,11 +105,11 @@ public class MineralSpawner : MonoBehaviour
         }
     }
 
-    private int RandomAmount(Vector2Int range)
+    private int RandomAmount(Vector2Int range, SeededRandom random)
     {
         int min = Mathf.Max(0, Mathf.Min(range.x, range.y));
         int max = Mathf.Max(min, Mathf.Max(range.x, range.y));
 
-        return Random.Range(min, max + 1);
+        return random.Range(min, max + 1);
     }
 }

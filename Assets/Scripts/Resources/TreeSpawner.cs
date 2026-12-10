@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TreeSpawner : MonoBehaviour
@@ -7,11 +8,7 @@ public class TreeSpawner : MonoBehaviour
     public ResourceDefinition Resource => treePrefab != null ? treePrefab.Resource : null;
     [SerializeField] private int treeCount = 15;
 
-    [Header("Spawn Area")]
-    private ResourceCluster cluster;
-
     [Header("Spawn Restrictions")]
-    [SerializeField] private LayerMask noSpawnLayer;
     [SerializeField] private float noSpawnRadius = 1.5f;
     [SerializeField] private int maxSpawnAttempts = 30;
 
@@ -24,36 +21,30 @@ public class TreeSpawner : MonoBehaviour
     [SerializeField] private Vector2Int mediumWoodRange = new Vector2Int(5, 6);
     [SerializeField] private Vector2Int largeWoodRange = new Vector2Int(7, 9);
 
-    private void Start()
+    public void Spawn(ResourceCluster cluster, SeededRandom random)
     {
-        SpawnTrees();
-    }
+        if (treePrefab == null)
+            return;
 
-    private void SpawnTrees()
-    {
+        List<Vector3> positions = new List<Vector3>(treeCount);
+        float minimumDistanceSquared = noSpawnRadius * noSpawnRadius;
         for (int i = 0; i < treeCount; i++)
         {
-            SpawnTree();
+            for (int attempt = 0; attempt < maxSpawnAttempts; attempt++)
+            {
+                Vector3 position = cluster.GetRandomPoint(random);
+                if (positions.Exists(other => (other - position).sqrMagnitude < minimumDistanceSquared))
+                    continue;
+
+                positions.Add(position);
+                SpawnTree(position, random);
+                break;
+            }
         }
     }
-    private void Awake()
+
+    private void SpawnTree(Vector3 spawnPosition, SeededRandom random)
     {
-        cluster = GetComponentInParent<ResourceCluster>();
-    }
-
-    private void SpawnTree()
-    {
-        if (cluster == null)
-        {
-            return;
-        }
-
-        if (!TryGetSpawnPosition(out Vector3 spawnPosition))
-        {
-
-            return;
-        }
-
         TreeResource tree = Instantiate(
             treePrefab,
             spawnPosition,
@@ -61,7 +52,7 @@ public class TreeSpawner : MonoBehaviour
             transform
         );
 
-        float scale = Random.Range(minScale, maxScale);
+        float scale = random.Range(minScale, maxScale);
 
         int health;
         int woodAmount;
@@ -69,7 +60,7 @@ public class TreeSpawner : MonoBehaviour
         if (scale < 0.95f)
         {
             health = 3;
-            woodAmount = Random.Range(
+            woodAmount = random.Range(
                 smallWoodRange.x,
                 smallWoodRange.y + 1
             );
@@ -77,7 +68,7 @@ public class TreeSpawner : MonoBehaviour
         else if (scale < 1.15f)
         {
             health = 4;
-            woodAmount = Random.Range(
+            woodAmount = random.Range(
                 mediumWoodRange.x,
                 mediumWoodRange.y + 1
             );
@@ -85,13 +76,13 @@ public class TreeSpawner : MonoBehaviour
         else
         {
             health = 5;
-            woodAmount = Random.Range(
+            woodAmount = random.Range(
                 largeWoodRange.x,
                 largeWoodRange.y + 1
             );
         }
 
-        tree.Initialize(health, scale);
+        tree.Initialize(health, scale, random);
 
         ResourceDropper resourceDropper =
             tree.GetComponent<ResourceDropper>();
@@ -100,34 +91,6 @@ public class TreeSpawner : MonoBehaviour
         {
             resourceDropper.Initialize(woodAmount);
         }
-    }
-
-    private bool TryGetSpawnPosition(out Vector3 spawnPosition)
-    {
-        for (int attempt = 0; attempt < maxSpawnAttempts; attempt++)
-        {
-            Vector3 candidatePosition = GetRandomSpawnPosition();
-
-            bool blocked = Physics.CheckSphere(
-                candidatePosition,
-                noSpawnRadius,
-                noSpawnLayer
-            );
-
-            if (!blocked)
-            {
-                spawnPosition = candidatePosition;
-                return true;
-            }
-        }
-
-        spawnPosition = Vector3.zero;
-        return false;
-    }
-
-    private Vector3 GetRandomSpawnPosition()
-    {
-        return cluster.GetRandomPoint();
     }
 
 }
