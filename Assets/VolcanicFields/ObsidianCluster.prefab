@@ -175,7 +175,7 @@ GameObject:
   - component: {fileID: 2007008218362180481}
   - component: {fileID: 4100093818480025250}
   m_Layer: 0
-  m_Name: Basalt Stack
+  m_Name: Basalt Outcrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -191,7 +191,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.56640625, z: 0, w: 0.8241262}
   m_LocalPosition: {x: 0.50841224, y: 0.006, z: -3.209987}
-  m_LocalScale: {x: 1.04, y: 1.42, z: 1}
+  m_LocalScale: {x: 1.13, y: 1.13, z: 1.13}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3345454783484981529}
@@ -203,7 +203,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6291836927861543623}
-  m_Mesh: {fileID: 4300000, guid: 81504632047bf234a9fa76578b6237a7, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 37f427471b317674a911cd8f04ca8a38, type: 2}
 --- !u!23 &4100093818480025250
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -229,7 +229,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f1a4977e5cc92144c909690e7e0e378e, type: 2}
+  - {fileID: 2100000, guid: 3dc9244dde2255a408871470845b459b, type: 2}
+  - {fileID: 2100000, guid: a74d856c059b1974f9515d6fec378982, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -265,7 +266,7 @@ GameObject:
   - component: {fileID: 3451222187448874048}
   - component: {fileID: 5250674426404419932}
   m_Layer: 0
-  m_Name: Basalt Stack
+  m_Name: Basalt Outcrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -281,7 +282,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.39073113, z: 0, w: 0.92050487}
   m_LocalPosition: {x: -3.1667027, y: 0.006, z: -0.7310909}
-  m_LocalScale: {x: 0.96000004, y: 1.16, z: 1}
+  m_LocalScale: {x: 1.03, y: 1.03, z: 1.03}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3345454783484981529}
@@ -293,7 +294,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6810125126072433317}
-  m_Mesh: {fileID: 4300000, guid: 81504632047bf234a9fa76578b6237a7, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 37f427471b317674a911cd8f04ca8a38, type: 2}
 --- !u!23 &5250674426404419932
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -319,7 +320,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f1a4977e5cc92144c909690e7e0e378e, type: 2}
+  - {fileID: 2100000, guid: 3dc9244dde2255a408871470845b459b, type: 2}
+  - {fileID: 2100000, guid: a74d856c059b1974f9515d6fec378982, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -355,7 +357,7 @@ GameObject:
   - component: {fileID: 6896753781636275505}
   - component: {fileID: 7752370342117848825}
   m_Layer: 0
-  m_Name: Basalt Stack
+  m_Name: Basalt Outcrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -371,7 +373,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.0341363, y: 0.006, z: 1.1646959}
-  m_LocalScale: {x: 0.8, y: 0.64, z: 1}
+  m_LocalScale: {x: 0.83, y: 0.83, z: 0.83}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3345454783484981529}
@@ -383,7 +385,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7505440617683860693}
-  m_Mesh: {fileID: 4300000, guid: 81504632047bf234a9fa76578b6237a7, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 37f427471b317674a911cd8f04ca8a38, type: 2}
 --- !u!23 &7752370342117848825
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -409,7 +411,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f1a4977e5cc92144c909690e7e0e378e, type: 2}
+  - {fileID: 2100000, guid: 3dc9244dde2255a408871470845b459b, type: 2}
+  - {fileID: 2100000, guid: a74d856c059b1974f9515d6fec378982, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -445,7 +448,7 @@ GameObject:
   - component: {fileID: 6728323388991798521}
   - component: {fileID: 7393943327098100070}
   m_Layer: 0
-  m_Name: Basalt Stack
+  m_Name: Basalt Outcrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -461,7 +464,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.19936793, z: 0, w: 0.9799247}
   m_LocalPosition: {x: -0.9502082, y: 0.006, z: 3.1079903}
-  m_LocalScale: {x: 0.88, y: 0.9, z: 1}
+  m_LocalScale: {x: 0.93, y: 0.93, z: 0.93}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3345454783484981529}
@@ -473,7 +476,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8639340977188678528}
-  m_Mesh: {fileID: 4300000, guid: 81504632047bf234a9fa76578b6237a7, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 37f427471b317674a911cd8f04ca8a38, type: 2}
 --- !u!23 &7393943327098100070
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -499,7 +502,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f1a4977e5cc92144c909690e7e0e378e, type: 2}
+  - {fileID: 2100000, guid: 3dc9244dde2255a408871470845b459b, type: 2}
+  - {fileID: 2100000, guid: a74d856c059b1974f9515d6fec378982, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

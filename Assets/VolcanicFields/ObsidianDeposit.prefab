@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5399619116240626469}
   - component: {fileID: 9038459679093773225}
   m_Layer: 0
-  m_Name: Ice Deposit Variant 3
+  m_Name: Obsidian Deposit Variant 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68,6 +68,7 @@ MeshRenderer:
   m_Materials:
   - {fileID: 2100000, guid: 28b02aad54044ab43a7baaaa8ae53f87, type: 2}
   - {fileID: 2100000, guid: 0049b45bdb4762347ba56e2bfcc44cbb, type: 2}
+  - {fileID: 2100000, guid: f5a9f44be1784c988fe396cb50bdc6ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -103,7 +104,7 @@ GameObject:
   - component: {fileID: 3844715095977859229}
   - component: {fileID: 1718556413404722551}
   m_Layer: 0
-  m_Name: Ice Deposit Variant 2
+  m_Name: Obsidian Deposit Variant 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -159,6 +160,7 @@ MeshRenderer:
   m_Materials:
   - {fileID: 2100000, guid: 95510544af9b7bb4ca9854970b27f646, type: 2}
   - {fileID: 2100000, guid: 0049b45bdb4762347ba56e2bfcc44cbb, type: 2}
+  - {fileID: 2100000, guid: f5a9f44be1784c988fe396cb50bdc6ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -194,7 +196,7 @@ GameObject:
   - component: {fileID: 2217626293940827389}
   - component: {fileID: 8459595685059076224}
   m_Layer: 0
-  m_Name: Ice Deposit Variant 1
+  m_Name: Obsidian Deposit Variant 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -250,6 +252,7 @@ MeshRenderer:
   m_Materials:
   - {fileID: 2100000, guid: da6a652df6f21d54e8f315d63342fe19, type: 2}
   - {fileID: 2100000, guid: 0049b45bdb4762347ba56e2bfcc44cbb, type: 2}
+  - {fileID: 2100000, guid: f5a9f44be1784c988fe396cb50bdc6ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
