@@ -11,6 +11,9 @@ public class MineralSpawner : MonoBehaviour
     [SerializeField, Min(1)]
     private int rockCount = 5;
 
+    [SerializeField] private Vector3[] localSpawnPoints = System.Array.Empty<Vector3>();
+    [SerializeField, Min(0f)] private float spawnJitter;
+
     [Header("Scale")]
     [SerializeField] private float minScale = 0.8f;
     [SerializeField] private float maxScale = 1.2f;
@@ -49,7 +52,19 @@ public class MineralSpawner : MonoBehaviour
 
         for (int i = 0; i < rockCount; i++)
         {
-            SpawnRock(cluster.GetRandomPoint(random), random);
+            Vector3 position;
+            if (i < localSpawnPoints.Length)
+            {
+                // Use the same seeded circle sample as free placement to preserve subsequent rolls.
+                Vector2 offset = random.InsideUnitCircle() * spawnJitter;
+                position = transform.TransformPoint(localSpawnPoints[i] + new Vector3(offset.x, 0f, offset.y));
+            }
+            else
+            {
+                position = cluster.GetRandomPoint(random);
+            }
+
+            SpawnRock(position, random);
         }
     }
 

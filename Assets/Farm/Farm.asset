@@ -17,7 +17,7 @@ MonoBehaviour:
   - prefab: {fileID: 734513940603948998, guid: 336e01bf59981ba46bb727d542f1c894, type: 3}
     minCount: 3
     maxCount: 4
-  groundMaterial: {fileID: 2100000, guid: 928151375fb97934eb2731444d758ef5, type: 2}
+  groundMaterial: {fileID: 2100000, guid: 55bbd9c81c0a72d47af3bff4f0d95941, type: 2}
   decorations: []
   decorationPatchCount: 0
   decorationPatchRadius: 4
