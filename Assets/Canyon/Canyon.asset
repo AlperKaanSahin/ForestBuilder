@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dd693014f7fbc74aa69ee3b0cf45af0, type: 3}
+  m_Name: Canyon
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeDefinition
+  displayName: Canyon
+  clusterDefinitions:
+  - prefab: {fileID: 1438373486335198688, guid: 997bf0dcc4e32ee49b01ff3de0be0670, type: 3}
+    minCount: 6
+    maxCount: 7
+  - prefab: {fileID: 5849507095301803711, guid: 0820ad21e06acd94d83e1505a6f159ee, type: 3}
+    minCount: 5
+    maxCount: 6
+  minimapColor: {r: 0.84313726, g: 0.4, b: 0.24313726, a: 1}
+  groundMaterial: {fileID: 2100000, guid: 0d5e16428f099824fab36f4f8706d08e, type: 2}
+  decorations:
+  - prefab: {fileID: 4064495879892221964, guid: d915effec7d5339408162be2d0b98027, type: 3}
+    count: 18
+    scale: 0.91
+  - prefab: {fileID: 880336152702126157, guid: baaf028241b0c2d4b8fab1dc424159ad, type: 3}
+    count: 38
+    scale: 1.15
+  - prefab: {fileID: 7845253295734468847, guid: ab27ad10dfdfdb94ba330145764c8e46, type: 3}
+    count: 90
+    scale: 1.13
+  decorationPatchCount: 0
+  decorationPatchRadius: 4
+  selectionWeight: 1
+  introducedInGeneration: 14

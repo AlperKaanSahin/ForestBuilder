@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf2bc63a9a495241829d820e1ab33f9, type: 3}
+  m_Name: Apple
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
+  displayName: Apple
+  saveId: apple
+  baseSellValue: 3
+  stackVisualPrefab: {fileID: 950621906858142427, guid: d8b4cb7e38aba294384a2c98452399dc, type: 3}
+  groundPiecePrefab: {fileID: 8695513633611986545, guid: 8f9fb1f57c2099e4c8e52125a106f6bf, type: 3}
+  harvestToolPrefab: {fileID: 0}
+  carryInRows: 1
+  carryRotation: {x: 0, y: 0, z: 0}
+  carryPositionOffset: {x: 0, y: 0, z: 0}

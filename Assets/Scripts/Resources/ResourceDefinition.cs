@@ -19,6 +19,11 @@ public class ResourceDefinition : ScriptableObject
     [SerializeField] private GameObject harvestToolPrefab;
 
     [Header("Carry Visual Settings")]
+    [SerializeField] private bool carryInRows;
+    [SerializeField, Min(0f)] private float carryLayerHeight;
+    public float CarryLayerHeight => carryLayerHeight;
+    public bool CarryInRows => carryInRows;
+
     [SerializeField]
     private Vector3 carryRotation = Vector3.zero;
 
