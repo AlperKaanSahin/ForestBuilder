@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7135694540796411925
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6978538992048090189}
+  - component: {fileID: 1423864526262805179}
+  - component: {fileID: 455804379911249000}
+  m_Layer: 0
+  m_Name: SulfurCluster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6978538992048090189
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135694540796411925}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1423864526262805179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135694540796411925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33d527e69387d854cb7073469fc9779f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceCluster
+  radius: 3.22
+--- !u!114 &455804379911249000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135694540796411925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2039079d7f4de843b8f0b79d94235f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MineralSpawner
+  rockPrefab: {fileID: 8403898731569505035, guid: 88c8e3f8a8b631a43afe9d500952cc24, type: 3}
+  rockCount: 4
+  localSpawnPoints:
+  - {x: 0.6364432, y: 0, z: 1.6408961}
+  - {x: 1.6408961, y: 0, z: -0.63644326}
+  - {x: -0.6364435, y: 0, z: -1.640896}
+  - {x: -1.6408962, y: 0, z: 0.63644296}
+  spawnJitter: 0.13
+  minScale: 0.8
+  maxScale: 1.2
+  smallResourceRange: {x: 1, y: 2}
+  mediumResourceRange: {x: 1, y: 2}
+  largeResourceRange: {x: 2, y: 3}
+  smallHealth: 3
+  mediumHealth: 4
+  largeHealth: 5

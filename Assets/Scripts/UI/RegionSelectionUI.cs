@@ -108,10 +108,11 @@ public class RegionSelectionUI : MonoBehaviour
         StringBuilder names = new();
         foreach (ClusterDefinition cluster in biome.ClusterDefinitions)
         {
-            if (cluster?.Prefab == null || cluster.MaxCount <= 0)
+            if (cluster?.Prefab == null || !cluster.IsAvailable || cluster.MaxCount <= 0)
                 continue;
 
             ResourceDefinition resource = cluster.Prefab.GetComponentInChildren<TreeSpawner>(true)?.Resource
+                ?? cluster.Prefab.GetComponentInChildren<CropRowSpawner>(true)?.Resource
                 ?? cluster.Prefab.GetComponentInChildren<MineralSpawner>(true)?.Resource;
             if (resource == null || !seen.Add(resource))
                 continue;

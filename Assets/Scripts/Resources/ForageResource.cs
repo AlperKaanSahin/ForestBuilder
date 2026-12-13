@@ -2,6 +2,9 @@ using UnityEngine;
 
 public sealed class ForageResource : RockResource
 {
+    [SerializeField] private bool shakeTree;
+    public bool ShakeTree => shakeTree;
+
     public override bool CanHarvestFrom(Vector3 position)
     {
         Vector3 offset = position - transform.position;

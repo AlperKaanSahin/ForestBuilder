@@ -4,6 +4,8 @@ public sealed class CropRowSpawner : MonoBehaviour
 {
     [SerializeField] private CropResource cropPrefab;
 
+    public ResourceDefinition Resource => cropPrefab != null ? cropPrefab.Resource : null;
+
     public void Spawn(SeededRandom random)
     {
         transform.localRotation = Quaternion.Euler(0f, random.Range(0, 6) * 60f, 0f);
