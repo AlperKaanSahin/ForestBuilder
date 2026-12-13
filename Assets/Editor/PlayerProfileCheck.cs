@@ -67,7 +67,15 @@ public static class PlayerProfileCheck
                 !PlayerProfile.TryRewardCompletion(rewards, RunSaveStore.Load().runId) ||
                 PlayerProfile.LoadOrCreate(rewards).HexShards != 200)
                 throw new InvalidDataException("Same-seed replay reward failed.");
-            Debug.Log("PROFILE PASS: starters, Continue, invalid data, rewards 0/100/100/200.");
+            var wallet = PlayerProfile.LoadOrCreate(rewards);
+            var locked = biomes.Where(b => !wallet.IsUnlocked(b)).ToArray();
+            if (!wallet.TryUnlock(rewards, locked[0]) || wallet.TryUnlock(rewards, locked[0]) ||
+                !wallet.TryUnlock(rewards, locked[1]) || wallet.TryUnlock(rewards, locked[2]))
+                throw new InvalidDataException("Purchase validation failed.");
+            wallet = PlayerProfile.LoadOrCreate(rewards);
+            if (wallet.HexShards != 0 || !wallet.IsUnlocked(locked[0]) || !wallet.IsUnlocked(locked[1]))
+                throw new InvalidDataException("Purchase reload failed.");
+            Debug.Log("PROFILE PASS: starters, Continue, invalid data, rewards, unlocks and reload.");
         }
         finally
         {

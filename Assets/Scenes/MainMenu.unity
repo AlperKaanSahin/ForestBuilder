@@ -372,6 +372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dc9bfa5d83a41c7a15d96fe03d86a57, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  settings: {fileID: 11400000, guid: 05699caa18095194bb4e9cb9b8a8fc54, type: 2}
   newGameButton: {fileID: 234}
   backdrop: {fileID: 213}
 --- !u!1 &210

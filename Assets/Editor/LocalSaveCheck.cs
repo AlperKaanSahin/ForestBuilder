@@ -126,9 +126,10 @@ public static class LocalSaveCheck
                 case 2 when menu != null:
                     Button continueButton = FindContinue();
                     Require(continueButton != null, "Continue is missing for a valid save.");
-                    menu.StartNewGame();
+                    menu.GetComponentsInChildren<Button>().Single(b => b.name == "Enter Seed").onClick.Invoke();
+                    menu.GetComponentsInChildren<Button>().Single(b => b.name == "Back").onClick.Invoke();
                     Require(RunSaveStore.Load()?.seed == seed && continueButton.interactable,
-                        "The first New Game tap must keep the saved run.");
+                        "Cancelling seed entry must keep the saved run.");
                     continueButton.onClick.Invoke();
                     phase++;
                     break;
@@ -305,6 +306,11 @@ public static class LocalSaveCheck
             EditorApplication.playModeStateChanged -= RestoreAfterPlay;
             if (File.Exists(SavePath))
                 File.Delete(SavePath);
+            if (Directory.Exists(SavePath + ".profile"))
+            {
+                File.Delete(Path.Combine(SavePath + ".profile", "player-profile.json"));
+                Directory.Delete(SavePath + ".profile");
+            }
             SessionState.EraseString(SaveNameKey);
             if (Application.isBatchMode)
                 EditorApplication.Exit(passed ? 0 : 1);

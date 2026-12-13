@@ -18,6 +18,22 @@ public sealed class PlayerProfile
     public int HexShards => hexShards;
     public bool IsUnlocked(BiomeDefinition biome) => biome && unlockedBiomes.Contains(biome.name);
 
+    public int UnlockCost => 100 * (1 + (unlockedBiomes.Count - Starters.Length) / 4);
+
+    public bool TryUnlock(string directory, BiomeDefinition biome)
+    {
+        if (temporary || !biome || IsUnlocked(biome) || hexShards < UnlockCost)
+            return false;
+        int cost = UnlockCost;
+        hexShards -= cost;
+        unlockedBiomes.Add(biome.name);
+        if (Save(directory))
+            return true;
+        unlockedBiomes.Remove(biome.name);
+        hexShards += cost;
+        return false;
+    }
+
     public static bool TryRewardCompletion(string directory, string runId)
     {
         if (string.IsNullOrEmpty(runId))
@@ -33,16 +49,21 @@ public sealed class PlayerProfile
 
         profile.lastRewardedRun = runId;
         profile.hexShards += CompletionReward;
+        return profile.Save(directory);
+    }
+
+    private bool Save(string directory)
+    {
         string path = Path.Combine(directory, "player-profile.json");
         try
         {
-            File.WriteAllText(path + ".tmp", JsonUtility.ToJson(profile, true));
+            File.WriteAllText(path + ".tmp", JsonUtility.ToJson(this, true));
             File.Replace(path + ".tmp", path, null);
             return true;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            Debug.LogWarning($"Could not save completion reward: {e.Message}");
+            Debug.LogWarning($"Could not save profile: {e.Message}");
             return false;
         }
     }
