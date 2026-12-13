@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Obsidian
   saveId: obsidian
   baseSellValue: 8
+  carryInRows: 1
   stackVisualPrefab: {fileID: 2028023881883197815, guid: dce37ac1ce1df184591f0ebd553a3079, type: 3}
   groundPiecePrefab: {fileID: 2651497399681047002, guid: 2ce52e4e6ede15d41927a8adb6e4582a, type: 3}
   harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}
