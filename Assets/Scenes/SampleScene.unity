@@ -10620,6 +10620,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 46cc3762e3308424687cc191cecb13ea, type: 2}
   - {fileID: 11400000, guid: 9189c451970d6564da976cc027ec3608, type: 2}
   - {fileID: 11400000, guid: 004f6b97c8e674647a2f975bc2742e77, type: 2}
+  - {fileID: 11400000, guid: 14ab689126003bb4eb52003334b1b983, type: 2}
+  - {fileID: 11400000, guid: 67ea52bc4a179a84da16bb61870bc9aa, type: 2}
+  - {fileID: 11400000, guid: 6d3ac94cd9576464091b5adc1e85c4cf, type: 2}
+  - {fileID: 11400000, guid: 9324db54dd84d814c901330164796a21, type: 2}
+  - {fileID: 11400000, guid: cd8857ca6f9bc0f4a8646341539845e7, type: 2}
 --- !u!1 &2041899842
 GameObject:
   m_ObjectHideFlags: 0
@@ -13363,6 +13368,16 @@ MonoBehaviour:
     price: 90
   - resource: {fileID: 11400000, guid: 3384c6733ccf8ce43b1e94dc2ca6a18e, type: 2}
     price: 120
+  - resource: {fileID: 11400000, guid: 14ab689126003bb4eb52003334b1b983, type: 2}
+    price: 45
+  - resource: {fileID: 11400000, guid: 67ea52bc4a179a84da16bb61870bc9aa, type: 2}
+    price: 45
+  - resource: {fileID: 11400000, guid: 6d3ac94cd9576464091b5adc1e85c4cf, type: 2}
+    price: 55
+  - resource: {fileID: 11400000, guid: 9324db54dd84d814c901330164796a21, type: 2}
+    price: 85
+  - resource: {fileID: 11400000, guid: cd8857ca6f9bc0f4a8646341539845e7, type: 2}
+    price: 65
 --- !u!114 &470927001
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -21,6 +21,37 @@ public sealed class ExplorerAnimation : MonoBehaviour
     private bool fishing;
     private bool foraging;
     private float reachBlend;
+    private Transform shakingTree;
+    private Quaternion treeRestRotation;
+
+    private void OnDisable() => ReleaseTree();
+
+    private void ReleaseTree()
+    {
+        if (shakingTree != null)
+            shakingTree.localRotation = treeRestRotation;
+        shakingTree = null;
+    }
+
+    private void UpdateTreeShake(ResourceNode target)
+    {
+        Transform next = target is ForageResource fruit && fruit.ShakeTree ? target.transform : null;
+        if (next != shakingTree)
+        {
+            ReleaseTree();
+            shakingTree = next;
+            if (next != null)
+                treeRestRotation = next.localRotation;
+        }
+
+        if (next == null)
+            return;
+
+        float rocking = Mathf.Sin(harvester.SwingProgress * 4f * Mathf.PI);
+        next.localRotation = treeRestRotation * Quaternion.Euler(0f, 0f, 4f * rocking);
+        leftArm.localRotation = Quaternion.Euler(-76f + 9f * rocking, 0f, 9f);
+        rightArm.localRotation = Quaternion.Euler(-76f + 9f * rocking, 0f, -9f);
+    }
 
     private void Awake()
     {
@@ -54,7 +85,7 @@ public sealed class ExplorerAnimation : MonoBehaviour
         {
             sweeping = target is CropResource;
             fishing = target is FishingSpot;
-            foraging = target is ForageResource;
+            foraging = target is ForageResource fruit && !fruit.ShakeTree;
         }
         else if (!recovering)
         {
@@ -106,6 +137,7 @@ public sealed class ExplorerAnimation : MonoBehaviour
             : sweeping
             ? Quaternion.Euler(Mathf.Lerp(swing * 23f, -55f, harvestBlend), sweep * harvestBlend, 13f * harvestBlend)
             : Quaternion.Euler(Mathf.Lerp(swing * 23f - idle * 2f, chop, harvestBlend), 0f, 14f * harvestBlend);
+        UpdateTreeShake(target);
     }
 
     private void UpdateTool(ResourceNode target, bool recovering)
