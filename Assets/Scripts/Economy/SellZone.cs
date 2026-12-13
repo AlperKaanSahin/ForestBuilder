@@ -109,13 +109,9 @@ public class SellZone : MonoBehaviour
                     1))
             {
                 pendingSales.Add(carryItem.Resource);
-                if (carryItem.Visual != null)
-                    yield return MoveResourceToSellStack(carryItem.Visual);
-
-                sellStackVisual.AddResource(
-                    carryItem.Resource,
-                    carryItem.Visual
-                );
+                SellStackItem incoming = sellStackVisual.BeginTransfer(carryItem.Resource, carryItem.Visual);
+                yield return MoveResourceToSellStack(incoming);
+                sellStackVisual.FinishTransfer();
 
                 StartSelling();
             }
@@ -138,16 +134,16 @@ public class SellZone : MonoBehaviour
         transferCoroutine = null;
     }
 
-    private IEnumerator MoveResourceToSellStack(
-        GameObject resourceVisual)
+    private IEnumerator MoveResourceToSellStack(SellStackItem incoming)
     {
+        GameObject resourceVisual = incoming.Visual;
         Vector3 startPosition =
             resourceVisual.transform.position;
 
         Quaternion startRotation =
             resourceVisual.transform.rotation;
 
-        resourceVisual.transform.SetParent(sellStackVisual.transform, true);
+        Vector3 startScale = resourceVisual.transform.localScale;
 
         float elapsedTime = 0f;
 
@@ -162,7 +158,9 @@ public class SellZone : MonoBehaviour
 
             t = Mathf.SmoothStep(0f, 1f, t);
 
-            sellStackVisual.GetNextPlacement(out Vector3 targetPosition, out Quaternion targetRotation);
+            Vector3 targetPosition = sellStackVisual.transform.TransformPoint(incoming.Target);
+            Quaternion targetRotation = sellStackVisual.transform.rotation * incoming.Rotation;
+            resourceVisual.transform.localScale = Vector3.Lerp(startScale, incoming.Scale, t);
             Vector3 lift = Vector3.up * (Mathf.Sin(t * Mathf.PI) * 0.45f);
             resourceVisual.transform.position = Vector3.Lerp(startPosition, targetPosition, t) + lift;
 
