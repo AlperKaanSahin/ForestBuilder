@@ -6835,9 +6835,9 @@ MonoBehaviour:
   m_fontSize: 34
   m_fontSizeBase: 34
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 34
   m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -10608,6 +10608,7 @@ MonoBehaviour:
   requiredCoins: 500
   expansion: {fileID: 764031814}
   resourceUnlocks: {fileID: 889624729}
+  inventory: {fileID: 1752994985}
 --- !u!114 &2029242549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13494,3 +13495,4 @@ MonoBehaviour:
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   panelSprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   minimap: {fileID: 470920991}
+  upgradePanel: {fileID: 927853035}

@@ -14,6 +14,7 @@ public sealed class RunInterface : MonoBehaviour
     [SerializeField] private TMP_FontAsset font;
     [SerializeField] private Sprite panelSprite;
     [SerializeField] private RectTransform minimap;
+    [SerializeField] private RectTransform upgradePanel;
 
     private static readonly Color32 Panel = new Color32(28, 47, 41, 250);
     private static readonly Color32 Card = new Color32(53, 80, 69, 255);
@@ -27,6 +28,7 @@ public sealed class RunInterface : MonoBehaviour
     private RectTransform results;
     private RectTransform pauseMenu;
     private TMP_Text pauseStatus, recoveryNotice;
+    private RectTransform recoveryPanel;
     private float resumeTimeScale, recoveryNoticeUntil;
     private TMP_Text finishTime, bestTime, resultSeed;
     private TMP_Text copySeedLabel;
@@ -72,6 +74,13 @@ public sealed class RunInterface : MonoBehaviour
             minimap.anchoredPosition = new Vector2(-38f, -159f - topInset);
         }
 
+        recoveryPanel.gameObject.SetActive(run.CanReplantStarterWood && !run.IsCompleted);
+        bool recoveryVisible = recoveryPanel.gameObject.activeSelf || recoveryNotice.gameObject.activeSelf;
+        bool upgrading = upgradePanel != null && upgradePanel.gameObject.activeSelf;
+        minimap.gameObject.SetActive(!upgrading && !recoveryVisible);
+        if (upgrading)
+            FitUpgradePanel(recoveryVisible ? 394f : 238f);
+
         if (shownCarry != inventory.TotalAmount || shownCapacity != inventory.MaxCapacity)
         {
             shownCarry = inventory.TotalAmount;
@@ -112,9 +121,28 @@ public sealed class RunInterface : MonoBehaviour
         RectTransform pauseButton = AddRect("Pause", hud, Vector2.zero, Vector2.zero,
             new Vector2(0f, 1f), new Vector2(0f, -14f), new Vector2(148f, 74f));
         AddButton(pauseButton, "Pause", Card, Cream, TogglePause);
-        recoveryNotice = Label("Wood regrew in the starting region", hud, new Vector2(0f, -116f),
+        recoveryPanel = AddRect("Wood Recovery", hud, Vector2.zero, Vector2.right,
+            new Vector2(0.5f, 1f), new Vector2(0f, -96f), new Vector2(0f, 148f));
+        Paint(recoveryPanel, Panel, false);
+        Label("No resources left to sell", recoveryPanel, new Vector2(0f, 42f), 42f, 30f, Cream, true);
+        AddButton("Replant starter trees", recoveryPanel, -29f, Card, Cream, () => run.TryReplantStarterWood());
+        recoveryPanel.gameObject.SetActive(false);
+        recoveryNotice = Label("Trees replanted in the starting region", hud, new Vector2(0f, -180f),
             50f, 26f, Cream, true);
         recoveryNotice.gameObject.SetActive(false);
+    }
+
+    private void FitUpgradePanel(float topReserved)
+    {
+        Rect safe = Screen.safeArea;
+        float scale = canvas.scaleFactor;
+        float availableWidth = Mathf.Max(1f, safe.width / scale - 48f);
+        float availableHeight = Mathf.Max(1f, safe.height / scale - topReserved - 24f);
+        Vector2 size = upgradePanel.rect.size;
+        float fit = Mathf.Min(1f, availableWidth / size.x, availableHeight / size.y);
+        upgradePanel.localScale = new Vector3(fit, fit, 1f);
+        upgradePanel.anchoredPosition = (safe.center - new Vector2(Screen.width, Screen.height) * 0.5f) / scale
+            + Vector2.up * ((24f - topReserved) * 0.5f);
     }
 
     private TMP_Text AddHudCell(string title, float left, Color tint)

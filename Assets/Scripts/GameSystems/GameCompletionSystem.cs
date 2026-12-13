@@ -8,12 +8,13 @@ public class GameCompletionSystem : MonoBehaviour
     [SerializeField] private PlayerCurrency playerCurrency;
     [SerializeField] private ExpansionSystem expansion;
     [SerializeField] private ResourceUnlockSystem resourceUnlocks;
+    [SerializeField] private PlayerInventory inventory;
 
     [Header("Victory Requirements")]
     [SerializeField, Min(1)] private int requiredRegions = 10;
     [SerializeField, Min(0)] private int requiredCoins = 500;
 
-    public const int ScoreRulesVersion = 2;
+    public const int ScoreRulesVersion = 3;
     private double elapsedSeconds;
     private float previousTimeScale;
     private bool applicationPaused;
@@ -21,6 +22,7 @@ public class GameCompletionSystem : MonoBehaviour
     private float nextResourceCheck;
 
     public bool IsCompleted { get; private set; }
+    public bool CanReplantStarterWood { get; private set; }
     public int RequiredRegions => requiredRegions;
     public int RequiredCoins => requiredCoins;
     public int CurrentRegions => regionManager.RegionCount;
@@ -62,36 +64,70 @@ public class GameCompletionSystem : MonoBehaviour
         else if (Time.time >= nextResourceCheck)
         {
             nextResourceCheck = Time.time + 1f;
-            RegrowStarterWoodIfNeeded();
+            CanReplantStarterWood = CanRecoverWood(out _);
         }
     }
 
-    private void RegrowStarterWoodIfNeeded()
+    private bool CanRecoverWood(out Region starter)
     {
+        starter = null;
         int target = CurrentRegions < requiredRegions ? expansion.CurrentCost : requiredCoins;
-        if (CurrentCoins >= target || !regionManager.TryGetRegion(new HexCoordinates(0, 0), out Region starter))
-            return;
+        if (CurrentCoins >= target || inventory.TotalAmount > 0 ||
+            !regionManager.TryGetRegion(new HexCoordinates(0, 0), out starter))
+            return false;
 
         foreach (Region region in regionManager.Regions)
         {
+            SellZone station = region.GetComponentInChildren<SellZone>();
+            if (station != null && station.PendingBaseValue > 0)
+                return false;
+
             foreach (ResourceNode node in region.GeneratedNodes)
             {
                 if (node != null && node.RemainingHealth > 0 && resourceUnlocks.IsUnlocked(node.Resource))
-                    return;
+                    return false;
             }
         }
 
-        bool regrew = false;
+        foreach (ResourcePiece piece in FindObjectsByType<ResourcePiece>(FindObjectsSortMode.None))
+        {
+            if (!piece.IsCollectible && piece.GetComponent<Rigidbody>().IsSleeping())
+                continue;
+
+            Vector3 position = piece.transform.position;
+            foreach (Region region in regionManager.Regions)
+            {
+                if (position.y >= region.Center.y - 0.5f && region.ContainsPoint(position))
+                    return false;
+            }
+        }
+
         foreach (ResourceNode node in starter.GeneratedNodes)
         {
             if (node != null && node.CanRegrow && node.RemainingHealth == 0)
-            {
-                node.Regrow();
-                regrew = true;
-            }
+                return true;
         }
-        if (regrew)
-            StarterWoodRegrew?.Invoke();
+
+        return false;
+    }
+
+    public bool TryReplantStarterWood()
+    {
+        if (IsCompleted || Time.timeScale <= 0f || !CanReplantStarterWood)
+            return false;
+
+        CanReplantStarterWood = false;
+        if (!CanRecoverWood(out Region starter))
+            return false;
+
+        foreach (ResourceNode node in starter.GeneratedNodes)
+        {
+            if (node != null && node.CanRegrow && node.RemainingHealth == 0)
+                node.Regrow();
+        }
+
+        StarterWoodRegrew?.Invoke();
+        return true;
     }
 
     private void CompleteGame()
