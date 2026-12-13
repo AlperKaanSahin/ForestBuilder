@@ -1,9 +1,15 @@
 using UnityEngine;
 
-public sealed class OrchardSpawner : MonoBehaviour
+public sealed class OrchardSpawner : MonoBehaviour, IClusterResourceSource
 {
     [SerializeField] private CropResource applePrefab;
     [SerializeField] private CropResource honeyPrefab;
+
+    public void CollectResources(System.Action<ResourceDefinition> add)
+    {
+        add(applePrefab != null ? applePrefab.Resource : null);
+        add(honeyPrefab != null ? honeyPrefab.Resource : null);
+    }
 
     public void Spawn(SeededRandom random)
     {

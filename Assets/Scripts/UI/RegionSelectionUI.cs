@@ -106,21 +106,22 @@ public class RegionSelectionUI : MonoBehaviour
     {
         HashSet<ResourceDefinition> seen = new();
         StringBuilder names = new();
+        void Add(ResourceDefinition resource)
+        {
+            if (resource == null || !seen.Add(resource))
+                return;
+            if (names.Length > 0)
+                names.Append("  ·  ");
+            names.Append(resource.DisplayName);
+        }
+
         foreach (ClusterDefinition cluster in biome.ClusterDefinitions)
         {
             if (cluster?.Prefab == null || !cluster.IsAvailable || cluster.MaxCount <= 0)
                 continue;
 
-            ResourceDefinition resource = cluster.Prefab.GetComponentInChildren<TreeSpawner>(true)?.Resource
-                ?? cluster.Prefab.GetComponentInChildren<CropRowSpawner>(true)?.Resource
-                ?? cluster.Prefab.GetComponentInChildren<MineralSpawner>(true)?.Resource;
-            if (resource == null || !seen.Add(resource))
-                continue;
-
-            if (names.Length > 0)
-                names.Append("  ·  ");
-
-            names.Append(resource.DisplayName);
+            foreach (var source in cluster.Prefab.GetComponentsInChildren<IClusterResourceSource>(true))
+                source.CollectResources(Add);
         }
 
         return names.ToString();

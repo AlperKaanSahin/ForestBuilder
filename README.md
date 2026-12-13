@@ -216,6 +216,18 @@ The development roadmap may change as the gameplay is tested and new requirement
 - The game writes a single versioned save during play and on application pause, focus loss and exit. Pending sales are settled once on resume. A completed run leaves its seed record and clears Continue.
 - In the Unity Editor, run **Forest Builder > Verify Local Save** outside Play Mode. The check uses a temporary slot separate from the player's save.
 
+## Resource unlocks
+
+New runs start with wood only. Buy other harvesting permissions individually in the upgrade menu. Continue keeps the unlocks stored in the run, including resources granted by earlier versions.
+
+## Biome design
+
+The [20-biome plan](Docs/Biomes.md) covers proposed resources, visible equipment and permanent biome unlocks.
+
+## Visual backlog
+
+- Soften abrupt terrain changes between unlocked neighboring hexes. Prototype a narrow, irregular blend of the two ground materials along shared edges. Check the Desert, Forest and Snowfield junction from the gameplay camera and profile on mobile. Keep hex geometry, seeded resource placement, fences and fog at locked edges unchanged.
+
 ## Screenshots
 
 Gameplay screenshots and videos will be added as the visual side of the project develops further.

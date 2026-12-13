@@ -21,6 +21,7 @@ MonoBehaviour:
     minCount: 3
     maxCount: 4
     introducedInGeneration: 8
+  minimapColor: {r: 0.78, g: 0.82, b: 0.32, a: 1}
   groundMaterial: {fileID: 2100000, guid: 55bbd9c81c0a72d47af3bff4f0d95941, type: 2}
   decorations: []
   decorationPatchCount: 0

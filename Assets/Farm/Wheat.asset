@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Wheat
   saveId: wheat
-  baseSellValue: 2
+  baseSellValue: 3
+  carryInRows: 1
   stackVisualPrefab: {fileID: 1534390155407980004, guid: 899e306b92213c24d80888fb6c991b11, type: 3}
   groundPiecePrefab: {fileID: 5773547350619392506, guid: b6d0e0b15431fab49ab94ac96458ec6b, type: 3}
   harvestToolPrefab: {fileID: 7452282138994508618, guid: 548258749f4d7d1409bd862dcb3f554b, type: 3}

@@ -1903,8 +1903,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarryCapacityUpgrade
   playerCurrency: {fileID: 1752994986}
-  startingCost: 10
-  costIncrease: 10
+  startingCost: 15
+  costIncrease: 12
   maxLevel: 15
   playerInventory: {fileID: 1752994985}
   capacityIncrease: 5
@@ -2060,7 +2060,7 @@ Transform:
   m_GameObject: {fileID: 307178691}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.25, z: 0.8}
+  m_LocalPosition: {x: 0, y: 0.045, z: -0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3460,7 +3460,7 @@ MonoBehaviour:
   playerCurrency: {fileID: 1752994986}
   resourceUnlockSystem: {fileID: 889624729}
   resourceToUnlock: {fileID: 11400000, guid: 9189c451970d6564da976cc027ec3608, type: 2}
-  cost: 30
+  cost: 25
 --- !u!1 &603194584
 GameObject:
   m_ObjectHideFlags: 0
@@ -4161,8 +4161,8 @@ MonoBehaviour:
   regionFactory: {fileID: 1852888739}
   candidateGenerator: {fileID: 70557636}
   rerollSystem: {fileID: 979490885}
-  startingCost: 50
-  costIncrease: 50
+  startingCost: 30
+  costIncrease: 22
 --- !u!1 &764064181
 GameObject:
   m_ObjectHideFlags: 0
@@ -4610,7 +4610,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovementSpeedUpgrade
   playerCurrency: {fileID: 1752994986}
   startingCost: 20
-  costIncrease: 20
+  costIncrease: 18
   maxLevel: 10
   playerMovement: {fileID: 1752994981}
   speedIncrease: 0.5
@@ -5015,13 +5015,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceUnlockSystem
   initiallyUnlockedResources:
   - {fileID: 11400000, guid: 004f6b97c8e674647a2f975bc2742e77, type: 2}
-  - {fileID: 11400000, guid: b36268bb71bfac44aa5ed7d4a66d6565, type: 2}
-  - {fileID: 11400000, guid: f47930d48261eb748ab0977089c999aa, type: 2}
-  - {fileID: 11400000, guid: 8d7d5ad8656c3604fb3a2ded82bc31ec, type: 2}
-  - {fileID: 11400000, guid: 6560097fe46de904f94a90bb009c390f, type: 2}
-  - {fileID: 11400000, guid: df57a3ea86644044685b7f2bd7f207a4, type: 2}
-  - {fileID: 11400000, guid: 672f997c8e3e6ce4ea2fdb9f0a7c522d, type: 2}
-  - {fileID: 11400000, guid: ad2ec5fbfc02d9349b3970538473706a, type: 2}
 --- !u!1 &927853034
 GameObject:
   m_ObjectHideFlags: 0
@@ -6842,9 +6835,9 @@ MonoBehaviour:
   m_fontSize: 34
   m_fontSizeBase: 34
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 34
   m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -7582,7 +7575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HarvestPowerUpgrade
   playerCurrency: {fileID: 1752994986}
-  startingCost: 20
+  startingCost: 26
   costIncrease: 20
   maxLevel: 10
   resourceHarvester: {fileID: 1071576338}
@@ -10615,6 +10608,7 @@ MonoBehaviour:
   requiredCoins: 500
   expansion: {fileID: 764031814}
   resourceUnlocks: {fileID: 889624729}
+  inventory: {fileID: 1752994985}
 --- !u!114 &2029242549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11907,7 +11901,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PickupRangeUpgrade
   playerCurrency: {fileID: 1752994986}
-  startingCost: 25
+  startingCost: 20
   costIncrease: 15
   maxLevel: 4
   resourcePickup: {fileID: 1752994987}
@@ -12640,7 +12634,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::SaleSpeedUpgrade
   playerCurrency: {fileID: 1752994986}
-  startingCost: 30
+  startingCost: 25
   costIncrease: 20
   maxLevel: 4
   sales: {fileID: 1706144997}
@@ -13373,7 +13367,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::SaleValueUpgrade
   playerCurrency: {fileID: 1752994986}
-  startingCost: 40
+  startingCost: 38
   costIncrease: 25
   maxLevel: 5
   sales: {fileID: 1706144997}
@@ -13412,14 +13406,78 @@ MonoBehaviour:
   stoneCard: {fileID: 408390699}
   stoneUpgrade: {fileID: 591262872}
   offers:
+  - resource: {fileID: 11400000, guid: b36268bb71bfac44aa5ed7d4a66d6565, type: 2}
+    price: 25
+  - resource: {fileID: 11400000, guid: f47930d48261eb748ab0977089c999aa, type: 2}
+    price: 35
   - resource: {fileID: 11400000, guid: 231f7d52965753040a501f25a25ab884, type: 2}
     price: 45
+  - resource: {fileID: 11400000, guid: 6560097fe46de904f94a90bb009c390f, type: 2}
+    price: 45
+  - resource: {fileID: 11400000, guid: 8d7d5ad8656c3604fb3a2ded82bc31ec, type: 2}
+    price: 50
+  - resource: {fileID: 11400000, guid: df57a3ea86644044685b7f2bd7f207a4, type: 2}
+    price: 50
   - resource: {fileID: 11400000, guid: 46cc3762e3308424687cc191cecb13ea, type: 2}
+    price: 60
+  - resource: {fileID: 11400000, guid: 672f997c8e3e6ce4ea2fdb9f0a7c522d, type: 2}
     price: 65
   - resource: {fileID: 11400000, guid: 0019fc0a999d37942927fc75700a8d2e, type: 2}
-    price: 90
+    price: 80
+  - resource: {fileID: 11400000, guid: ad2ec5fbfc02d9349b3970538473706a, type: 2}
+    price: 85
   - resource: {fileID: 11400000, guid: 3384c6733ccf8ce43b1e94dc2ca6a18e, type: 2}
-    price: 120
+    price: 100
+  - resource: {fileID: 11400000, guid: 14ab689126003bb4eb52003334b1b983, type: 2}
+    price: 45
+  - resource: {fileID: 11400000, guid: 67ea52bc4a179a84da16bb61870bc9aa, type: 2}
+    price: 45
+  - resource: {fileID: 11400000, guid: 6d3ac94cd9576464091b5adc1e85c4cf, type: 2}
+    price: 55
+  - resource: {fileID: 11400000, guid: 9324db54dd84d814c901330164796a21, type: 2}
+    price: 85
+  - resource: {fileID: 11400000, guid: cd8857ca6f9bc0f4a8646341539845e7, type: 2}
+    price: 65
+  - resource: {fileID: 11400000, guid: acea0d43d65dfb2409f01a4d4808b6b6, type: 2}
+    price: 45
+  - resource: {fileID: 11400000, guid: b3c7432e3700f5d479d41b85362b803e, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: 3fddfe2435b3e2541acf211c3bb6e337, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: fbbd362b5e596f142a1fa42ed2d2252f, type: 2}
+    price: 50
+  - resource: {fileID: 11400000, guid: b5d8f19389e0f1c4a9e804734fc0e5cc, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: 665a4ee2cf93c0a4d837036fe0300d67, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: 647c01e642a708045943dfcf4b8c2711, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: 9426e2a39d8073246bb1b8e743c0925e, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: 0d9eee13b41c0a14287089ccc8e72a42, type: 2}
+    price: 60
+  - resource: {fileID: 11400000, guid: 4838aa121c957db429cbc4d640d097f5, type: 2}
+    price: 60
+  - resource: {fileID: 11400000, guid: 36f70f3dc216cfd408eb65fda9e8a96f, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: f77f5563fc5c26941bf07229dbee1b0e, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: 239c8eda7b2125946bebac7046558f09, type: 2}
+    price: 85
+  - resource: {fileID: 11400000, guid: bc2f7a8ba8c5abd44970b0860fd40fd8, type: 2}
+    price: 85
+  - resource: {fileID: 11400000, guid: 0b865c309d3cd614d89c0700b6838b4b, type: 2}
+    price: 60
+  - resource: {fileID: 11400000, guid: 59f2a45b3eb910e4c9e7c147354c48c0, type: 2}
+    price: 60
+  - resource: {fileID: 11400000, guid: cbb33e4ba4184614abb88be48e72ebe8, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: a76aeb58d9d54fe4bb94fc141cfc70d4, type: 2}
+    price: 35
+  - resource: {fileID: 11400000, guid: d514a1ae8f05962438208905f8e8a1d9, type: 2}
+    price: 60
+  - resource: {fileID: 11400000, guid: 36b988ccb559f434eb2d63a077210814, type: 2}
+    price: 100
 --- !u!114 &470927001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13437,3 +13495,4 @@ MonoBehaviour:
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   panelSprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   minimap: {fileID: 470920991}
+  upgradePanel: {fileID: 927853035}

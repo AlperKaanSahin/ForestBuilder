@@ -3,63 +3,46 @@ using UnityEngine.UI;
 
 public sealed class MainMenuBackdrop : Graphic
 {
+    [SerializeField] private Texture2D atlas;
+    public override Texture mainTexture => atlas;
+
+    // Source rectangles use the top left of the menu artwork as their origin.
+    public static Rect Slice(float x, float y, float width, float height) =>
+        new Rect(x / 941f, 1f - (y + height) / 1672f, width / 941f, height / 1672f);
+
     protected override void OnPopulateMesh(VertexHelper mesh)
     {
         mesh.Clear();
-        Rect rect = rectTransform.rect;
-        Color32 bottom = new Color32(20, 40, 33, 255);
-        Color32 top = new Color32(39, 75, 59, 255);
-        mesh.AddVert(new Vector2(rect.xMin, rect.yMin), bottom, Vector2.zero);
-        mesh.AddVert(new Vector2(rect.xMin, rect.yMax), top, Vector2.zero);
-        mesh.AddVert(new Vector2(rect.xMax, rect.yMax), top, Vector2.zero);
-        mesh.AddVert(new Vector2(rect.xMax, rect.yMin), bottom, Vector2.zero);
-        mesh.AddTriangle(0, 1, 2);
-        mesh.AddTriangle(0, 2, 3);
-
-        Vector2 center = new Vector2(rect.center.x, Mathf.Lerp(rect.yMin, rect.yMax, 0.50f));
-        float radius = Mathf.Min(rect.width * 0.185f, rect.height * 0.095f);
-        for (int i = 0; i < 6; i++)
-        {
-            float angle = (30f + 60f * i) * Mathf.Deg2Rad;
-            Vector2 neighbor = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (radius * 1.73f);
-            AddHex(mesh, neighbor, radius * 0.925f, new Color32(47, 85, 66, 255));
-        }
-
-        AddHex(mesh, center + Vector2.down * (radius * 0.11f), radius, new Color32(30, 59, 44, 255));
-        AddHex(mesh, center, radius, new Color32(111, 157, 94, 255));
-        AddTree(mesh, center + new Vector2(-0.27f, -0.30f) * radius, radius * 0.85f);
-        AddTree(mesh, center + new Vector2(0.27f, -0.37f) * radius, radius * 0.65f);
+        Rect r = rectTransform.rect;
+        float safeTop = Screen.height > 0 ? Screen.safeArea.yMax / Screen.height : 1f;
+        float safeBottom = Screen.height > 0 ? Screen.safeArea.yMin / Screen.height : 0f;
+        float top = Mathf.Lerp(r.yMin, r.yMax, safeTop);
+        float bottom = Mathf.Lerp(r.yMin, r.yMax, safeBottom);
+        float height = top - bottom;
+        float width = Mathf.Min(r.width, height * .71f);
+        float artHeight = Mathf.Min(height * .674f, width * 1.29f);
+        float start = top - (height * .674f - artHeight) * .5f;
+        float end = start - artHeight;
+        // Extend the sky and forest into the device insets without moving the logo.
+        Band(mesh, r.width, r.yMin, r.yMax, Slice(10, 1090, 920, 4));
+        Band(mesh, width, start, r.yMax, Slice(0, 0, 941, 3));
+        Band(mesh, width, end, start, Slice(0, 0, 941, 1100));
+        float fade = end - height * .035f;
+        Band(mesh, width, r.yMin, fade, Slice(0, 1500, 941, 23));
+        Band(mesh, width, fade, end, Slice(0, 1098, 941, 2));
+        Band(mesh, width, fade, end, Slice(0, 1500, 941, 23), true);
     }
 
-    private static void AddHex(VertexHelper mesh, Vector2 center, float radius, Color32 tint)
+    private static void Band(VertexHelper mesh, float width, float bottom, float top, Rect uv, bool fadeTop = false)
     {
-        int first = mesh.currentVertCount;
-        mesh.AddVert(center, tint, Vector2.zero);
-        for (int i = 0; i < 6; i++)
-        {
-            float angle = i * 60f * Mathf.Deg2Rad;
-            Vector2 point = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
-            mesh.AddVert(point, tint, Vector2.zero);
-        }
-
-        for (int i = 0; i < 6; i++)
-            mesh.AddTriangle(first, first + 1 + (i + 1) % 6, first + 1 + i);
-    }
-
-    private static void AddTree(VertexHelper mesh, Vector2 position, float size)
-    {
-        AddTreeTier(mesh, position, size, 0.03f, 0.55f, 0.36f, new Color32(35, 74, 48, 255));
-        AddTreeTier(mesh, position, size, 0.24f, 0.75f, 0.30f, new Color32(42, 91, 54, 255));
-        AddTreeTier(mesh, position, size, 0.45f, 0.94f, 0.23f, new Color32(52, 105, 63, 255));
-    }
-
-    private static void AddTreeTier(VertexHelper mesh, Vector2 position, float size,
-        float bottom, float top, float width, Color32 tint)
-    {
-        int first = mesh.currentVertCount;
-        mesh.AddVert(position + new Vector2(-width, bottom) * size, tint, Vector2.zero);
-        mesh.AddVert(position + new Vector2(0f, top) * size, tint, Vector2.zero);
-        mesh.AddVert(position + new Vector2(width, bottom) * size, tint, Vector2.zero);
-        mesh.AddTriangle(first, first + 1, first + 2);
+        int i = mesh.currentVertCount;
+        float x = width * .5f;
+        Color topTint = fadeTop ? new Color(1, 1, 1, 0) : Color.white;
+        mesh.AddVert(new Vector3(-x, bottom), Color.white, uv.min);
+        mesh.AddVert(new Vector3(-x, top), topTint, new Vector2(uv.xMin, uv.yMax));
+        mesh.AddVert(new Vector3(x, top), topTint, uv.max);
+        mesh.AddVert(new Vector3(x, bottom), Color.white, new Vector2(uv.xMax, uv.yMin));
+        mesh.AddTriangle(i, i + 1, i + 2);
+        mesh.AddTriangle(i, i + 2, i + 3);
     }
 }

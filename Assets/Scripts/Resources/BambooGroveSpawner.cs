@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public sealed class BambooGroveSpawner : MonoBehaviour
+public sealed class BambooGroveSpawner : MonoBehaviour, IClusterResourceSource
 {
     [SerializeField] private CropResource bambooPrefab;
     [SerializeField] private ForageResource shootPrefab;
@@ -11,6 +11,12 @@ public sealed class BambooGroveSpawner : MonoBehaviour
         new(-2.1f, 0.2f), new(-0.85f, 1.1f), new(0.75f, 0.8f), new(2.15f, 0.05f),
         new(-1.9f, 1.95f), new(1.75f, 1.9f), new(0.05f, 2.45f)
     };
+
+    public void CollectResources(System.Action<ResourceDefinition> add)
+    {
+        add(bambooPrefab != null ? bambooPrefab.Resource : null);
+        add(shootPrefab != null ? shootPrefab.Resource : null);
+    }
 
     public void Spawn(SeededRandom random)
     {

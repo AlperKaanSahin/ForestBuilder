@@ -7,6 +7,7 @@ public sealed class ExplorerAnimation : MonoBehaviour
     [SerializeField] private Transform leftLeg;
     [SerializeField] private Transform rightLeg;
     [SerializeField] private Transform carryAnchor;
+    [SerializeField] private Transform frameShelf;
 
     private CharacterController controller;
     private ResourceHarvester harvester;
@@ -67,6 +68,7 @@ public sealed class ExplorerAnimation : MonoBehaviour
         {
             carryStack.transform.SetParent(carryAnchor, false);
             carryStack.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            carryStack.AttachShelf(frameShelf);
         }
     }
 

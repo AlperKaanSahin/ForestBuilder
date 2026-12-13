@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TreeSpawner : MonoBehaviour
+public class TreeSpawner : MonoBehaviour, IClusterResourceSource
 {
     [Header("Tree")]
     [SerializeField] private TreeResource treePrefab;
@@ -20,6 +20,11 @@ public class TreeSpawner : MonoBehaviour
     [SerializeField] private Vector2Int smallWoodRange = new Vector2Int(3, 4);
     [SerializeField] private Vector2Int mediumWoodRange = new Vector2Int(5, 6);
     [SerializeField] private Vector2Int largeWoodRange = new Vector2Int(7, 9);
+
+    public void CollectResources(System.Action<ResourceDefinition> add)
+    {
+        add(Resource);
+    }
 
     public void Spawn(ResourceCluster cluster, SeededRandom random)
     {

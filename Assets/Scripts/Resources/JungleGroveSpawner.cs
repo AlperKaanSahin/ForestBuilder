@@ -1,9 +1,15 @@
 using UnityEngine;
 
-public sealed class JungleGroveSpawner : MonoBehaviour
+public sealed class JungleGroveSpawner : MonoBehaviour, IClusterResourceSource
 {
     [SerializeField] private CropResource bananaPrefab;
     [SerializeField] private CropResource rubberPrefab;
+
+    public void CollectResources(System.Action<ResourceDefinition> add)
+    {
+        add(bananaPrefab != null ? bananaPrefab.Resource : null);
+        add(rubberPrefab != null ? rubberPrefab.Resource : null);
+    }
 
     public void Spawn(SeededRandom random)
     {

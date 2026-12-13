@@ -1,5 +1,10 @@
 using UnityEngine;
 
+public interface IClusterResourceSource
+{
+    void CollectResources(System.Action<ResourceDefinition> add);
+}
+
 public class ResourceCluster : MonoBehaviour
 {
     [Header("Cluster Area")]

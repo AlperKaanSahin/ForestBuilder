@@ -8,7 +8,6 @@ public sealed class RegionMinimap : Graphic
     [SerializeField] private RegionManager regionManager;
     [SerializeField] private Transform player;
 
-    private static readonly int GroundColorId = Shader.PropertyToID("_BaseColor");
     private static readonly Color FrameColor = new Color32(112, 130, 118, 230);
     private static readonly Color BackgroundColor = new Color32(23, 33, 29, 230);
     private static readonly Color OutlineColor = new Color32(35, 46, 41, 255);
@@ -110,13 +109,7 @@ public sealed class RegionMinimap : Graphic
 
     private static Color GetRegionColor(Region region)
     {
-        Material ground = region.Data?.Biome?.GroundMaterial;
-        if (ground == null || !ground.HasProperty(GroundColorId))
-            return DefaultRegionColor;
-
-        Color biomeColor = Color.Lerp(ground.GetColor(GroundColorId), Color.white, 0.14f);
-        biomeColor.a = 1f;
-        return biomeColor;
+        return region.Data?.Biome?.MinimapColor ?? DefaultRegionColor;
     }
 
     private static void AddPanel(VertexHelper vertices, Rect rect, Color tint)
