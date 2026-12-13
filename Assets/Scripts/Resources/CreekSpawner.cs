@@ -1,9 +1,15 @@
 using UnityEngine;
 
-public sealed class CreekSpawner : MonoBehaviour
+public sealed class CreekSpawner : MonoBehaviour, IClusterResourceSource
 {
     [SerializeField] private FishingSpot fishingPrefab;
     [SerializeField] private RockResource clayPrefab;
+
+    public void CollectResources(System.Action<ResourceDefinition> add)
+    {
+        add(fishingPrefab != null ? fishingPrefab.Resource : null);
+        add(clayPrefab != null ? clayPrefab.Resource : null);
+    }
 
     public void Spawn(SeededRandom random)
     {

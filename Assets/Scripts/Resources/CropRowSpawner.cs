@@ -1,10 +1,15 @@
 using UnityEngine;
 
-public sealed class CropRowSpawner : MonoBehaviour
+public sealed class CropRowSpawner : MonoBehaviour, IClusterResourceSource
 {
     [SerializeField] private CropResource cropPrefab;
 
     public ResourceDefinition Resource => cropPrefab != null ? cropPrefab.Resource : null;
+
+    public void CollectResources(System.Action<ResourceDefinition> add)
+    {
+        add(Resource);
+    }
 
     public void Spawn(SeededRandom random)
     {

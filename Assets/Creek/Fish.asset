@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Fish
   saveId: fish
-  baseSellValue: 5
+  baseSellValue: 6
   stackVisualPrefab: {fileID: 8952534318780845447, guid: 5b6ca74d587cbee4c8effc185b212074, type: 3}
   groundPiecePrefab: {fileID: 6347841587061523474, guid: ba67984db11a52141a53b888f8a88bd0, type: 3}
   harvestToolPrefab: {fileID: 7715129302299402918, guid: 4b698c0f82ef7bc4db433e76b857cd80, type: 3}

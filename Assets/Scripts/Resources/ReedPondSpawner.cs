@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter))]
-public sealed class ReedPondSpawner : MonoBehaviour
+public sealed class ReedPondSpawner : MonoBehaviour, IClusterResourceSource
 {
     [System.Serializable]
     private struct PondShape
@@ -12,6 +12,11 @@ public sealed class ReedPondSpawner : MonoBehaviour
 
     [SerializeField] private CropResource reedPrefab;
     [SerializeField] private PondShape[] shapes;
+
+    public void CollectResources(System.Action<ResourceDefinition> add)
+    {
+        add(reedPrefab != null ? reedPrefab.Resource : null);
+    }
 
     public void Spawn(SeededRandom random, int variant)
     {

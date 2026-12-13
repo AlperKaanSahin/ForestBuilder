@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class MineralSpawner : MonoBehaviour
+public class MineralSpawner : MonoBehaviour, IClusterResourceSource
 {
     [Header("Resource")]
     [SerializeField] private RockResource rockPrefab;
@@ -38,6 +38,11 @@ public class MineralSpawner : MonoBehaviour
     [SerializeField, Min(1)] private int smallHealth = 4;
     [SerializeField, Min(1)] private int mediumHealth = 6;
     [SerializeField, Min(1)] private int largeHealth = 8;
+
+    public void CollectResources(System.Action<ResourceDefinition> add)
+    {
+        add(Resource);
+    }
 
     public void Spawn(ResourceCluster cluster, SeededRandom random)
     {
