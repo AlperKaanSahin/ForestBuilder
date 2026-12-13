@@ -9,6 +9,7 @@ public sealed class RunSaveData
     public int format;
     public int generation;
     public bool completed;
+    public string runId;
     public int seed;
     public double elapsedSeconds;
     public Vector3 position;
@@ -97,6 +98,17 @@ public static class RunSaveStore
     private const int FormatVersion = 4;
     private static bool launchPending;
     private static RunSaveData resumeData;
+    public static string ProfileDirectory
+    {
+        get
+        {
+#if UNITY_EDITOR
+            if (UnityEditor.SessionState.GetString("ForestBuilder.TestSaveName", "").Length > 0)
+                return SavePath + ".profile";
+#endif
+            return Application.persistentDataPath;
+        }
+    }
     private static string SavePath
     {
         get

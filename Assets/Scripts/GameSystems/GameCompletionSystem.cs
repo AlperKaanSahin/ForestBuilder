@@ -146,6 +146,8 @@ public class GameCompletionSystem : MonoBehaviour
 
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
+        if (TryGetComponent(out RunSaveSession session))
+            session.TryCheckpoint();
         GameCompleted?.Invoke();
     }
 

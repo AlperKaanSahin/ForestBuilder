@@ -13,6 +13,7 @@ public sealed class MainMenu : MonoBehaviour
     private TMP_Text seedLabel;
     private Button continueButton;
     private RunSaveData savedRun;
+    public PlayerProfile Profile { get; private set; }
     private bool confirmReplacement;
 
     [SerializeField] private MainMenuBackdrop backdrop;
@@ -24,6 +25,7 @@ public sealed class MainMenu : MonoBehaviour
         var template = newGameButton.GetComponentInChildren<TMP_Text>();
         font = template.font;
         template.gameObject.SetActive(false);
+        Profile = PlayerProfile.LoadOrCreate(RunSaveStore.ProfileDirectory);
         savedRun = RunSaveStore.Load();
         controls = Place(transform, "Run controls", 0, 0, 941, 550);
         Layout();

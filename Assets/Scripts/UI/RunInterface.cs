@@ -31,6 +31,7 @@ public sealed class RunInterface : MonoBehaviour
     private RectTransform recoveryPanel;
     private float resumeTimeScale, recoveryNoticeUntil;
     private TMP_Text finishTime, bestTime, resultSeed;
+    private TMP_Text reward;
     private TMP_Text copySeedLabel;
     private Button replayButton, menuButton, copySeedButton;
     private long shownSecond = -1;
@@ -168,7 +169,8 @@ public sealed class RunInterface : MonoBehaviour
         copySeedButton = AddButton("Copy seed", panel, 155f, Card, Cream, CopySeed);
         copySeedLabel = copySeedButton.GetComponentInChildren<TMP_Text>();
         finishTime = Label("", panel, new Vector2(0f, 54f), 92f, 74f, Gold, true);
-        bestTime = Label("", panel, new Vector2(0f, -41f), 84f, 32f, Cream);
+        bestTime = Label("", panel, new Vector2(0f, -24f), 48f, 32f, Cream);
+        reward = Label("", panel, new Vector2(0f, -78f), 44f, 32f, Gold, true);
         replayButton = AddButton("Replay same seed", panel, -156f, Gold, Panel, RepeatSeed);
         menuButton = AddButton("Main menu", panel, -253f, Card, Cream, ReturnToMenu);
         results.gameObject.SetActive(false);
@@ -254,6 +256,10 @@ public sealed class RunInterface : MonoBehaviour
 
     private void ShowResults()
     {
+        if (run.TryGetComponent(out RunSaveSession session) && session.IsManaged)
+        {
+            reward.text = session.RewardSaved ? $"+{PlayerProfile.CompletionReward} Hex Shards" : "Reward not saved";
+        }
         resultSeed.text = $"Seed {SeedCode()}";
         finishTime.text = FormatTime(run.ElapsedMilliseconds, true);
         string best = FormatTime(run.BestMilliseconds, true);
