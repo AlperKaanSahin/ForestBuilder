@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf2bc63a9a495241829d820e1ab33f9, type: 3}
+  m_Name: Marble
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
+  displayName: Ancient Marble
+  saveId: ancient_marble
+  baseSellValue: 16
+  stackVisualPrefab: {fileID: 7972492776185678483, guid: b1fb93d628af39943b662be60a86f560, type: 3}
+  groundPiecePrefab: {fileID: 7871089489221606125, guid: 21c30103392a24e4fbcc91232ddb6164, type: 3}
+  harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}
+  carryInRows: 0
+  carryLayerHeight: 0.375
+  carryRotation: {x: 0, y: 0, z: 0}
+  carryPositionOffset: {x: 0, y: 0.0975, z: -0.18}

@@ -44,6 +44,7 @@ public class RegionGenerator : MonoBehaviour
                 definition.MaxCount + 1
             );
 
+            int placedCount = 0;
             for (int i = 0; i < clusterCount; i++)
             {
                 ResourceCluster cluster = Instantiate(
@@ -53,7 +54,10 @@ public class RegionGenerator : MonoBehaviour
 
                 if (TryPlaceCluster(cluster, random))
                 {
-                    cluster.SpawnResources(random.NextSeed());
+                    int seed = random.NextSeed();
+                    // Cycle through shapes without consuming extra placement random numbers.
+                    int variant = (region.Data.Seed & 0x3fffffff) + placedCount++;
+                    cluster.SpawnResources(seed, variant);
                     region.RegisterGeneratedNodes(cluster);
                 }
                 else

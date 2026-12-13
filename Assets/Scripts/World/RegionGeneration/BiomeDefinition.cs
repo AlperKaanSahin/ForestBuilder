@@ -26,6 +26,7 @@ public class BiomeDefinition : ScriptableObject
     [SerializeField] private List<ClusterDefinition> clusterDefinitions = new();
 
     [Header("Visuals")]
+    [SerializeField, ColorUsage(false)] private Color minimapColor = new Color32(126, 166, 101, 255);
     [SerializeField] private Material groundMaterial;
     [SerializeField] private List<Decoration> decorations = new();
     [SerializeField, Min(0)] private int decorationPatchCount;
@@ -42,6 +43,7 @@ public class BiomeDefinition : ScriptableObject
     public string DisplayName => displayName;
     public IReadOnlyList<ClusterDefinition> ClusterDefinitions => clusterDefinitions;
 
+    public Color MinimapColor => minimapColor;
     public Material GroundMaterial => groundMaterial;
     public IReadOnlyList<Decoration> Decorations => decorations;
     public int DecorationPatchCount => decorationPatchCount;

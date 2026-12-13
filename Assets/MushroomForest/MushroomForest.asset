@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dd693014f7fbc74aa69ee3b0cf45af0, type: 3}
+  m_Name: MushroomForest
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeDefinition
+  displayName: Mushroom Forest
+  clusterDefinitions:
+  - prefab: {fileID: 3282419563279163322, guid: 36766d7b3f12bef4199815cf13549e35, type: 3}
+    minCount: 11
+    maxCount: 13
+  minimapColor: {r: 0.6, g: 0.3529412, b: 0.8, a: 1}
+  groundMaterial: {fileID: 2100000, guid: 2c5aebc3b8adccc479bbc85d89b23ee1, type: 2}
+  decorations:
+  - prefab: {fileID: 1242147261933650216, guid: 1243e0834e923434fad225596ba2ed8d, type: 3}
+    count: 47
+    scale: 1.22
+  - prefab: {fileID: 6473678077238060359, guid: 64bf57a7ad8e01b408a5e57976bc3a1f, type: 3}
+    count: 93
+    scale: 1.19
+  - prefab: {fileID: 4378009377224735772, guid: ee1c7ff2df0a24141908ce56b5d5b52c, type: 3}
+    count: 56
+    scale: 1.16
+  decorationPatchCount: 0
+  decorationPatchRadius: 4
+  selectionWeight: 1
+  introducedInGeneration: 12

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dd693014f7fbc74aa69ee3b0cf45af0, type: 3}
+  m_Name: TropicalJungle
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeDefinition
+  displayName: Tropical Jungle
+  clusterDefinitions:
+  - prefab: {fileID: 2118343865286014067, guid: 95e69d7469bc1324c8180fc582e506ed, type: 3}
+    minCount: 11
+    maxCount: 13
+  minimapColor: {r: 0.08235294, g: 0.5254902, b: 0.34901962, a: 1}
+  groundMaterial: {fileID: 2100000, guid: e8146ac11e4e6b0419dea6171cd82e26, type: 2}
+  decorations:
+  - prefab: {fileID: 5777605185159240384, guid: 8afe2e544d5d6b747a4e42cbd7f6d54c, type: 3}
+    count: 75
+    scale: 1.31
+  - prefab: {fileID: 6621347147526103921, guid: f156d695cd158d74c9a2eae6c7b8d913, type: 3}
+    count: 87
+    scale: 1.21
+  - prefab: {fileID: 6177893898229733227, guid: 9d125677e1aff084abe0ff0bf3cfa364, type: 3}
+    count: 44
+    scale: 1.25
+  decorationPatchCount: 0
+  decorationPatchRadius: 4
+  selectionWeight: 1
+  introducedInGeneration: 9
