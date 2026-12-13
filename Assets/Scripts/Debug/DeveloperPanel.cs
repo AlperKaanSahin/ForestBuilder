@@ -60,6 +60,7 @@ public class DeveloperPanel : MonoBehaviour
 
         if (togglePressed && panelRoot != null)
         {
+            panelRoot.transform.SetAsLastSibling();
             panelRoot.SetActive(!panelRoot.activeSelf);
         }
 
@@ -133,9 +134,41 @@ public class DeveloperPanel : MonoBehaviour
 
     public void MaxAllUpgrades()
     {
-        SpeedMax();
-        HarvestMax();
-        CapacityMax();
+        foreach (var upgrade in FindObjectsByType<RepeatableUpgrade>(
+                     FindObjectsInactive.Include, FindObjectsSortMode.None))
+            MaxUpgrade(upgrade);
+    }
+
+    public ResourceDefinition[] AvailableResources => allResources;
+
+    public int SpawnPieces(ResourceDefinition resource, int amount)
+    {
+        var pickup = FindFirstObjectByType<ResourcePickup>();
+        if (pickup == null || resource == null || resource.GroundPiecePrefab == null)
+            return 0;
+
+        Transform player = pickup.transform;
+        float distance = pickup.PickupRadius + 1.25f;
+        for (int i = 0; i < 12; i++)
+        {
+            Vector3 direction = Quaternion.Euler(0, i * 30, 0) * player.forward;
+            Vector3 origin = player.position + direction * distance + Vector3.up * 4f;
+            if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 8f,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ||
+                !hit.collider.CompareTag("Ground"))
+                continue;
+
+            int count = Mathf.Clamp(amount, 1, 10);
+            for (int j = 0; j < count; j++)
+            {
+                Vector3 offset = player.right * ((j % 3 - 1) * .35f) +
+                                 Vector3.up * (.5f + .4f * (j / 3));
+                Instantiate(resource.GroundPiecePrefab, hit.point + offset, Quaternion.identity);
+            }
+            return count;
+        }
+
+        return 0;
     }
 
     // Reroll

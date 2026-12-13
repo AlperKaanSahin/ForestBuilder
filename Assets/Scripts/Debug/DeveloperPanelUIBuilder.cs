@@ -1,4 +1,5 @@
 
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -52,7 +53,7 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
         ConfigurePanel();
 
         CreateLabel(
-            panelRoot, "DEVELOPER PANEL",
+            panelRoot, "DEVELOPER PANEL    /    F1 TO CLOSE",
             32, 52, FontStyles.Bold
         );
 
@@ -122,8 +123,72 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
         CreateButton(testingRow, "MAX ALL UPGRADES", 300,
             developerPanel.MaxAllUpgrades);
 
+        BuildSpawner();
         SubscribeToEvents();
         RefreshValues();
+    }
+
+    private void BuildSpawner()
+    {
+        var resources = developerPanel.AvailableResources
+            .Where(r => r != null && r.GroundPiecePrefab != null)
+            .Distinct().OrderBy(r => r.DisplayName, System.StringComparer.Ordinal).ToArray();
+        if (resources.Length == 0)
+            return;
+
+        int page = 0;
+        const int pageSize = 12;
+        int pages = (resources.Length + pageSize - 1) / pageSize;
+        int amount = 1;
+        TMP_Text status = CreateLabel(panelRoot, "SPAWN", 23, 38, FontStyles.Bold);
+        var controls = CreateRow("SpawnControls");
+        var slots = new Button[pageSize];
+        void Refresh()
+        {
+            status.text = $"SPAWN   {page + 1}/{pages}     •     {amount} per click";
+            for (int i = 0; i < slots.Length; i++)
+            {
+                int index = page * pageSize + i;
+                slots[i].interactable = index < resources.Length;
+                slots[i].GetComponentInChildren<TMP_Text>(true).text =
+                    index < resources.Length ? resources[index].DisplayName : "";
+            }
+        }
+
+        CreateButton(controls, "PREV", 116, () => { page = (page + pages - 1) % pages; Refresh(); });
+        CreateButton(controls, "NEXT", 116, () => { page = (page + 1) % pages; Refresh(); });
+        foreach (int count in new[] { 1, 5, 10 })
+            CreateButton(controls, "x" + count, 109, () => { amount = count; Refresh(); });
+
+        for (int row = 0; row < 4; row++)
+        {
+            var line = CreateRow("ResourceRow");
+            for (int col = 0; col < 3; col++)
+            {
+                int slot = row * 3 + col;
+                slots[slot] = CreateButton(line, "Resource" + slot, 208, () =>
+                {
+                    int index = page * pageSize + slot;
+                    if (index >= resources.Length)
+                        return;
+                    var resource = resources[index];
+                    int count = developerPanel.SpawnPieces(resource, amount);
+                    status.text = count > 0
+                        ? $"SPAWN   {page + 1}/{pages}     •     {resource.DisplayName} x{count}"
+                        : "No clear ground nearby";
+                });
+            }
+        }
+        Refresh();
+    }
+
+    private void LateUpdate()
+    {
+        if (panelRoot == null || !panelRoot.gameObject.activeInHierarchy)
+            return;
+        Rect area = ((RectTransform)panelRoot.parent).rect;
+        float fit = Mathf.Min(1f, Mathf.Min(area.width / 730f, area.height / 1320f));
+        panelRoot.localScale = Vector3.one * fit;
     }
 
     private void ConfigurePanel()
@@ -132,7 +197,7 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
         panelRoot.anchorMax = new Vector2(0.5f, 0.5f);
         panelRoot.pivot = new Vector2(0.5f, 0.5f);
         panelRoot.anchoredPosition = Vector2.zero;
-        panelRoot.sizeDelta = new Vector2(700, 850);
+        panelRoot.sizeDelta = new Vector2(700, 1290);
         panelRoot.localScale = Vector3.one;
 
         Image background = panelRoot.GetComponent<Image>();
@@ -191,7 +256,7 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
         label.fontStyle = style;
         label.color = Color.white;
         label.alignment = TextAlignmentOptions.MidlineLeft;
-        label.enableWordWrapping = false;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
         label.enableAutoSizing = true;
         label.fontSizeMin = 14;
         label.fontSizeMax = fontSize;
@@ -308,7 +373,7 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
         buttonText.enableAutoSizing = true;
         buttonText.fontSizeMin = 14;
         buttonText.fontSizeMax = 22;
-        buttonText.enableWordWrapping = false;
+        buttonText.textWrappingMode = TextWrappingModes.NoWrap;
         buttonText.color = Color.white;
         buttonText.alignment = TextAlignmentOptions.Center;
         buttonText.raycastTarget = false;
