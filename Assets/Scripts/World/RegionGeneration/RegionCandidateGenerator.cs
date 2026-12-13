@@ -21,8 +21,11 @@ public class RegionCandidateGenerator : MonoBehaviour
 
         List<BiomeDefinition> availableBiomes = new();
 
-        foreach (BiomeDefinition biome in settings.Biomes)
+        for (int i = 0; i < settings.Biomes.Count; i++)
         {
+            if (RunSeed.BiomeMask != 0 && (RunSeed.BiomeMask & (1 << i)) == 0)
+                continue;
+            var biome = settings.Biomes[i];
             if (biome != null &&
                 biome.IntroducedInGeneration <= RunSeed.GenerationVersion &&
                 biome.SelectionWeight > 0f &&

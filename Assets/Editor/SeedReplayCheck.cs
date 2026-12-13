@@ -2,11 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public static class SeedReplayCheck
 {
@@ -43,11 +41,12 @@ public static class SeedReplayCheck
             if (pass == 1 || pass == 3)
             {
                 MainMenu menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
-                if (menu == null || menu.GetComponentInChildren<TMP_InputField>() is not TMP_InputField input)
+                if (menu == null)
                     return;
 
-                input.text = TestSeed.ToString();
-                menu.GetComponentInChildren<Button>().onClick.Invoke();
+                // LocalSaveCheck covers the menu. Keep this replay outside the active save slot.
+                RunSeed.Begin(TestSeed, biomeMask: 0x33);
+                SceneManager.LoadSceneAsync("SampleScene");
                 pass++;
                 return;
             }
@@ -56,8 +55,8 @@ public static class SeedReplayCheck
             if (manager == null || manager.RegionCount != 1)
                 return;
 
-            if (RunSeed.Value != TestSeed)
-                throw new InvalidOperationException("New Game did not apply the seed entered in the menu.");
+            if (RunSeed.Value != TestSeed || RunSeed.BiomeMask != 0x33)
+                throw new InvalidOperationException("Replay did not retain its seed and biome pool.");
 
             List<string> snapshot = Capture(manager, reverseOrder: pass == 4);
             if (pass == 2)

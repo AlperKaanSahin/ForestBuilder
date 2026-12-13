@@ -20,6 +20,8 @@ public static class LocalSaveCheck
         SessionState.GetString(SaveNameKey, ""));
     private static int phase;
     private static int seed;
+    private static string sharedCode;
+    private static string[] firstCards, rerolledCards, secondCards, originalWorld;
     private static int nextCost;
     private static int remainingRerolls;
     private static Vector3 testPosition;
@@ -77,15 +79,27 @@ public static class LocalSaveCheck
                     break;
                 case 1 when run != null && RunSaveStore.Load() != null:
                     seed = run.Seed;
+                    sharedCode = RunSeed.Code;
+                    Require(RunSeed.BiomeMask == 0x33 && RunSaveStore.Load().biomeMask == 0x33, "Starter pool missing.");
+                    var sampler = Object.FindFirstObjectByType<RegionCandidateGenerator>();
+                    var allowed = new[] { "ForestBiome", "RockyBiome", "Farm", "Creek" };
+                    for (int i = 0; i < 100; i++)
+                    {
+                        var cards = sampler.GenerateCandidates(1, RunSeed.OfferSeed(FirstHex, i));
+                        Require(cards.Count == 3 && cards.All(c => allowed.Contains(c.Biome.name)), "Locked biome offered.");
+                    }
                     var expansion = Object.FindFirstObjectByType<ExpansionSystem>();
                     var rerolls = Object.FindFirstObjectByType<RerollSystem>();
                     var manager = Object.FindFirstObjectByType<RegionManager>();
                     var currency = Object.FindFirstObjectByType<PlayerCurrency>();
                     currency.AddCoins(SavedCoins + expansion.CurrentCost);
                     var first = expansion.GetOrCreateOffer(FirstHex);
+                    firstCards = OfferSignature(first);
                     Require(expansion.TryReroll(FirstHex) && expansion.TryExpand(FirstHex, first.Candidates[1]),
                         "Could not buy the first rerolled region.");
+                    rerolledCards = OfferSignature(first);
                     var second = expansion.GetOrCreateOffer(SecondHex);
+                    secondCards = OfferSignature(second);
                     currency.AddCoins(expansion.CurrentCost);
                     Require(expansion.TryExpand(SecondHex, second.Candidates[2]),
                         "Could not buy the region adjacent to the first expansion.");
@@ -107,6 +121,7 @@ public static class LocalSaveCheck
                     controller.enabled = false;
                     controller.transform.SetPositionAndRotation(testPosition, Quaternion.Euler(0f, 71f, 0f));
                     controller.enabled = true;
+                    originalWorld = WorldSignature(manager);
                     HarvestTestNodes(manager, destination);
                     expectedWorld = WorldSignature(manager);
                     run.RestoreElapsedTime(42.375);
@@ -130,10 +145,15 @@ public static class LocalSaveCheck
                     menu.GetComponentsInChildren<Button>().Single(b => b.name == "Back").onClick.Invoke();
                     Require(RunSaveStore.Load()?.seed == seed && continueButton.interactable,
                         "Cancelling seed entry must keep the saved run.");
+                    string directory = RunSaveStore.ProfileDirectory;
+                    var desert = AssetDatabase.LoadAssetAtPath<BiomeDefinition>("Assets/ScriptableObjects/Biomes/DesertBiome.asset");
+                    Require(PlayerProfile.TryRewardCompletion(directory, "fixture") &&
+                        PlayerProfile.LoadOrCreate(directory).TryUnlock(directory, desert), "Profile change failed.");
                     continueButton.onClick.Invoke();
                     phase++;
                     break;
                 case 3 when run != null && run.CurrentRegions > 0:
+                    Require(RunSeed.Code == sharedCode, "Continue changed pool.");
                     Require(run.Seed == seed && run.CurrentCoins == SavedCoins && run.ElapsedSeconds >= 42.375,
                         "Continue did not restore seed, coins and elapsed time.");
                     Require(Object.FindFirstObjectByType<PlayerInventory>().TotalAmount == 5 &&
@@ -171,6 +191,43 @@ public static class LocalSaveCheck
                     phase++;
                     break;
                 case 4 when run != null && run.ElapsedSeconds > 42.375:
+                    SceneManager.LoadSceneAsync("MainMenu");
+                    phase++;
+                    break;
+                case 5 when menu != null:
+                    Require(menu.Profile.IsUnlocked(AssetDatabase.LoadAssetAtPath<BiomeDefinition>(
+                        "Assets/ScriptableObjects/Biomes/DesertBiome.asset")), "Updated profile missing.");
+                    menu.GetComponentsInChildren<Button>().Single(b => b.name == "Enter Seed").onClick.Invoke();
+                    menu.GetComponentInChildren<TMPro.TMP_InputField>().text = sharedCode;
+                    menu.GetComponentsInChildren<Button>().Single(b => b.name == "Start Run").onClick.Invoke();
+                    phase++;
+                    break;
+                case 6 when run != null && run.CurrentRegions == 1:
+                    Require(RunSeed.Code == sharedCode, "Shared code changed after unlock.");
+                    var replay = Object.FindFirstObjectByType<ExpansionSystem>();
+                    Object.FindFirstObjectByType<PlayerCurrency>().AddCoins(10000);
+                    var offer1 = replay.GetOrCreateOffer(FirstHex);
+                    Require(firstCards.SequenceEqual(OfferSignature(offer1)) && replay.TryReroll(FirstHex) &&
+                        rerolledCards.SequenceEqual(OfferSignature(offer1)) && replay.TryExpand(FirstHex, offer1.Candidates[1]),
+                        "First cards or reroll diverged.");
+                    var offer2 = replay.GetOrCreateOffer(SecondHex);
+                    Require(secondCards.SequenceEqual(OfferSignature(offer2)) && replay.TryExpand(SecondHex, offer2.Candidates[2]) &&
+                        originalWorld.SequenceEqual(WorldSignature(Object.FindFirstObjectByType<RegionManager>())),
+                        "Shared seed did not reproduce cards, resources, positions or amounts.");
+                    Debug.Log("Shared seed and Continue passed: " + sharedCode);
+                    SceneManager.LoadSceneAsync("MainMenu");
+                    phase++;
+                    break;
+                case 7 when menu != null:
+                    menu.StartNewGame();
+                    phase++;
+                    break;
+                case 8 when run != null && run.CurrentRegions == 1:
+                    Require(RunSeed.BiomeMask == 0x37, "New Game did not use updated pool.");
+                    Require(RunSeed.TryParse("v8:-42", out int oldSeed, out int version, out int mask) &&
+                        oldSeed == -42 && version == 8 && mask == 0 &&
+                        RunSeed.TryParse("123", out _, out _, out int legacy) && legacy == 0 &&
+                        !RunSeed.TryParse("v9:123:00001", out _, out _, out _), "Legacy or invalid seed handling failed.");
                     File.WriteAllText(SavePath, "{invalid json");
                     Require(RunSaveStore.Load() == null, "A corrupt save was accepted.");
                     Debug.Log("Local save check passed: hexes, rerolls, partial and depleted nodes, ground piece restore and pickup, player state and corrupt file.");

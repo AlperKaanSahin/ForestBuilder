@@ -135,6 +135,8 @@ public class GameCompletionSystem : MonoBehaviour
         IsCompleted = true;
         string recordKey = FormattableString.Invariant(
             $"ForestBuilder.BestTime.g{RunSeed.GenerationVersion}.s{ScoreRulesVersion}.{Seed}.{requiredRegions}.{requiredCoins}");
+        if (RunSeed.BiomeMask != 0)
+            recordKey += FormattableString.Invariant($".pool{RunSeed.BiomeMask:X5}");
         IsNewRecord = !long.TryParse(PlayerPrefs.GetString(recordKey), NumberStyles.None,
             CultureInfo.InvariantCulture, out long previousBest) || ElapsedMilliseconds < previousBest;
         BestMilliseconds = IsNewRecord ? ElapsedMilliseconds : previousBest;

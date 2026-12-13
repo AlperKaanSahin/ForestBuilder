@@ -8,6 +8,7 @@ public sealed class RunSaveData
 {
     public int format;
     public int generation;
+    public int biomeMask;
     public bool completed;
     public string runId;
     public int seed;
@@ -95,7 +96,7 @@ public struct SavedAmount
 
 public static class RunSaveStore
 {
-    private const int FormatVersion = 4;
+    private const int FormatVersion = 5;
     private static bool launchPending;
     private static RunSaveData resumeData;
     public static string ProfileDirectory
@@ -129,9 +130,9 @@ public static class RunSaveStore
         resumeData = null;
     }
 
-    public static void PrepareLaunch(int seed, RunSaveData snapshot = null, int generation = RunSeed.LatestGenerationVersion)
+    public static void PrepareLaunch(int seed, RunSaveData snapshot = null, int generation = RunSeed.LatestGenerationVersion, int biomeMask = 0)
     {
-        RunSeed.Begin(seed, snapshot?.generation ?? generation);
+        RunSeed.Begin(seed, snapshot?.generation ?? generation, snapshot?.biomeMask ?? biomeMask);
         resumeData = snapshot;
         launchPending = true;
     }
@@ -154,6 +155,7 @@ public static class RunSaveStore
             RunSaveData data = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(SavePath));
             if (data == null || data.completed || data.format < 1 || data.format > FormatVersion ||
                 data.generation < 1 || data.generation > RunSeed.LatestGenerationVersion || data.coins < 0 ||
+                !RunSeed.ValidPool(data.generation, data.biomeMask) ||
                 data.pendingPayout < 0 || data.pendingPayout > int.MaxValue ||
                 data.saleBonusRemainder < 0 || data.saleBonusRemainder >= 100 ||
                 data.elapsedSeconds < 0 || !double.IsFinite(data.elapsedSeconds) ||
@@ -180,6 +182,7 @@ public static class RunSaveStore
         {
             data.format = FormatVersion;
             data.generation = RunSeed.GenerationVersion;
+            data.biomeMask = RunSeed.BiomeMask;
             string path = SavePath;
             string temp = path + ".tmp";
             Directory.CreateDirectory(Application.persistentDataPath);

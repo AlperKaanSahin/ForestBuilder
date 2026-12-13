@@ -260,7 +260,7 @@ public sealed class RunInterface : MonoBehaviour
         {
             reward.text = session.RewardSaved ? $"+{PlayerProfile.CompletionReward} Hex Shards" : "Reward not saved";
         }
-        resultSeed.text = $"Seed {SeedCode()}";
+        resultSeed.text = $"Seed {RunSeed.Code}";
         finishTime.text = FormatTime(run.ElapsedMilliseconds, true);
         string best = FormatTime(run.BestMilliseconds, true);
         bestTime.text = run.IsNewRecord ? $"New seed record  ·  {best}" : $"Best on this seed  ·  {best}";
@@ -272,15 +272,8 @@ public sealed class RunInterface : MonoBehaviour
 
     private void CopySeed()
     {
-        GUIUtility.systemCopyBuffer = SeedCode();
+        GUIUtility.systemCopyBuffer = RunSeed.Code;
         copySeedLabel.text = "Seed copied";
-    }
-
-    private string SeedCode()
-    {
-        string number = run.Seed.ToString(CultureInfo.InvariantCulture);
-        return RunSeed.GenerationVersion == RunSeed.LatestGenerationVersion
-            ? number : FormattableString.Invariant($"v{RunSeed.GenerationVersion}:{number}");
     }
 
     private void RepeatSeed() => Load("SampleScene", true);
@@ -299,9 +292,9 @@ public sealed class RunInterface : MonoBehaviour
         if (sameSeed)
         {
             if (run.TryGetComponent(out RunSaveSession session) && session.IsManaged)
-                RunSaveStore.PrepareLaunch(run.Seed, generation: RunSeed.GenerationVersion);
+                RunSaveStore.PrepareLaunch(run.Seed, generation: RunSeed.GenerationVersion, biomeMask: RunSeed.BiomeMask);
             else
-                RunSeed.Begin(run.Seed, RunSeed.GenerationVersion);
+                RunSeed.Begin(run.Seed, RunSeed.GenerationVersion, RunSeed.BiomeMask);
         }
 
         SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);

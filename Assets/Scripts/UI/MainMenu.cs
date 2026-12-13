@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -243,36 +242,29 @@ public sealed class MainMenu : MonoBehaviour
     }
     public void StartNewGame()
     {
-        Launch(CreateSeed());
+        int mask = 0;
+        for (int i = 0; i < settings.Biomes.Count; i++)
+            if (Profile.IsUnlocked(settings.Biomes[i]))
+                mask |= 1 << i;
+        Launch(CreateSeed(), biomeMask: mask);
     }
 
     private void StartSeed()
     {
-        string text = seedInput.text.Trim();
-        int generation = RunSeed.LatestGenerationVersion;
-        int separator = text.IndexOf(':');
-        if (separator > 1 && text[0] == 'v' &&
-            int.TryParse(text.Substring(1, separator - 1), NumberStyles.None, CultureInfo.InvariantCulture, out int version) &&
-            version >= 1 && version <= RunSeed.LatestGenerationVersion)
+        if (!RunSeed.TryParse(seedInput.text, out int seed, out int generation, out int mask))
         {
-            generation = version;
-            text = text.Substring(separator + 1);
-        }
-        if (!int.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int seed))
-        {
-            seedLabel.text = "Enter a valid 32-bit seed";
+            seedLabel.text = "Enter a valid seed or shared code";
             return;
         }
-
-        Launch(seed, generation: generation);
+        Launch(seed, generation: generation, biomeMask: mask);
     }
 
-    private void Launch(int seed, RunSaveData snapshot = null, int generation = RunSeed.LatestGenerationVersion)
+    private void Launch(int seed, RunSaveData snapshot = null, int generation = RunSeed.LatestGenerationVersion, int biomeMask = 0)
     {
         if (!newGameButton.interactable)
             return;
 
-        RunSaveStore.PrepareLaunch(seed, snapshot, generation);
+        RunSaveStore.PrepareLaunch(seed, snapshot, generation, biomeMask);
         newGameButton.interactable = false;
         if (continueButton != null)
             continueButton.interactable = false;
