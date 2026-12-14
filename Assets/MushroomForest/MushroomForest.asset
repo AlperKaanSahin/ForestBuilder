@@ -15,8 +15,10 @@ MonoBehaviour:
   displayName: Mushroom Forest
   clusterDefinitions:
   - prefab: {fileID: 3282419563279163322, guid: 36766d7b3f12bef4199815cf13549e35, type: 3}
-    minCount: 11
-    maxCount: 13
+    minCount: 5
+    maxCount: 7
+    legacyMinCount: 11
+    legacyMaxCount: 13
   minimapColor: {r: 0.6, g: 0.3529412, b: 0.8, a: 1}
   groundMaterial: {fileID: 2100000, guid: 2c5aebc3b8adccc479bbc85d89b23ee1, type: 2}
   decorations:

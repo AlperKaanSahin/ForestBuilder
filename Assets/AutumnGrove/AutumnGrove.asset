@@ -15,11 +15,15 @@ MonoBehaviour:
   displayName: Autumn Grove
   clusterDefinitions:
   - prefab: {fileID: 935964486937219552, guid: b98c222014839ab4f983e3a1436e8a40, type: 3}
-    minCount: 4
-    maxCount: 6
+    minCount: 6
+    maxCount: 7
+    legacyMinCount: 4
+    legacyMaxCount: 6
   - prefab: {fileID: 4441254756021817993, guid: 81cbfd1ad5a84d246a7133402699d29d, type: 3}
-    minCount: 3
-    maxCount: 4
+    minCount: 4
+    maxCount: 5
+    legacyMinCount: 3
+    legacyMaxCount: 4
     introducedInGeneration: 8
   minimapColor: {r: 0.88, g: 0.46, b: 0.18, a: 1}
   groundMaterial: {fileID: 2100000, guid: 106706b3df2289d4faadf5cec9f176ca, type: 2}

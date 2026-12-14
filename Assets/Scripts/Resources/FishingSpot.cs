@@ -8,8 +8,9 @@ public sealed class FishingSpot : ResourceNode
 
     public void Initialize(SeededRandom random)
     {
-        GetComponent<ResourceDropper>().Initialize(random.Range(2, 5));
-        InitializeNode(2);
+        var rule = Resource.Standard;
+        GetComponent<ResourceDropper>().Initialize(RunSeed.UsesResourceEconomy ? rule.Roll(random) : random.Range(2, 5));
+        InitializeNode(RunSeed.UsesResourceEconomy ? rule.health : 2);
     }
 
     public override bool CanHarvestFrom(Vector3 position)

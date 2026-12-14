@@ -43,8 +43,10 @@ public class DecorationSpawner : MonoBehaviour
                     patches.Add(center);
             }
 
+            SpawnLandmarks(biome);
             foreach (BiomeDefinition.Decoration decoration in biome.Decorations)
             {
+                if (decoration.ClearanceRadius > 0f) continue;
                 for (int i = 0; i < decoration.Count; i++)
                     SpawnDecoration(decoration.Prefab, decoration.Scale, visualOnly: true,
                         patches, biome.DecorationPatchRadius);
@@ -58,6 +60,47 @@ public class DecorationSpawner : MonoBehaviour
         SpawnDecorations(rockPrefabs, rockCount);
         SpawnDecorations(flowerPrefabs, flowerCount);
     }
+    private void SpawnLandmarks(BiomeDefinition biome)
+    {
+        // Keep large scenery independent of the global random stream and player position.
+        System.Random rng = null;
+        List<(Vector3 center, float radius)> placed = null;
+        foreach (var entry in biome.Decorations)
+        {
+            if (entry.ClearanceRadius <= 0f || !entry.Prefab) continue;
+            rng ??= new System.Random(region.Data.Seed ^ 0x672123);
+            placed ??= new();
+            for (int i = 0; i < entry.Count; i++)
+            {
+                float scale = entry.Scale * Mathf.Lerp(minScale, maxScale, (float)rng.NextDouble());
+                float radius = entry.ClearanceRadius * scale;
+                for (int attempt = 0; attempt < maxSpawnAttempts; attempt++)
+                {
+                    float Axis() => ((float)rng.NextDouble() * 2f - 1f) * region.Radius;
+                    Vector3 point = region.Center + new Vector3(Axis(), 0f, Axis());
+                    if (!region.CanFitCircle(point, radius + 3f) ||
+                        Physics.CheckSphere(point, radius, noSpawnLayer) ||
+                        placed.Exists(other => Vector3.Distance(point, other.center) < radius + other.radius + 1f))
+                        continue;
+
+                    bool nearResource = false;
+                    foreach (var node in region.GeneratedNodes)
+                    {
+                        if (!node || Vector3.Distance(node.transform.position, point) >= radius + 1.8f) continue;
+                        nearResource = true;
+                        break;
+                    }
+                    if (nearResource) continue;
+
+                    var rotation = Quaternion.Euler(0f, rng.Next(360), 0f);
+                    Instantiate(entry.Prefab, point, rotation, transform).transform.localScale *= scale;
+                    placed.Add((point, radius));
+                    break;
+                }
+            }
+        }
+    }
+
     private void SpawnDecorations(GameObject[] prefabs, int count)
     {
         if (prefabs == null || prefabs.Length == 0)

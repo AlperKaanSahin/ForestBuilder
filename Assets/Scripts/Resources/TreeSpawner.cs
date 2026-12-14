@@ -16,7 +16,7 @@ public class TreeSpawner : MonoBehaviour, IClusterResourceSource
     [SerializeField] private float minScale = 0.8f;
     [SerializeField] private float maxScale = 1.3f;
 
-    [Header("Wood Rewards")]
+    [Header("Legacy rewards (v1-9 only)")]
     [SerializeField] private Vector2Int smallWoodRange = new Vector2Int(3, 4);
     [SerializeField] private Vector2Int mediumWoodRange = new Vector2Int(5, 6);
     [SerializeField] private Vector2Int largeWoodRange = new Vector2Int(7, 9);
@@ -62,7 +62,13 @@ public class TreeSpawner : MonoBehaviour, IClusterResourceSource
         int health;
         int woodAmount;
 
-        if (scale < 0.95f)
+        if (RunSeed.UsesResourceEconomy)
+        {
+            var rule = tree.Resource.ForScale(scale, 1.15f);
+            health = rule.health;
+            woodAmount = rule.Roll(random);
+        }
+        else if (scale < 0.95f)
         {
             health = 3;
             woodAmount = random.Range(

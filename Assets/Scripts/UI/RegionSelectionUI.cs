@@ -32,6 +32,24 @@ public class RegionSelectionUI : MonoBehaviour
     private IReadOnlyList<RegionData> currentCandidates;
     private ExpansionPoint currentPoint;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    private List<RegionData> debugChoices;
+    private int page;
+
+    public void RefreshDebugMode()
+    {
+        if (currentPoint && selectionPanel.activeSelf) Open(currentPoint);
+    }
+
+    private void ShowPage()
+    {
+        int start = page * cards.Length;
+        currentCandidates = debugChoices.GetRange(start, Math.Min(cards.Length, debugChoices.Count - start));
+        RefreshCandidateCards();
+        RefreshRerollButton();
+    }
+#endif
+
     private void Awake()
     {
         selectionPanel.SetActive(false);
@@ -66,6 +84,17 @@ public class RegionSelectionUI : MonoBehaviour
         }
 
         currentPoint = point;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        debugChoices = DeveloperPanel.AllBiomes ? expansionSystem.DebugBiomes(offer) : null;
+        if (debugChoices != null)
+        {
+            page = 0;
+            ShowPage();
+            costText.text = $"Test  |  {expansionSystem.CurrentCost} coins";
+            selectionPanel.SetActive(true);
+            return;
+        }
+#endif
         currentCandidates = offer.Candidates;
         RefreshCandidateCards();
         RefreshRerollButton();
@@ -87,7 +116,7 @@ public class RegionSelectionUI : MonoBehaviour
 
             if (!hasCandidate)
             {
-                cards[i].biomeText.text = "Unavailable";
+                cards[i].biomeText.text = "";
                 cards[i].resourcesText.text = "";
                 cards[i].actionText.text = "";
                 continue;
@@ -168,6 +197,14 @@ public class RegionSelectionUI : MonoBehaviour
 
         HexCoordinates target = currentPoint.GetTargetCoordinates();
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (debugChoices != null)
+        {
+            page = (page + 1) * cards.Length >= debugChoices.Count ? 0 : page + 1;
+            ShowPage();
+            return;
+        }
+#endif
         if (!expansionSystem.TryReroll(target))
             return;
 
@@ -185,6 +222,15 @@ public class RegionSelectionUI : MonoBehaviour
 
     private void RefreshRerollButton()
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (debugChoices != null)
+        {
+            int pages = (debugChoices.Count + cards.Length - 1) / cards.Length;
+            rerollButtonText.text = $"Next ({page + 1}/{pages})";
+            rerollButton.interactable = pages > 1;
+            return;
+        }
+#endif
         int remaining = rerollSystem.AvailableRerolls;
 
         rerollButtonText.text = $"Reroll ({remaining})";
@@ -203,6 +249,9 @@ public class RegionSelectionUI : MonoBehaviour
     {
         selectionPanel.SetActive(false);
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        debugChoices = null;
+#endif
         currentPoint = null;
         currentCandidates = null;
     }

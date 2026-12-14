@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Sulfur
   saveId: sulfur
-  baseSellValue: 8
+  baseSellValue: 10
+  legacySellValue: 8
+  unlockCost: 85
+  standard: {health: 5, minDrops: 1, maxDrops: 3}
+  small: {health: 4, minDrops: 1, maxDrops: 2}
+  large: {health: 7, minDrops: 3, maxDrops: 4}
   stackVisualPrefab: {fileID: 5870291079286879228, guid: e167983482579f74c83c0b0483b1fa8a, type: 3}
   groundPiecePrefab: {fileID: 3179372040792013701, guid: 535edc7649a0cb3409e7cea7d4db06f0, type: 3}
   harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}

@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Jade
   saveId: jade
-  baseSellValue: 6
+  baseSellValue: 24
+  legacySellValue: 6
+  unlockCost: 60
+  standard: {health: 13, minDrops: 2, maxDrops: 3}
+  small: {health: 10, minDrops: 1, maxDrops: 2}
+  large: {health: 16, minDrops: 3, maxDrops: 4}
   stackVisualPrefab: {fileID: 2677257715553499936, guid: 639702ee973a77c42994929e71b07e89, type: 3}
   groundPiecePrefab: {fileID: 4982756223927015445, guid: d7b93c23d476e7b45b40019a66ddc82e, type: 3}
   harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}

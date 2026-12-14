@@ -15,5 +15,10 @@ MonoBehaviour:
   displayName: Wood
   saveId: wood
   baseSellValue: 1
+  legacySellValue: 1
+  unlockCost: 0
+  standard: {health: 4, minDrops: 5, maxDrops: 7}
+  small: {health: 3, minDrops: 3, maxDrops: 4}
+  large: {health: 5, minDrops: 8, maxDrops: 10}
   stackVisualPrefab: {fileID: 4037907804712432584, guid: d997cb2938efd58478e6de29021aa392, type: 3}
   groundPiecePrefab: {fileID: 6010537983715921436, guid: e5320b9eddb59924c88214e7a3d5fa9a, type: 3}

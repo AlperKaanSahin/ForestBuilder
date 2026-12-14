@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Gold
   saveId: gold
-  baseSellValue: 10
+  baseSellValue: 18
+  legacySellValue: 10
+  unlockCost: 80
+  standard: {health: 12, minDrops: 2, maxDrops: 3}
+  small: {health: 9, minDrops: 1, maxDrops: 2}
+  large: {health: 15, minDrops: 3, maxDrops: 4}
   carryInRows: 1
   stackVisualPrefab: {fileID: 765331798459691638, guid: c2ea6f8352cb3014fa51d7c909c62122, type: 3}
   groundPiecePrefab: {fileID: 2955302404762544362, guid: 8a3a596a2adb3874b9e036cb483eeb68, type: 3}

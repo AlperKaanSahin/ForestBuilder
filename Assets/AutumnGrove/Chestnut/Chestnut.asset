@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Chestnut
   saveId: chestnut
-  baseSellValue: 4
+  baseSellValue: 3
+  legacySellValue: 4
+  unlockCost: 45
+  standard: {health: 2, minDrops: 3, maxDrops: 5}
+  small: {health: 1, minDrops: 2, maxDrops: 3}
+  large: {health: 3, minDrops: 5, maxDrops: 6}
   stackVisualPrefab: {fileID: 7053629363420107516, guid: 4059f3d21e7bf7749aca18dae31bfbcd, type: 3}
   groundPiecePrefab: {fileID: 832703909128364503, guid: 435d26a1c32fe2c4db66045b9c8c118c, type: 3}
   harvestToolPrefab: {fileID: 0}

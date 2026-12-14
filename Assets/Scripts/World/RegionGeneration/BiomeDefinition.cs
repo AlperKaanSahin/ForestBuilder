@@ -13,6 +13,8 @@ public class BiomeDefinition : ScriptableObject
         [SerializeField] private GameObject prefab;
         [SerializeField, Min(0)] private int count;
         [SerializeField, Min(0.01f)] private float scale;
+        [SerializeField, Min(0)] private float clearanceRadius;
+        public float ClearanceRadius => clearanceRadius;
 
         public GameObject Prefab => prefab;
         public int Count => count;

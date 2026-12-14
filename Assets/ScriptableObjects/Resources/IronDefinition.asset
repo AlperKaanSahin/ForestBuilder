@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Iron
   saveId: iron
-  baseSellValue: 7
+  baseSellValue: 9
+  legacySellValue: 7
+  unlockCost: 60
+  standard: {health: 10, minDrops: 3, maxDrops: 4}
+  small: {health: 7, minDrops: 2, maxDrops: 3}
+  large: {health: 13, minDrops: 4, maxDrops: 6}
   carryInRows: 1
   stackVisualPrefab: {fileID: 5697685208253651003, guid: a78a5a7635d48f84e8358dc58bf3b7c5, type: 3}
   groundPiecePrefab: {fileID: 2497757833108795593, guid: 34862a0dbe4081741aad949c4015412d, type: 3}

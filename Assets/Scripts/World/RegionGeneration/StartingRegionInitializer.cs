@@ -16,7 +16,7 @@ public class StartingRegionInitializer : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log($"Run seed: {RunSeed.Value} (generation v{RunSeed.GenerationVersion})", this);
+        Debug.Log($"Run seed: {RunSeed.Code} (generation v{RunSeed.GenerationVersion})", this);
 
         RegionData data = new RegionData(
             biome,

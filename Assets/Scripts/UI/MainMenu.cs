@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -13,7 +12,12 @@ public sealed class MainMenu : MonoBehaviour
     private TMP_Text seedLabel;
     private Button continueButton;
     private RunSaveData savedRun;
-    private bool confirmReplacement;
+    public PlayerProfile Profile { get; private set; }
+    [SerializeField] private RegionGenerationSettings settings;
+    private RectTransform dialog;
+    private static readonly Color Pine = new Color32(9, 61, 39, 255);
+    private static readonly Color Mint = new Color32(39, 113, 69, 255);
+    private static readonly Color Gold = new Color32(255, 204, 62, 255);
 
     [SerializeField] private MainMenuBackdrop backdrop;
     private RectTransform controls;
@@ -24,6 +28,7 @@ public sealed class MainMenu : MonoBehaviour
         var template = newGameButton.GetComponentInChildren<TMP_Text>();
         font = template.font;
         template.gameObject.SetActive(false);
+        Profile = PlayerProfile.LoadOrCreate(RunSaveStore.ProfileDirectory);
         savedRun = RunSaveStore.Load();
         controls = Place(transform, "Run controls", 0, 0, 941, 550);
         Layout();
@@ -33,65 +38,143 @@ public sealed class MainMenu : MonoBehaviour
             continueButton.name = "Continue Button";
             continueButton.onClick = new Button.ButtonClickedEvent();
             continueButton.onClick.AddListener(() => Launch(savedRun.seed, savedRun));
-            Skin(continueButton, 162, 790, 207, MainMenuBackdrop.Slice(75, 1117, 790, 207));
+            Skin(continueButton, 166, 790, 207, MainMenuBackdrop.Slice(75, 1117, 790, 207));
 
-            // Use a blank gold strip in place of the example statistics in the artwork.
-            var strip = Picture(continueButton.transform, "Progress", 95, -38, 480, 48,
-                MainMenuBackdrop.Slice(325, 1237, 14, 48));
-            var stats = Label(strip.transform, "Saved progress", 0, 0, 490, 46, 35);
-            stats.color = new Color32(13, 54, 32, 255);
+            var stats = Label(continueButton.transform, "Saved progress", 95, -38, 490, 46, 35);
+            stats.color = new Color32(7, 74, 24, 255);
             long seconds = (long)savedRun.elapsedSeconds;
             stats.text = $"{savedRun.expansions.Count + 1} / 10 regions    •    {seconds / 60:00}:{seconds % 60:00}";
         }
 
         newGameButton.transform.SetParent(controls, false);
-        Skin(newGameButton, savedRun == null ? 93 : -35, 746, 146,
-            MainMenuBackdrop.Slice(97, 1350, 746, 146));
-        float y = savedRun == null ? -92 : -194;
-        var row = Picture(controls, "Seed row", 0, y, 674, 86, MainMenuBackdrop.Slice(134, 1529, 674, 86));
-        // Keep the frame, label and die from the atlas, replacing the value with editable text.
-        var field = Place(row.transform, "Run Seed Input", 97, 0, 298, 68);
+        Skin(newGameButton, savedRun == null ? 75 : -12, 746, 146, MainMenuBackdrop.Slice(97, 1350, 746, 146));
+        if (savedRun != null)
+            Label(controls, "Save notice", 0, -101, 780, 38, 26).text = "Starting a new run replaces your save";
+        float y = savedRun == null ? -84 : -188;
+        ActionButton(controls, "Enter Seed", -192, y, 350, 106, Mint, OpenSeed);
+        ActionButton(controls, "Biome Collection", 178, y, 390, 106, Mint, OpenCollection);
+    }
+
+    private Button ActionButton(Transform parent, string title, float x, float y, float w, float h,
+        Color color, UnityEngine.Events.UnityAction action)
+    {
+        var rect = Place(parent, title, x, y, w, h);
+        var image = rect.gameObject.AddComponent<Image>();
+        image.color = color;
+        var button = rect.gameObject.AddComponent<Button>();
+        button.targetGraphic = image;
+        button.onClick.AddListener(action);
+        var caption = Label(rect, "Caption", 0, 0, w - 24, h, 34);
+        caption.text = title;
+        caption.enableAutoSizing = true;
+        caption.fontSizeMin = 20;
+        caption.fontSizeMax = 34;
+        if (color == Gold) caption.color = Pine;
+        return button;
+    }
+
+    private void CloseDialog()
+    {
+        if (!dialog) return;
+        dialog.gameObject.SetActive(false);
+        Destroy(dialog.gameObject);
+        dialog = null;
+        controls.gameObject.SetActive(true);
+    }
+
+    private void OpenDialog(string title, float height)
+    {
+        CloseDialog();
+        controls.gameObject.SetActive(false);
+        var shade = Place(transform, "Overlay", 0, 0, 0, 0);
+        shade.anchorMin = Vector2.zero;
+        shade.anchorMax = Vector2.one;
+        shade.gameObject.AddComponent<Image>().color = new Color32(3, 22, 14, 200);
+        dialog = shade;
+        var panel = Place(shade, title, 0, 0, 866, height);
+        panel.gameObject.AddComponent<Image>().color = Pine;
+        Layout();
+        Label(panel, "Title", 0, height / 2 - 79, 800, 84, 54).text = title;
+    }
+
+    private void OpenSeed()
+    {
+        OpenDialog("Enter Seed", 650);
+        var panel = dialog.GetChild(0);
+        var field = Place(panel, "Seed input", 0, 84, 728, 120);
         var background = field.gameObject.AddComponent<Image>();
-        background.color = new Color32(14, 64, 45, 255);
-        var viewport = Place(field, "Text Viewport", 0, 0, 294, 66);
+        background.color = Mint;
+        var viewport = Place(field, "Viewport", 0, 0, 684, 104);
         viewport.gameObject.AddComponent<RectMask2D>();
-        var value = Label(viewport, "Seed Value", 0, 0, 294, 66, 32);
+        var value = Label(viewport, "Value", 0, 0, 680, 104, 46);
         value.richText = false;
-        value.enableAutoSizing = true;
-        value.fontSizeMin = 20;
-        value.fontSizeMax = 32;
-        var placeholder = Label(viewport, "Random", 0, 0, 294, 66, 34);
-        placeholder.text = "Random";
+        var placeholder = Label(viewport, "Hint", 0, 0, 680, 104, 39);
+        placeholder.text = "Type or paste a seed";
         seedInput = field.gameObject.AddComponent<TMP_InputField>();
         seedInput.targetGraphic = background;
         seedInput.textViewport = viewport;
         seedInput.textComponent = value;
         seedInput.placeholder = placeholder;
-        seedInput.contentType = TMP_InputField.ContentType.Standard;
-        seedInput.characterLimit = 14;
-        seedInput.selectionColor = new Color32(255, 198, 50, 120);
-        seedInput.customCaretColor = true;
+        seedInput.characterLimit = 24;
         seedInput.caretColor = Color.white;
-        seedLabel = Label(controls, "Seed message", 0, y + 64, 850, 40, 31);
-        seedLabel.color = new Color32(255, 214, 105, 255);
-        seedInput.onValueChanged.AddListener(_ =>
-        {
-            confirmReplacement = false;
-            seedLabel.text = "";
-        });
-        var focus = Place(row.transform, "Edit seed", -185, 0, 270, 98);
-        var focusHit = focus.gameObject.AddComponent<Image>();
-        focusHit.color = Color.clear;
-        var edit = focus.gameObject.AddComponent<Button>();
-        edit.targetGraphic = focusHit;
-        edit.onClick.AddListener(seedInput.ActivateInputField);
+        seedInput.customCaretColor = true;
+        seedLabel = Label(panel, "Message", 0, -26, 800, 70, 30);
+        seedLabel.color = Gold;
+        seedInput.onValueChanged.AddListener(_ => seedLabel.text = "");
+        if (savedRun != null)
+            Label(panel, "Notice", 0, -100, 780, 50, 28).text = "Starting a new run replaces your save";
+        ActionButton(panel, "Back", -188, -211, 342, 113, Mint, CloseDialog);
+        ActionButton(panel, "Start Run", 188, -211, 342, 113, Gold, StartSeed);
+        seedInput.Select();
+        seedInput.ActivateInputField();
+    }
 
-        var dice = Place(row.transform, "Randomize seed", 289, 0, 95, 104);
-        var hit = dice.gameObject.AddComponent<Image>();
-        hit.color = Color.clear;
-        var roll = dice.gameObject.AddComponent<Button>();
-        roll.targetGraphic = hit;
-        roll.onClick.AddListener(() => seedInput.text = CreateSeed().ToString(CultureInfo.InvariantCulture));
+    private void OpenCollection()
+    {
+        OpenDialog("Biome Collection", 1540);
+        var panel = dialog.GetChild(0);
+        var biomes = settings.Biomes;
+        int count = 0;
+        foreach (var biome in biomes)
+            if (Profile.IsUnlocked(biome)) count++;
+        var status = Label(panel, "Balance", 0, 595, 830, 64, 35);
+        status.color = Gold;
+        status.text = $"{Profile.HexShards} Hex Shards     •     {count} / {biomes.Count} unlocked";
+        var message = Label(panel, "Selection", 0, -506, 812, 77, 32);
+        message.text = count == biomes.Count ? "All biomes unlocked" : $"Select a biome to unlock for {Profile.UnlockCost} shards";
+        BiomeDefinition selected = null;
+        var buy = ActionButton(panel, "Unlock", 190, -640, 350, 112, Gold, () =>
+        {
+            if (Profile.TryUnlock(RunSaveStore.ProfileDirectory, selected))
+                OpenCollection();
+            else
+                message.text = "Could not unlock biome";
+        });
+        buy.interactable = false;
+        ActionButton(panel, "Back", -190, -640, 350, 112, Mint, CloseDialog);
+        for (int i = 0; i < biomes.Count; i++)
+        {
+            var biome = biomes[i];
+            bool owned = Profile.IsUnlocked(biome);
+            var card = ActionButton(panel, biome.DisplayName, i % 2 == 0 ? -206 : 206,
+                488 - 99 * (i / 2), 390, 88, owned ? Mint : new Color32(25, 78, 54, 255), () =>
+                {
+                    selected = biome;
+                    int missing = Profile.UnlockCost - Profile.HexShards;
+                    buy.interactable = missing <= 0;
+                    message.text = missing > 0 ? $"{biome.DisplayName}  •  Need {missing} more shards" :
+                        $"Unlock {biome.DisplayName} for {Profile.UnlockCost} shards?";
+                });
+            card.enabled = !owned;
+            var caption = card.GetComponentInChildren<TMP_Text>();
+            caption.rectTransform.anchoredPosition = new Vector2(0, 14);
+            caption.rectTransform.sizeDelta = new Vector2(350, 46);
+            caption.textWrappingMode = TextWrappingModes.NoWrap;
+            Place(card.transform, "Biome color", -186, 0, 12, 80).gameObject.AddComponent<Image>().color = biome.MinimapColor;
+            var state = Label(card.transform, "State", 0, -23, 350, 32, 23);
+            state.color = owned ? Color.white : Gold;
+            state.text = owned ? "Unlocked" : $"{Profile.UnlockCost} shards";
+        }
     }
 
     private void OnRectTransformDimensionsChange()
@@ -107,6 +190,12 @@ public sealed class MainMenu : MonoBehaviour
         float bottom = canvas.height * safe.yMin / Screen.height;
         float height = canvas.height * safe.height / Screen.height;
         float scale = Mathf.Min(canvas.width / 941f, height / 1672f);
+        if (dialog)
+        {
+            var panel = (RectTransform)dialog.GetChild(0);
+            panel.localScale = Vector3.one * scale;
+            panel.anchoredPosition = new Vector2(0, bottom + (height - canvas.height) * .5f);
+        }
         controls.localScale = Vector3.one * scale;
         controls.anchoredPosition = new Vector2(0, -canvas.height * .5f + bottom + height * .165f);
     }
@@ -118,18 +207,13 @@ public sealed class MainMenu : MonoBehaviour
         rect.sizeDelta = new Vector2(w, h);
         rect.anchoredPosition = new Vector2(0, y);
         button.image.enabled = false;
-        var image = Picture(rect, "Artwork", 0, 0, w, h, uv);
-        image.raycastTarget = true;
-        button.targetGraphic = image;
-    }
-
-    private RawImage Picture(Transform parent, string title, float x, float y, float w, float h, Rect uv)
-    {
-        var image = Place(parent, title, x, y, w, h).gameObject.AddComponent<RawImage>();
+        var art = Place(rect, "Artwork", 0, 0, w, h);
+        RawImage image = button == continueButton
+            ? art.gameObject.AddComponent<ContinueArtwork>()
+            : art.gameObject.AddComponent<RawImage>();
         image.texture = backdrop.mainTexture;
         image.uvRect = uv;
-        image.raycastTarget = false;
-        return image;
+        button.targetGraphic = image;
     }
 
     private TMP_Text Label(Transform parent, string title, float x, float y, float w, float h, float size)
@@ -158,44 +242,29 @@ public sealed class MainMenu : MonoBehaviour
     }
     public void StartNewGame()
     {
-        if (!newGameButton.interactable)
-            return;
-
-        string text = seedInput.text.Trim();
-        int generation = RunSeed.LatestGenerationVersion;
-        int separator = text.IndexOf(':');
-        if (separator > 1 && text[0] == 'v' &&
-            int.TryParse(text.Substring(1, separator - 1), NumberStyles.None, CultureInfo.InvariantCulture, out int version) &&
-            version >= 1 && version <= RunSeed.LatestGenerationVersion)
-        {
-            generation = version;
-            text = text.Substring(separator + 1);
-        }
-        int seed;
-        if (text.Length == 0)
-            seed = CreateSeed();
-        else if (!int.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out seed))
-        {
-            seedLabel.text = "Enter a valid 32-bit seed";
-            return;
-        }
-
-        if (savedRun != null && !confirmReplacement)
-        {
-            confirmReplacement = true;
-            seedLabel.text = "Tap again to replace save";
-            return;
-        }
-
-        Launch(seed, generation: generation);
+        int mask = 0;
+        for (int i = 0; i < settings.Biomes.Count; i++)
+            if (Profile.IsUnlocked(settings.Biomes[i]))
+                mask |= 1 << i;
+        Launch(CreateSeed(), biomeMask: mask);
     }
 
-    private void Launch(int seed, RunSaveData snapshot = null, int generation = RunSeed.LatestGenerationVersion)
+    private void StartSeed()
+    {
+        if (!RunSeed.TryParse(seedInput.text, out int seed, out int generation, out int mask))
+        {
+            seedLabel.text = "Enter a valid seed or shared code";
+            return;
+        }
+        Launch(seed, generation: generation, biomeMask: mask);
+    }
+
+    private void Launch(int seed, RunSaveData snapshot = null, int generation = RunSeed.LatestGenerationVersion, int biomeMask = 0)
     {
         if (!newGameButton.interactable)
             return;
 
-        RunSaveStore.PrepareLaunch(seed, snapshot, generation);
+        RunSaveStore.PrepareLaunch(seed, snapshot, generation, biomeMask);
         newGameButton.interactable = false;
         if (continueButton != null)
             continueButton.interactable = false;

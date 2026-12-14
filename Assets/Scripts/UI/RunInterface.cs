@@ -31,6 +31,7 @@ public sealed class RunInterface : MonoBehaviour
     private RectTransform recoveryPanel;
     private float resumeTimeScale, recoveryNoticeUntil;
     private TMP_Text finishTime, bestTime, resultSeed;
+    private TMP_Text reward;
     private TMP_Text copySeedLabel;
     private Button replayButton, menuButton, copySeedButton;
     private long shownSecond = -1;
@@ -81,9 +82,9 @@ public sealed class RunInterface : MonoBehaviour
         if (upgrading)
             FitUpgradePanel(recoveryVisible ? 394f : 238f);
 
-        if (shownCarry != inventory.TotalAmount || shownCapacity != inventory.MaxCapacity)
+        if (shownCarry != inventory.UsedCapacity || shownCapacity != inventory.MaxCapacity)
         {
-            shownCarry = inventory.TotalAmount;
+            shownCarry = inventory.UsedCapacity;
             shownCapacity = inventory.MaxCapacity;
             carryValue.text = $"{shownCarry} / {shownCapacity}";
         }
@@ -168,7 +169,8 @@ public sealed class RunInterface : MonoBehaviour
         copySeedButton = AddButton("Copy seed", panel, 155f, Card, Cream, CopySeed);
         copySeedLabel = copySeedButton.GetComponentInChildren<TMP_Text>();
         finishTime = Label("", panel, new Vector2(0f, 54f), 92f, 74f, Gold, true);
-        bestTime = Label("", panel, new Vector2(0f, -41f), 84f, 32f, Cream);
+        bestTime = Label("", panel, new Vector2(0f, -24f), 48f, 32f, Cream);
+        reward = Label("", panel, new Vector2(0f, -78f), 44f, 32f, Gold, true);
         replayButton = AddButton("Replay same seed", panel, -156f, Gold, Panel, RepeatSeed);
         menuButton = AddButton("Main menu", panel, -253f, Card, Cream, ReturnToMenu);
         results.gameObject.SetActive(false);
@@ -254,7 +256,11 @@ public sealed class RunInterface : MonoBehaviour
 
     private void ShowResults()
     {
-        resultSeed.text = $"Seed {SeedCode()}";
+        if (run.TryGetComponent(out RunSaveSession session) && session.IsManaged)
+        {
+            reward.text = session.RewardSaved ? $"+{PlayerProfile.CompletionReward} Hex Shards" : "Reward not saved";
+        }
+        resultSeed.text = $"Seed {RunSeed.Code}";
         finishTime.text = FormatTime(run.ElapsedMilliseconds, true);
         string best = FormatTime(run.BestMilliseconds, true);
         bestTime.text = run.IsNewRecord ? $"New seed record  ·  {best}" : $"Best on this seed  ·  {best}";
@@ -266,15 +272,8 @@ public sealed class RunInterface : MonoBehaviour
 
     private void CopySeed()
     {
-        GUIUtility.systemCopyBuffer = SeedCode();
+        GUIUtility.systemCopyBuffer = RunSeed.Code;
         copySeedLabel.text = "Seed copied";
-    }
-
-    private string SeedCode()
-    {
-        string number = run.Seed.ToString(CultureInfo.InvariantCulture);
-        return RunSeed.GenerationVersion == RunSeed.LatestGenerationVersion
-            ? number : FormattableString.Invariant($"v{RunSeed.GenerationVersion}:{number}");
     }
 
     private void RepeatSeed() => Load("SampleScene", true);
@@ -293,9 +292,9 @@ public sealed class RunInterface : MonoBehaviour
         if (sameSeed)
         {
             if (run.TryGetComponent(out RunSaveSession session) && session.IsManaged)
-                RunSaveStore.PrepareLaunch(run.Seed, generation: RunSeed.GenerationVersion);
+                RunSaveStore.PrepareLaunch(run.Seed, generation: RunSeed.GenerationVersion, biomeMask: RunSeed.BiomeMask);
             else
-                RunSeed.Begin(run.Seed, RunSeed.GenerationVersion);
+                RunSeed.Begin(run.Seed, RunSeed.GenerationVersion, RunSeed.BiomeMask);
         }
 
         SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);

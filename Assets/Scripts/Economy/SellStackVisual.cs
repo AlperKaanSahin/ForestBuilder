@@ -27,12 +27,13 @@ public class SellStackVisual : MonoBehaviour
     // Reserve the landing slot without making the moving item available for sale.
     public SellStackItem BeginTransfer(ResourceDefinition resource, GameObject visual)
     {
-        if (visual == null)
+        bool fromBackpack = visual != null;
+        if (!fromBackpack)
             visual = Instantiate(resource.StackVisualPrefab, transform);
         else
             visual.transform.SetParent(transform, true);
 
-        incoming = new SellStackItem(resource, visual);
+        incoming = new SellStackItem(resource, visual, fromBackpack ? resource.CarryScale : 1f);
         Layout();
         return incoming;
     }

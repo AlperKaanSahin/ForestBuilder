@@ -11,11 +11,11 @@ public class SellStackItem
     public Vector3 Target { get; set; }
     public Vector3 Scale { get; set; }
 
-    public SellStackItem(ResourceDefinition resource, GameObject visual)
+    public SellStackItem(ResourceDefinition resource, GameObject visual, float carryScale = 1f)
     {
         Resource = resource;
         Visual = visual;
-        OriginalScale = visual.transform.localScale;
+        OriginalScale = visual.transform.localScale / carryScale;
 
         // Carry meshes have different pivots. Measure the actual variant once in pad space.
         Renderer renderer = visual.GetComponentInChildren<Renderer>();

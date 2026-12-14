@@ -10,6 +10,19 @@ This is a design plan. The resource lists describe possible themes and additions
 - Keep three choices per expansion and the current ten-region finish condition. The twenty biomes form a pool, not a mandatory checklist.
 - Preserve shared-seed reproducibility. Before filtering offers by profile, define how a replay captures the original biome pool and generation version. Unlocking a biome must not change a saved run or its rerolls.
 
+## Daily mission and optional rewards
+
+- Start with one daily mission that can be completed using the player's available biomes and resources. Keep it separate from the competitive Daily Challenge. Award permanent biome progress for playing. Skip daily login rewards.
+- Offer optional rewarded ads to double the daily mission reward or the standard run completion reward, once per claim. Keep the base reward available if the ad fails. Exclude one-time bonuses from doubling.
+- For normal runs, test two free rerolls and two extra rerolls per ad, with up to two ads after free rerolls run out. Pause the clock during ads. Exclude ad rerolls from shared seeds, speedruns and Daily Challenges.
+- Reward amounts and limits are provisional. Simulate ads during development before choosing an SDK. Leave ad-based biome trials, forced ads and banners out of the initial scope. Defer cosmetics and in-app purchases.
+
+## Deferred idea — Lucky Wagon
+
+Inspired by How to Fish, a trader on the starting hex could let players risk part of their carried resources for a variable coin payout before selling. Regular sales would remain available. No mechanic or odds have been approved.
+
+Revisit after the core progression loop is playable. Compare a wheel, double or nothing and mystery trades. Check the risk of stranding players without resources, competitive fairness and mobile age ratings. Keep real money, ad-based loss recovery and permanent progress out of the wager. Separately consider a cheaper random unlock guaranteed to grant a new biome.
+
 ## Visible equipment
 
 Show the biome's signature tool in the player's hand when entering the region, including between harvests. Forest uses only the axe, Desert the pickaxe and Farm the sickle. These three choices are the starting direction. The other tools below are proposals.
@@ -18,16 +31,16 @@ For mixed activities, test a temporary action override. For example, Creek can s
 
 ## Proposed roster
 
-The initial six-biome pool, remaining tool choices and new resources are provisional. The first ten biomes exist in the game.
+All 20 biomes are in the current selection pool. The proposed starting four are Forest, Rocky, Farm and Creek. The resource ideas below include future additions. A seven-region finish is under consideration.
 
 | Biome | Resource ideas | Signature tool | Proposed availability |
 | --- | --- | --- | --- |
 | Forest | Wood, Amber | Axe | Initial |
-| Desert | Cactus Fiber, Sandstone | Pickaxe | Initial |
+| Desert | Cactus Fiber, Sandstone | Pickaxe | Unlock |
 | Rocky | Stone, Copper, Iron | Pickaxe | Initial |
 | Farm | Wheat, Pumpkin | Sickle | Initial |
 | Creek | Fish, Clay | Fishing rod | Initial |
-| Autumn Grove | Wild Mushroom, Chestnut | Basket | Initial |
+| Autumn Grove | Wild Mushroom, Chestnut | Basket | Unlock |
 | Snowfield | Ice Stone, Pine Cone | Pickaxe | Unlock |
 | Crystal Caverns | Crystal, Gold | Pickaxe | Unlock |
 | Coast | Pearl, Coral | Shell knife | Unlock |

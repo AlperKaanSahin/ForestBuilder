@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Seaweed
   saveId: seaweed
-  baseSellValue: 11
+  baseSellValue: 3
+  legacySellValue: 11
+  unlockCost: 85
+  standard: {health: 2, minDrops: 2, maxDrops: 5}
+  small: {health: 1, minDrops: 1, maxDrops: 2}
+  large: {health: 3, minDrops: 5, maxDrops: 6}
   stackVisualPrefab: {fileID: 1814572554113834823, guid: 66211aa5e1feb6f4ba0a2b43009ed1e8, type: 3}
   groundPiecePrefab: {fileID: 4439935983067054781, guid: da075b959c94cc54dac861a5bd94638c, type: 3}
   harvestToolPrefab: {fileID: 0}

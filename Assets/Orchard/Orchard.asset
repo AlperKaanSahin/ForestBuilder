@@ -15,8 +15,10 @@ MonoBehaviour:
   displayName: Orchard
   clusterDefinitions:
   - prefab: {fileID: 5991177176940353509, guid: e2fd17c2ea8fe184a9b364eb198c823b, type: 3}
-    minCount: 11
-    maxCount: 13
+    minCount: 6
+    maxCount: 7
+    legacyMinCount: 11
+    legacyMaxCount: 13
   minimapColor: {r: 0.6745098, g: 0.8627451, b: 0.32156864, a: 1}
   groundMaterial: {fileID: 2100000, guid: 6099e8c7ac9905645b6a8e07b98d85c8, type: 2}
   decorations:

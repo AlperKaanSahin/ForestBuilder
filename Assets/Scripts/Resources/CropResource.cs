@@ -7,7 +7,8 @@ public sealed class CropResource : ResourceNode
     {
         transform.localScale = Vector3.one * random.Range(0.85f, 1.15f);
         GetComponent<RandomVisualSelector>().SelectRandomVariant(random);
-        GetComponent<ResourceDropper>().Initialize(random.Range(1, 3));
-        InitializeNode(1);
+        var rule = Resource.Standard;
+        GetComponent<ResourceDropper>().Initialize(RunSeed.UsesResourceEconomy ? rule.Roll(random) : random.Range(1, 3));
+        InitializeNode(RunSeed.UsesResourceEconomy ? rule.health : 1);
     }
 }

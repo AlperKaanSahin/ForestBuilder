@@ -8,9 +8,9 @@ public class ResourceUnlockUpgrade : MonoBehaviour
 
     [Header("Upgrade")]
     [SerializeField] private ResourceDefinition resourceToUnlock;
-    [SerializeField] private int cost = 30;
+    [SerializeField, Tooltip("Legacy runs (v1-9)")] private int cost = 30;
 
-    public int Cost => cost;
+    public int Cost => RunSeed.UsesResourceEconomy && resourceToUnlock ? resourceToUnlock.UnlockCost : cost;
     public ResourceDefinition ResourceToUnlock => resourceToUnlock;
 
     public bool IsUnlocked =>
@@ -29,7 +29,7 @@ public class ResourceUnlockUpgrade : MonoBehaviour
         if (IsUnlocked)
             return false;
 
-        if (!playerCurrency.TrySpendCoins(cost))
+        if (!playerCurrency.TrySpendCoins(Cost))
             return false;
 
         resourceUnlockSystem.Unlock(resourceToUnlock);

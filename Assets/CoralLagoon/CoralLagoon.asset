@@ -15,11 +15,15 @@ MonoBehaviour:
   displayName: Coral Lagoon
   clusterDefinitions:
   - prefab: {fileID: 2468233373066405769, guid: 3e8f2875848ae6740862ae446f630907, type: 3}
-    minCount: 6
-    maxCount: 7
+    minCount: 4
+    maxCount: 5
+    legacyMinCount: 6
+    legacyMaxCount: 7
   - prefab: {fileID: 8456550972283749273, guid: f4227a60af12fa64989f4aa8375295d9, type: 3}
-    minCount: 5
-    maxCount: 6
+    minCount: 4
+    maxCount: 5
+    legacyMinCount: 5
+    legacyMaxCount: 6
   minimapColor: {r: 0.15686275, g: 0.78039217, b: 0.8117647, a: 1}
   groundMaterial: {fileID: 2100000, guid: 3da42c8c47fb08549bbd105370dbac71, type: 2}
   decorations:

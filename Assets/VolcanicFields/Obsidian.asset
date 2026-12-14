@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Obsidian
   saveId: obsidian
-  baseSellValue: 8
+  baseSellValue: 16
+  legacySellValue: 8
+  unlockCost: 65
+  standard: {health: 18, minDrops: 4, maxDrops: 6}
+  small: {health: 14, minDrops: 3, maxDrops: 4}
+  large: {health: 22, minDrops: 6, maxDrops: 8}
   carryInRows: 1
   stackVisualPrefab: {fileID: 2028023881883197815, guid: dce37ac1ce1df184591f0ebd553a3079, type: 3}
   groundPiecePrefab: {fileID: 2651497399681047002, guid: 2ce52e4e6ede15d41927a8adb6e4582a, type: 3}

@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Peat
   saveId: peat
-  baseSellValue: 4
+  baseSellValue: 6
+  legacySellValue: 4
+  unlockCost: 45
+  standard: {health: 6, minDrops: 3, maxDrops: 5}
+  small: {health: 4, minDrops: 2, maxDrops: 3}
+  large: {health: 8, minDrops: 5, maxDrops: 7}
   stackVisualPrefab: {fileID: 4691185391299281221, guid: c4584980bf73d754cb06060db67d8758, type: 3}
   groundPiecePrefab: {fileID: 8483329668696818453, guid: ab1126d2084ffe0458521311cba70034, type: 3}
   harvestToolPrefab: {fileID: 5514795794396368843, guid: 992570687ff86024cae699f6ee66c3e3, type: 3}

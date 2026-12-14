@@ -17,6 +17,11 @@ public class ExpansionSystem : MonoBehaviour
     private readonly Dictionary<Vector2Int, RegionOffer> offers = new();
     private readonly List<SavedExpansion> expansions = new();
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    public List<RegionData> DebugBiomes(RegionOffer offer) =>
+        candidateGenerator.DebugBiomes(RunSeed.OfferSeed(offer.Coordinates, offer.RerollIndex));
+#endif
+
     public int ExpansionCount => expansions.Count;
     public event Action WorldChanged;
 
@@ -50,6 +55,16 @@ public class ExpansionSystem : MonoBehaviour
             if (offer.Candidates[index] == data)
                 selectedIndex = index;
         }
+        var saved = new SavedExpansion(new SavedOffer(coordinates, offer.RerollIndex), selectedIndex);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (selectedIndex < 0 && DeveloperPanel.AllBiomes)
+        {
+            var match = DebugBiomes(offer).Find(x => x.Biome == data.Biome && x.Seed == data.Seed);
+            if (match == null) return false;
+            saved.debugBiome = match.Biome.name;
+        }
+        else
+#endif
         if (selectedIndex < 0)
             return false;
 
@@ -77,7 +92,7 @@ public class ExpansionSystem : MonoBehaviour
             return false;
         }
 
-        expansions.Add(new SavedExpansion(new SavedOffer(coordinates, offer.RerollIndex), selectedIndex));
+        expansions.Add(saved);
         offers.Remove(key);
         WorldChanged?.Invoke();
 
@@ -172,6 +187,15 @@ public class ExpansionSystem : MonoBehaviour
                 return false;
 
             RegionOffer offer = GenerateOffer(saved);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (!string.IsNullOrEmpty(expansion.debugBiome))
+            {
+                var match = DebugBiomes(offer).Find(x => x.Biome.name == expansion.debugBiome);
+                if (match == null) return false;
+                selections.Add(match);
+                continue;
+            }
+#endif
             if (expansion.candidateIndex < 0 || expansion.candidateIndex >= offer.Candidates.Count)
                 return false;
             selections.Add(offer.Candidates[expansion.candidateIndex]);

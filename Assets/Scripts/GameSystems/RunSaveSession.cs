@@ -24,6 +24,8 @@ public sealed class RunSaveSession : MonoBehaviour
     private float nextSave;
     private bool ready;
     private bool completionWritten;
+    private string runId;
+    public bool RewardSaved { get; private set; }
     private bool saveRequested;
     private bool lastSaveSucceeded;
 
@@ -66,8 +68,8 @@ public sealed class RunSaveSession : MonoBehaviour
             Restore(snapshot);
         }
 
+        runId = string.IsNullOrEmpty(snapshot?.runId) ? Guid.NewGuid().ToString("N") : snapshot.runId;
         ready = true;
-        run.GameCompleted += Save;
         run.StarterWoodRegrew += RequestSave;
         expansion.WorldChanged += RequestSave;
         rerolls.RerollsChanged += OnRerollsChanged;
@@ -101,7 +103,6 @@ public sealed class RunSaveSession : MonoBehaviour
     {
         if (run != null)
         {
-            run.GameCompleted -= Save;
             run.StarterWoodRegrew -= RequestSave;
         }
         if (expansion != null)
@@ -130,7 +131,6 @@ public sealed class RunSaveSession : MonoBehaviour
         foreach (SavedAmount entry in snapshot.inventory)
         {
             if (string.IsNullOrEmpty(entry.id) || !resourcesById.TryGetValue(entry.id, out ResourceDefinition resource) ||
-                entry.amount <= 0 || entry.amount > inventory.MaxCapacity - inventory.TotalAmount ||
                 !inventory.TryAddResource(resource, entry.amount))
                 continue;
 
@@ -257,12 +257,15 @@ public sealed class RunSaveSession : MonoBehaviour
         nextSave = Time.unscaledTime + SaveInterval;
         if (run.IsCompleted)
         {
-            lastSaveSucceeded = completionWritten = RunSaveStore.Write(new RunSaveData { completed = true });
+            RewardSaved = PlayerProfile.TryRewardCompletion(RunSaveStore.ProfileDirectory, runId);
+            lastSaveSucceeded = completionWritten = RewardSaved &&
+                RunSaveStore.Write(new RunSaveData { completed = true, runId = runId });
             return;
         }
 
         var snapshot = new RunSaveData
         {
+            runId = runId,
             seed = run.Seed,
             elapsedSeconds = run.ElapsedSeconds,
             position = player.transform.position,

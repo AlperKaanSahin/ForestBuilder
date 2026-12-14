@@ -12,7 +12,17 @@ public class PlayerInventory : MonoBehaviour
     public int MaxCapacity => maxCapacity;
     public IReadOnlyDictionary<ResourceDefinition, int> Resources => resources;
     public int TotalAmount => GetTotalAmount();
-    public bool IsFull => TotalAmount >= maxCapacity;
+    public int UsedCapacity
+    {
+        get
+        {
+            int used = 0;
+            foreach (var entry in resources)
+                used += entry.Key.CarryWeight * entry.Value;
+            return used;
+        }
+    }
+    public bool IsFull => UsedCapacity >= maxCapacity;
 
     public event Action InventoryChanged;
 
@@ -26,7 +36,7 @@ public class PlayerInventory : MonoBehaviour
         if (resource == null || amount <= 0)
             return false;
 
-        if (TotalAmount + amount > maxCapacity)
+        if (amount > (maxCapacity - UsedCapacity) / resource.CarryWeight)
             return false;
 
         if (resources.ContainsKey(resource))
@@ -42,7 +52,7 @@ public class PlayerInventory : MonoBehaviour
 
         Debug.Log(
             $"{resource.DisplayName}: {resources[resource]} | " +
-            $"Inventory: {TotalAmount}/{maxCapacity}"
+            $"Inventory: {UsedCapacity}/{maxCapacity}"
         );
 
         return true;

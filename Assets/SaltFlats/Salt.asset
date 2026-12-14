@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Salt Crystal
   saveId: salt_crystal
-  baseSellValue: 6
+  baseSellValue: 4
+  legacySellValue: 6
+  unlockCost: 60
+  standard: {health: 5, minDrops: 5, maxDrops: 7}
+  small: {health: 3, minDrops: 3, maxDrops: 5}
+  large: {health: 7, minDrops: 7, maxDrops: 9}
   stackVisualPrefab: {fileID: 2142972235213144631, guid: 7c74db62d2f319b4bacc3ecbe00fe0bb, type: 3}
   groundPiecePrefab: {fileID: 5867182240187981359, guid: b09eb3ce09629124c806250a3e4c291d, type: 3}
   harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}

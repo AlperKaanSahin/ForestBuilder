@@ -10,7 +10,7 @@ public sealed class UpgradeMenuResourceList : MonoBehaviour
     private struct Offer
     {
         public ResourceDefinition resource;
-        [Min(0)] public int price;
+        [Min(0), Tooltip("Legacy runs (v1-9)")] public int price;
     }
 
     [SerializeField] private TMP_Text title;

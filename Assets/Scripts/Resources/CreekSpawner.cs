@@ -24,8 +24,8 @@ public sealed class CreekSpawner : MonoBehaviour, IClusterResourceSource
                 RockResource clay = Instantiate(clayPrefab, transform);
                 clay.transform.localPosition = new Vector3(
                     bank * random.Range(2.4f, 3.15f), 0f, (index - 1.5f) * 2.1f + random.Range(-0.3f, 0.3f));
-                clay.Initialize(2, random.Range(0.85f, 1.2f), random);
-                clay.GetComponent<ResourceDropper>().Initialize(random.Range(2, 4));
+                clay.Initialize(RunSeed.UsesResourceEconomy ? clay.Resource.Standard.health : 2, random.Range(0.85f, 1.2f), random);
+                clay.GetComponent<ResourceDropper>().Initialize(RunSeed.UsesResourceEconomy ? clay.Resource.Standard.Roll(random) : random.Range(2, 4));
             }
         }
     }

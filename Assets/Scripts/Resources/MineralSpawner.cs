@@ -18,7 +18,7 @@ public class MineralSpawner : MonoBehaviour, IClusterResourceSource
     [SerializeField] private float minScale = 0.8f;
     [SerializeField] private float maxScale = 1.2f;
 
-    [Header("Resource Rewards")]
+    [Header("Legacy rewards (v1-9 only)")]
     [FormerlySerializedAs("smallStoneRange")]
     [SerializeField]
     private Vector2Int smallResourceRange =
@@ -34,7 +34,7 @@ public class MineralSpawner : MonoBehaviour, IClusterResourceSource
     private Vector2Int largeResourceRange =
         new Vector2Int(5, 7);
 
-    [Header("Durability")]
+    [Header("Legacy durability (v1-9 only)")]
     [SerializeField, Min(1)] private int smallHealth = 4;
     [SerializeField, Min(1)] private int mediumHealth = 6;
     [SerializeField, Min(1)] private int largeHealth = 8;
@@ -90,7 +90,13 @@ public class MineralSpawner : MonoBehaviour, IClusterResourceSource
         int health;
         int resourceAmount;
 
-        if (scale < 0.95f)
+        if (RunSeed.UsesResourceEconomy)
+        {
+            var rule = rock.Resource.ForScale(scale, 1.1f);
+            health = rule.health;
+            resourceAmount = rule.Roll(random);
+        }
+        else if (scale < 0.95f)
         {
             health = smallHealth;
             resourceAmount = RandomAmount(smallResourceRange, random);

@@ -42,6 +42,7 @@ public class CarryStackVisual : MonoBehaviour
             transform
         );
 
+        visual.transform.localScale *= resource.CarryScale;
         items.Add(
             new CarryStackItem(resource, visual)
         );
@@ -128,7 +129,10 @@ public class CarryStackVisual : MonoBehaviour
                 float x = (column - (rowCount - 1) * 0.5f) * RowSpacing;
                 position = new Vector3(x + Variation(compactIndex) * .022f,
                     row * RowHeight, -.10f - extension + Variation(compactIndex + 4) * .028f);
-                rotation.y += compactIndex * 47f;
+                // Keep long crystal tips facing away from the backpack.
+                rotation.y += item.Resource.SaveId == "crystal"
+                    ? Variation(compactIndex + 1) * 5f
+                    : compactIndex * 47f;
                 compactIndex++;
             }
             else
@@ -136,12 +140,12 @@ public class CarryStackVisual : MonoBehaviour
                 position = new Vector3(Variation(stackIndex) * .025f,
                     stackHeight, -extension + Variation(stackIndex) * .018f);
                 float height = item.Resource.CarryLayerHeight;
-                stackHeight += height > 0f ? height : verticalSpacing;
+                stackHeight += (height > 0f ? height : verticalSpacing) * item.Resource.CarryScale;
                 stackIndex++;
             }
 
             item.Visual.transform.SetLocalPositionAndRotation(
-                position + item.Resource.CarryPositionOffset,
+                position + item.Resource.CarryPositionOffset * item.Resource.CarryScale,
                 Quaternion.Euler(rotation));
         }
     }

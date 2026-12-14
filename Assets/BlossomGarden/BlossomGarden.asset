@@ -15,8 +15,10 @@ MonoBehaviour:
   displayName: Blossom Garden
   clusterDefinitions:
   - prefab: {fileID: 3343442388119224046, guid: fea6949b7bb444b41924f0a8610e59f9, type: 3}
-    minCount: 11
-    maxCount: 13
+    minCount: 7
+    maxCount: 8
+    legacyMinCount: 11
+    legacyMaxCount: 13
   minimapColor: {r: 0.972549, g: 0.5921569, b: 0.7490196, a: 1}
   groundMaterial: {fileID: 2100000, guid: ea8314f8cd864ac4a9c81c9f8e15205c, type: 2}
   decorations:
