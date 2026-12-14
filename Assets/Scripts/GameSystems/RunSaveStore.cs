@@ -20,7 +20,6 @@ public sealed class RunSaveData
     public int saleBonusRemainder;
     public List<SavedAmount> inventory = new();
     public List<SavedAmount> upgrades = new();
-    public List<string> unlocks = new();
     public List<SavedExpansion> expansions = new();
     public List<SavedOffer> rerolledOffers = new();
     public int availableRerolls;
@@ -167,7 +166,7 @@ public static class RunSaveStore
                 data.elapsedSeconds < 0 || !double.IsFinite(data.elapsedSeconds) ||
                 !float.IsFinite(data.position.x) || !float.IsFinite(data.position.y) ||
                 !float.IsFinite(data.position.z) || !float.IsFinite(data.facing) ||
-                data.inventory == null || data.upgrades == null || data.unlocks == null ||
+                data.inventory == null || data.upgrades == null ||
                 (data.format >= 2 && (data.expansions == null || data.rerolledOffers == null ||
                     data.availableRerolls < 0)) ||
                 (data.format >= 3 && (data.harvestedNodes == null || data.groundPieces == null)))

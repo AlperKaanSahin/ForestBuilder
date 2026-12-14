@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: copper
   baseSellValue: 5
   legacySellValue: 5
-  unlockCost: 45
   standard: {health: 7, minDrops: 3, maxDrops: 5}
   small: {health: 5, minDrops: 2, maxDrops: 3}
   large: {health: 9, minDrops: 5, maxDrops: 6}

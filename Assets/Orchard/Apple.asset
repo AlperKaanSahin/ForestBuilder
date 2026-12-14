@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: apple
   baseSellValue: 4
   legacySellValue: 3
-  unlockCost: 35
   standard: {health: 3, minDrops: 3, maxDrops: 5}
   stackVisualPrefab: {fileID: 950621906858142427, guid: d8b4cb7e38aba294384a2c98452399dc, type: 3}
   groundPiecePrefab: {fileID: 8695513633611986545, guid: 8f9fb1f57c2099e4c8e52125a106f6bf, type: 3}

@@ -13,7 +13,6 @@ public sealed class RunSaveSession : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private CharacterController player;
     [SerializeField] private CarryStackVisual carryStack;
-    [SerializeField] private ResourceUnlockSystem resourceUnlocks;
     [SerializeField] private SellZone sellZone;
     [SerializeField] private ResourceValueCalculator sales;
     [SerializeField] private ResourceDefinition[] resources;
@@ -120,12 +119,6 @@ public sealed class RunSaveSession : MonoBehaviour
                 if (entry.id == upgrade.GetType().Name)
                     upgrade.RestoreLevel(entry.amount);
             }
-        }
-
-        foreach (string id in snapshot.unlocks)
-        {
-            if (!string.IsNullOrEmpty(id) && resourcesById.TryGetValue(id, out ResourceDefinition resource))
-                resourceUnlocks.Unlock(resource);
         }
 
         foreach (SavedAmount entry in snapshot.inventory)
@@ -290,11 +283,6 @@ public sealed class RunSaveSession : MonoBehaviour
             snapshot.inventory.Add(new SavedAmount(item.Key.SaveId, item.Value));
         foreach (RepeatableUpgrade upgrade in upgrades)
             snapshot.upgrades.Add(new SavedAmount(upgrade.GetType().Name, upgrade.CurrentLevel));
-        foreach (ResourceDefinition resource in resources)
-        {
-            if (resourceUnlocks.IsUnlocked(resource))
-                snapshot.unlocks.Add(resource.SaveId);
-        }
 
         lastSaveSucceeded = RunSaveStore.Write(snapshot);
     }

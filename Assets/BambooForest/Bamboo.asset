@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: bamboo
   baseSellValue: 2
   legacySellValue: 3
-  unlockCost: 35
   standard: {health: 3, minDrops: 6, maxDrops: 10}
   stackVisualPrefab: {fileID: 2842026158536419893, guid: b7dbdb433a79fc048ba97002425f4776, type: 3}
   groundPiecePrefab: {fileID: 7406589982253524912, guid: 37aa2ffbf666adc4e9d4e4fba5c7aaf3, type: 3}

@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: cherry
   baseSellValue: 5
   legacySellValue: 3
-  unlockCost: 35
   standard: {health: 3, minDrops: 2, maxDrops: 5}
   stackVisualPrefab: {fileID: 6556066916258742409, guid: 622af251b49a8454e8afeade7fd41095, type: 3}
   groundPiecePrefab: {fileID: 3992728709460840292, guid: 0fd175384d90e0f40af5e72f3764f45e, type: 3}

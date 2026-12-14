@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: gypsum
   baseSellValue: 8
   legacySellValue: 6
-  unlockCost: 60
   standard: {health: 8, minDrops: 3, maxDrops: 5}
   small: {health: 6, minDrops: 2, maxDrops: 3}
   large: {health: 10, minDrops: 5, maxDrops: 7}

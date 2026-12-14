@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: salt_crystal
   baseSellValue: 4
   legacySellValue: 6
-  unlockCost: 60
   standard: {health: 5, minDrops: 5, maxDrops: 7}
   small: {health: 3, minDrops: 3, maxDrops: 5}
   large: {health: 7, minDrops: 7, maxDrops: 9}

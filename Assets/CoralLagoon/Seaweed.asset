@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: seaweed
   baseSellValue: 3
   legacySellValue: 11
-  unlockCost: 85
   standard: {health: 2, minDrops: 2, maxDrops: 5}
   small: {health: 1, minDrops: 1, maxDrops: 2}
   large: {health: 3, minDrops: 5, maxDrops: 6}

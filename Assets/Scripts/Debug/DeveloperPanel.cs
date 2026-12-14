@@ -21,10 +21,7 @@ public class DeveloperPanel : MonoBehaviour
     [Header("Progression")]
     [SerializeField] private RerollSystem rerollSystem;
 
-    [SerializeField] private ResourceUnlockSystem resourceUnlockSystem;
-    [SerializeField] private ResourceDefinition stoneResource;
-
-    [Header("Developer Resource Unlocks")]
+    [Header("Resource Spawning")]
     [SerializeField]
     private ResourceDefinition[] allResources;
 
@@ -245,67 +242,6 @@ public class DeveloperPanel : MonoBehaviour
     {
         rerollSystem?.GrantRerolls(5);
     }
-
-    //Unlock System
-    public void UnlockStone()
-    {
-        if (resourceUnlockSystem == null || stoneResource == null)
-        {
-            Debug.LogWarning("Stone unlock references are missing.");
-            return;
-        }
-
-        if (resourceUnlockSystem.IsUnlocked(stoneResource))
-        {
-            Debug.Log("Stone is already unlocked.");
-            return;
-        }
-
-        if (resourceUnlockSystem.Unlock(stoneResource))
-        {
-            Debug.Log("Stone unlocked through Developer Panel.");
-        }
-    }
-
-    public void UnlockAllResources()
-    {
-        if (resourceUnlockSystem == null)
-        {
-            Debug.LogWarning(
-                "ResourceUnlockSystem reference is missing."
-            );
-            return;
-        }
-
-        if (allResources == null || allResources.Length == 0)
-        {
-            Debug.LogWarning(
-                "No resources assigned to Developer Panel."
-            );
-            return;
-        }
-
-        int unlockedCount = 0;
-
-        foreach (ResourceDefinition resource in allResources)
-        {
-            if (resource == null)
-                continue;
-
-            if (resourceUnlockSystem.IsUnlocked(resource))
-                continue;
-
-            if (resourceUnlockSystem.Unlock(resource))
-            {
-                unlockedCount++;
-            }
-        }
-
-        Debug.Log(
-            $"Developer Panel: {unlockedCount} resources unlocked."
-        );
-    }
-
 
 #endif
 }

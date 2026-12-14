@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: wheat
   baseSellValue: 2
   legacySellValue: 3
-  unlockCost: 25
   standard: {health: 1, minDrops: 2, maxDrops: 4}
   carryInRows: 1
   stackVisualPrefab: {fileID: 1534390155407980004, guid: 899e306b92213c24d80888fb6c991b11, type: 3}

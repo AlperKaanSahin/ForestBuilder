@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: turquoise
   baseSellValue: 20
   legacySellValue: 6
-  unlockCost: 60
   standard: {health: 11, minDrops: 2, maxDrops: 3}
   small: {health: 8, minDrops: 1, maxDrops: 2}
   large: {health: 14, minDrops: 3, maxDrops: 4}

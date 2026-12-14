@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: coconut
   baseSellValue: 7
   legacySellValue: 6
-  unlockCost: 65
   standard: {health: 2, minDrops: 1, maxDrops: 2}
   small: {health: 1, minDrops: 1, maxDrops: 1}
   large: {health: 3, minDrops: 2, maxDrops: 3}

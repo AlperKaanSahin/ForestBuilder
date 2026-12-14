@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: banana
   baseSellValue: 3
   legacySellValue: 3
-  unlockCost: 35
   standard: {health: 3, minDrops: 4, maxDrops: 7}
   stackVisualPrefab: {fileID: 7255010264699876712, guid: e251478a8668a714cbebc67982f922b3, type: 3}
   groundPiecePrefab: {fileID: 9085804059881838578, guid: 19b4acfddbbbfd2488a9f54a40f41dc4, type: 3}

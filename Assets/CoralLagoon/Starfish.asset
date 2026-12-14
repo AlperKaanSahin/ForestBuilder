@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: starfish
   baseSellValue: 13
   legacySellValue: 11
-  unlockCost: 85
   standard: {health: 2, minDrops: 1, maxDrops: 1}
   stackVisualPrefab: {fileID: 2264490576025061622, guid: ab5c54d16b92a6740b605c69c97ea113, type: 3}
   groundPiecePrefab: {fileID: 6188144575797377729, guid: 806339efa426e9049b848c9861216974, type: 3}

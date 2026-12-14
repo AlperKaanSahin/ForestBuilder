@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: pine_cone
   baseSellValue: 4
   legacySellValue: 4
-  unlockCost: 55
   standard: {health: 1, minDrops: 1, maxDrops: 2}
   small: {health: 1, minDrops: 1, maxDrops: 1}
   large: {health: 1, minDrops: 2, maxDrops: 3}

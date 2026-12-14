@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: peat
   baseSellValue: 6
   legacySellValue: 4
-  unlockCost: 45
   standard: {health: 6, minDrops: 3, maxDrops: 5}
   small: {health: 4, minDrops: 2, maxDrops: 3}
   large: {health: 8, minDrops: 5, maxDrops: 7}

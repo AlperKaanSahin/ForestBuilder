@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: chestnut
   baseSellValue: 3
   legacySellValue: 4
-  unlockCost: 45
   standard: {health: 2, minDrops: 3, maxDrops: 5}
   small: {health: 1, minDrops: 2, maxDrops: 3}
   large: {health: 3, minDrops: 5, maxDrops: 6}

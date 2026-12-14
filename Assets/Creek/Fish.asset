@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: fish
   baseSellValue: 12
   legacySellValue: 6
-  unlockCost: 50
   standard: {health: 6, minDrops: 1, maxDrops: 3}
   carryInRows: 1
   stackVisualPrefab: {fileID: 8952534318780845447, guid: 5b6ca74d587cbee4c8effc185b212074, type: 3}

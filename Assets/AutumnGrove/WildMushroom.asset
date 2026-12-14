@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: wild_mushroom
   baseSellValue: 6
   legacySellValue: 5
-  unlockCost: 45
   standard: {health: 1, minDrops: 1, maxDrops: 1}
   carryInRows: 1
   stackVisualPrefab: {fileID: 6127724602030884323, guid: 0c5bf6ce4c17e1a4baef947cdb27b585, type: 3}

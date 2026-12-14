@@ -12,8 +12,6 @@ public class ResourceHarvester : MonoBehaviour
     public float SwingProgress => Mathf.Clamp01(harvestTimer / Mathf.Max(0.01f, harvestInterval));
     public float LastHitTime { get; private set; } = float.NegativeInfinity;
 
-    [SerializeField] private ResourceUnlockSystem resourceUnlockSystem;
-
     private readonly List<ResourceNode> resourcesInRange =
         new List<ResourceNode>();
 
@@ -118,5 +116,5 @@ public class ResourceHarvester : MonoBehaviour
     }
 
     private bool CanHarvest(ResourceNode resource) =>
-        resourceUnlockSystem.IsUnlocked(resource.Resource) && resource.CanHarvestFrom(transform.position);
+        resource.CanHarvestFrom(transform.position);
 }
