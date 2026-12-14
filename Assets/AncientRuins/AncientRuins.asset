@@ -36,6 +36,26 @@ MonoBehaviour:
   - prefab: {fileID: 6170508949300347777, guid: 605433bf4a54ec64881912d8e78dfbb6, type: 3}
     count: 105
     scale: 1.13
+  - prefab: {fileID: 4816153633740159680, guid: e708144085ff2974e99168d5af162a70, type: 3}
+    count: 2
+    scale: 0.95
+    clearanceRadius: 2.55
+  - prefab: {fileID: 8775698292330780751, guid: 0b0cf6946e52f49458b0278e16e5a486, type: 3}
+    count: 2
+    scale: 0.95
+    clearanceRadius: 2.55
+  - prefab: {fileID: 1196009173520748734, guid: 2078d082fca5ce1489e0c0dcef3f5b68, type: 3}
+    count: 4
+    scale: 0.95
+    clearanceRadius: 2.55
+  - prefab: {fileID: 8366627314676823296, guid: bcd7e6f11f8fc244db112f7da271bf89, type: 3}
+    count: 4
+    scale: 0.95
+    clearanceRadius: 2.55
+  - prefab: {fileID: 1513404346251677312, guid: be508f0264cdb5946847c1d9664691a5, type: 3}
+    count: 4
+    scale: 0.95
+    clearanceRadius: 2.55
   decorationPatchCount: 0
   decorationPatchRadius: 4
   selectionWeight: 1

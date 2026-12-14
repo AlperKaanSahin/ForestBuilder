@@ -73,11 +73,17 @@ public struct SavedExpansion
 {
     public SavedOffer offer;
     public int candidateIndex;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    public string debugBiome;
+#endif
 
     public SavedExpansion(SavedOffer offer, int candidateIndex)
     {
         this.offer = offer;
         this.candidateIndex = candidateIndex;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        debugBiome = null;
+#endif
     }
 }
 

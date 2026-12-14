@@ -28,6 +28,8 @@ public class DeveloperPanel : MonoBehaviour
     [SerializeField]
     private ResourceDefinition[] allResources;
 
+    [SerializeField] private ResourceNode[] harvestPrefabs;
+
     public PlayerCurrency Currency => playerCurrency;
 
     public RepeatableUpgrade MovementSpeedUpgrade => movementSpeedUpgrade;
@@ -140,6 +142,69 @@ public class DeveloperPanel : MonoBehaviour
     }
 
     public ResourceDefinition[] AvailableResources => allResources;
+
+    public static bool AllBiomes { get; set; } = true;
+
+    private int spawnSeed;
+
+    public int SpawnNodes(ResourceDefinition resource, int amount)
+    {
+        var pickup = FindFirstObjectByType<ResourcePickup>();
+        if (!pickup || !resource || harvestPrefabs == null) return 0;
+        var prefab = System.Array.Find(harvestPrefabs, n => n && n.Resource == resource);
+        if (!prefab) return 0;
+
+        Transform player = pickup.transform;
+        int spawned = 0;
+        int requested = Mathf.Clamp(amount, 1, 10);
+        for (int i = 0; i < 24 && spawned < requested; i++)
+        {
+            float angle = i < 8 ? i * 45f : (i - 8) * 22.5f;
+            Vector3 direction = Quaternion.Euler(0, angle, 0) * player.forward;
+            Vector3 origin = player.position + direction * (i < 8 ? 4f : 8f) + Vector3.up * 4f;
+            if (!Physics.Raycast(origin, Vector3.down, out var hit, 8f,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ||
+                !hit.collider.CompareTag("Ground"))
+                continue;
+
+            bool blocked = false;
+            foreach (var collider in Physics.OverlapSphere(hit.point + Vector3.up * .6f, 1.35f,
+                         Physics.AllLayers, QueryTriggerInteraction.Collide))
+            {
+                if (collider.CompareTag("Ground")) continue;
+                if (collider.isTrigger && !collider.GetComponentInParent<ResourceNode>()) continue;
+                blocked = true;
+                break;
+            }
+            if (blocked) continue;
+
+            var node = Instantiate(prefab, hit.point, Quaternion.identity);
+            var random = new SeededRandom(++spawnSeed);
+            var rule = resource.Standard;
+            switch (node)
+            {
+                case FishingSpot fish:
+                    fish.Initialize(random);
+                    break;
+                case CropResource crop:
+                    crop.Initialize(random);
+                    break;
+                case TreeResource tree:
+                    tree.Initialize(rule.health, 1f, random);
+                    tree.GetComponent<ResourceDropper>().Initialize(rule.Roll(random));
+                    break;
+                case RockResource rock:
+                    rock.Initialize(rule.health, 1f, random);
+                    rock.GetComponent<ResourceDropper>().Initialize(rule.Roll(random));
+                    break;
+                default:
+                    Destroy(node.gameObject);
+                    return spawned;
+            }
+            spawned++;
+        }
+        return spawned;
+    }
 
     public int SpawnPieces(ResourceDefinition resource, int amount)
     {

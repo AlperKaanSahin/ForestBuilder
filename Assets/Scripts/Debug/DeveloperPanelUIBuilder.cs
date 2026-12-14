@@ -123,6 +123,16 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
         CreateButton(testingRow, "MAX ALL UPGRADES", 300,
             developerPanel.MaxAllUpgrades);
 
+        Button biomes = null;
+        string Label() => DeveloperPanel.AllBiomes ? "BIOMES: ALL" : "BIOMES: NORMAL";
+        biomes = CreateButton(testingRow, Label(), 300, () =>
+        {
+            DeveloperPanel.AllBiomes = !DeveloperPanel.AllBiomes;
+            biomes.GetComponentInChildren<TMP_Text>(true).text = Label();
+            var selection = FindFirstObjectByType<RegionSelectionUI>(FindObjectsInactive.Include);
+            if (selection) selection.RefreshDebugMode();
+        });
+
         BuildSpawner();
         SubscribeToEvents();
         RefreshValues();
@@ -140,12 +150,16 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
         const int pageSize = 12;
         int pages = (resources.Length + pageSize - 1) / pageSize;
         int amount = 1;
+        bool harvest = true;
         TMP_Text status = CreateLabel(panelRoot, "SPAWN", 23, 38, FontStyles.Bold);
         var controls = CreateRow("SpawnControls");
         var slots = new Button[pageSize];
+        Button mode = null;
+        mode = CreateButton(controls, "HARVEST", 152, () => { harvest = !harvest; Refresh(); });
         void Refresh()
         {
-            status.text = $"SPAWN   {page + 1}/{pages}     •     {amount} per click";
+            mode.GetComponentInChildren<TMP_Text>(true).text = harvest ? "HARVEST" : "PIECES";
+            status.text = $"SPAWN   {page + 1}/{pages}     |     {amount} per click";
             for (int i = 0; i < slots.Length; i++)
             {
                 int index = page * pageSize + i;
@@ -155,10 +169,10 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
             }
         }
 
-        CreateButton(controls, "PREV", 116, () => { page = (page + pages - 1) % pages; Refresh(); });
-        CreateButton(controls, "NEXT", 116, () => { page = (page + 1) % pages; Refresh(); });
+        CreateButton(controls, "PREV", 94, () => { page = (page + pages - 1) % pages; Refresh(); });
+        CreateButton(controls, "NEXT", 94, () => { page = (page + 1) % pages; Refresh(); });
         foreach (int count in new[] { 1, 5, 10 })
-            CreateButton(controls, "x" + count, 109, () => { amount = count; Refresh(); });
+            CreateButton(controls, "x" + count, 78, () => { amount = count; Refresh(); });
 
         for (int row = 0; row < 4; row++)
         {
@@ -172,9 +186,10 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
                     if (index >= resources.Length)
                         return;
                     var resource = resources[index];
-                    int count = developerPanel.SpawnPieces(resource, amount);
+                    int count = harvest ? developerPanel.SpawnNodes(resource, amount)
+                                        : developerPanel.SpawnPieces(resource, amount);
                     status.text = count > 0
-                        ? $"SPAWN   {page + 1}/{pages}     •     {resource.DisplayName} x{count}"
+                        ? $"SPAWN   {page + 1}/{pages}     |     {resource.DisplayName} x{count}"
                         : "No clear ground nearby";
                 });
             }

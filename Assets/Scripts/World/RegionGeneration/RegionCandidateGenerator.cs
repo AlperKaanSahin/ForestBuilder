@@ -7,6 +7,20 @@ public class RegionCandidateGenerator : MonoBehaviour
     [SerializeField] private RegionGenerationSettings settings;
     [SerializeField, Min(1)] private int candidateCount = 3;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    public List<RegionData> DebugBiomes(int seed)
+    {
+        var result = new List<RegionData>();
+        var random = new SeededRandom(seed);
+        foreach (var biome in settings.Biomes)
+        {
+            if (biome != null)
+                result.Add(new RegionData(biome, 1, random.NextSeed(), null));
+        }
+        return result;
+    }
+#endif
+
     public List<RegionData> GenerateCandidates(int tier, int seed)
     {
         List<RegionData> candidates = new();

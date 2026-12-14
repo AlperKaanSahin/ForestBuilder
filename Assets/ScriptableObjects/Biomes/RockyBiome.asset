@@ -32,7 +32,7 @@ MonoBehaviour:
   - prefab: {fileID: 8783306491908617939, guid: b376b906ba324c668c742860ca651af4, type: 3}
     count: 8
     scale: 0.45
-  - prefab: {fileID: 4836299451143512438, guid: 92eff41e1f7814e49a962636ca8a67a2, type: 3}
+  - prefab: {fileID: 8720730384586080180, guid: b6b0aee9d1678b5499c7e3f910031b79, type: 3}
     count: 6
     scale: 0.65
   decorationPatchCount: 5

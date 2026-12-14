@@ -129,7 +129,10 @@ public class CarryStackVisual : MonoBehaviour
                 float x = (column - (rowCount - 1) * 0.5f) * RowSpacing;
                 position = new Vector3(x + Variation(compactIndex) * .022f,
                     row * RowHeight, -.10f - extension + Variation(compactIndex + 4) * .028f);
-                rotation.y += compactIndex * 47f;
+                // Keep long crystal tips facing away from the backpack.
+                rotation.y += item.Resource.SaveId == "crystal"
+                    ? Variation(compactIndex + 1) * 5f
+                    : compactIndex * 47f;
                 compactIndex++;
             }
             else
