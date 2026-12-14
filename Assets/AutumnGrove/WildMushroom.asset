@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Wild Mushroom
   saveId: wild_mushroom
-  baseSellValue: 5
+  baseSellValue: 6
+  legacySellValue: 5
+  unlockCost: 45
+  standard: {health: 1, minDrops: 1, maxDrops: 1}
   carryInRows: 1
   stackVisualPrefab: {fileID: 6127724602030884323, guid: 0c5bf6ce4c17e1a4baef947cdb27b585, type: 3}
   groundPiecePrefab: {fileID: 654481724430801125, guid: 66c232fec6d3a1245acc3b7d739528f7, type: 3}

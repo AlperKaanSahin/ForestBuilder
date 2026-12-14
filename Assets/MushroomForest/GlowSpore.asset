@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Glow Spore
   saveId: glow_spore
-  baseSellValue: 3
+  baseSellValue: 17
+  legacySellValue: 3
+  unlockCost: 35
+  standard: {health: 3, minDrops: 1, maxDrops: 1}
   stackVisualPrefab: {fileID: 8700899037783801113, guid: dab56689b66dc59428ea5c293c2d3503, type: 3}
   groundPiecePrefab: {fileID: 4126713588464403882, guid: 70b6cc33b94f4c04e8de2aa9f0a52840, type: 3}
   harvestToolPrefab: {fileID: 0}

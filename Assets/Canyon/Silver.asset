@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Silver
   saveId: silver
-  baseSellValue: 6
+  baseSellValue: 12
+  legacySellValue: 6
+  unlockCost: 60
+  standard: {health: 9, minDrops: 3, maxDrops: 4}
+  small: {health: 7, minDrops: 2, maxDrops: 3}
+  large: {health: 12, minDrops: 4, maxDrops: 5}
   stackVisualPrefab: {fileID: 7922940243388154666, guid: 4910f35a05701ee488b7f4e075f45a0e, type: 3}
   groundPiecePrefab: {fileID: 1049145168343159332, guid: d8f8a8467f3921d4bbd80f3f8c20533b, type: 3}
   harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}

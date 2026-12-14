@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Wheat
   saveId: wheat
-  baseSellValue: 3
+  baseSellValue: 2
+  legacySellValue: 3
+  unlockCost: 25
+  standard: {health: 1, minDrops: 2, maxDrops: 4}
   carryInRows: 1
   stackVisualPrefab: {fileID: 1534390155407980004, guid: 899e306b92213c24d80888fb6c991b11, type: 3}
   groundPiecePrefab: {fileID: 5773547350619392506, guid: b6d0e0b15431fab49ab94ac96458ec6b, type: 3}

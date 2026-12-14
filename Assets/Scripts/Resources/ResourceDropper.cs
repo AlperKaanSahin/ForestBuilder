@@ -7,6 +7,8 @@ public class ResourceDropper : MonoBehaviour
     [SerializeField] private Rigidbody resourcePiecePrefab;
     [SerializeField] private int dropCount = 1;
 
+    public int DropCount => dropCount;
+
     [Header("Spawn Settings")]
     [SerializeField] private float spawnHeight = 0.7f;
     [SerializeField] private float spawnRadius = 0.4f;

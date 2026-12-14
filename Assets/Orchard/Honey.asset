@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Honey
   saveId: honey
-  baseSellValue: 3
+  baseSellValue: 14
+  legacySellValue: 3
+  unlockCost: 35
+  standard: {health: 5, minDrops: 1, maxDrops: 2}
   stackVisualPrefab: {fileID: 2479326918931219145, guid: 110787f8eef04ae49bc8a2157b3fb3ef, type: 3}
   groundPiecePrefab: {fileID: 7927598388256266268, guid: dd30de0baaf89044fb0333b952e9d278, type: 3}
   harvestToolPrefab: {fileID: 0}

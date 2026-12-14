@@ -37,8 +37,8 @@ public sealed class BambooGroveSpawner : MonoBehaviour, IClusterResourceSource
             ForageResource shoot = Instantiate(shootPrefab, transform);
             shoot.transform.localPosition = new Vector3(side * random.Range(.8f, 1.65f), 0f,
                 random.Range(-1.85f, -1.05f));
-            shoot.Initialize(1, random.Range(.9f, 1.15f), random);
-            shoot.GetComponent<ResourceDropper>().Initialize(1);
+            shoot.Initialize(RunSeed.UsesResourceEconomy ? shoot.Resource.Standard.health : 1, random.Range(.9f, 1.15f), random);
+            shoot.GetComponent<ResourceDropper>().Initialize(RunSeed.UsesResourceEconomy ? shoot.Resource.Standard.Roll(random) : 1);
         }
     }
 }

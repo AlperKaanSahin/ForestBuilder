@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Coconut
   saveId: coconut
-  baseSellValue: 6
+  baseSellValue: 7
+  legacySellValue: 6
+  unlockCost: 65
+  standard: {health: 2, minDrops: 1, maxDrops: 2}
+  small: {health: 1, minDrops: 1, maxDrops: 1}
+  large: {health: 3, minDrops: 2, maxDrops: 3}
   stackVisualPrefab: {fileID: 4835996063563958065, guid: a3c28ba840f14834fa7fbc4beb26b451, type: 3}
   groundPiecePrefab: {fileID: 6279981597837826396, guid: f35e5cc3e5003fe40b36e7275d3da7c5, type: 3}
   harvestToolPrefab: {fileID: 0}

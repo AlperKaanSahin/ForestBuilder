@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Crystal
   saveId: crystal
-  baseSellValue: 13
+  baseSellValue: 22
+  legacySellValue: 13
+  unlockCost: 100
+  standard: {health: 16, minDrops: 2, maxDrops: 4}
+  small: {health: 12, minDrops: 1, maxDrops: 2}
+  large: {health: 20, minDrops: 4, maxDrops: 5}
   stackVisualPrefab: {fileID: 341845810767599889, guid: 145e0aed50be6784cacaf2a5fce862be, type: 3}
   groundPiecePrefab: {fileID: 7214006528348237153, guid: c07decd084c3de9428070674dac0ffeb, type: 3}
   carryRotation: {x: 0, y: 0, z: 90}

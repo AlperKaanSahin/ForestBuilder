@@ -15,6 +15,11 @@ MonoBehaviour:
   displayName: Pine Cone
   saveId: pine_cone
   baseSellValue: 4
+  legacySellValue: 4
+  unlockCost: 55
+  standard: {health: 1, minDrops: 1, maxDrops: 2}
+  small: {health: 1, minDrops: 1, maxDrops: 1}
+  large: {health: 1, minDrops: 2, maxDrops: 3}
   stackVisualPrefab: {fileID: 8418093408210196587, guid: 9701ad6486d44e445b1256eab67bc1b9, type: 3}
   groundPiecePrefab: {fileID: 241013037501164876, guid: 3e846cc79f595154484800925741dc2b, type: 3}
   harvestToolPrefab: {fileID: 0}

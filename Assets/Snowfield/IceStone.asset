@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Ice Stone
   saveId: ice_stone
-  baseSellValue: 6
+  baseSellValue: 5
+  legacySellValue: 6
+  unlockCost: 50
+  standard: {health: 7, minDrops: 5, maxDrops: 8}
+  small: {health: 5, minDrops: 3, maxDrops: 5}
+  large: {health: 9, minDrops: 8, maxDrops: 10}
   carryInRows: 1
   stackVisualPrefab: {fileID: 1766644310684810615, guid: 56dcc0a2619ecc54997639d4042b74b2, type: 3}
   groundPiecePrefab: {fileID: 8674024744393183481, guid: 6df62de5110b50f41b19920d43fbff75, type: 3}

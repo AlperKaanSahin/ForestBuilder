@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Blossom
   saveId: blossom
-  baseSellValue: 3
+  baseSellValue: 7
+  legacySellValue: 3
+  unlockCost: 35
+  standard: {health: 1, minDrops: 1, maxDrops: 1}
   stackVisualPrefab: {fileID: 5158594689263747820, guid: 09a10f42632a1ad4ca8b2dfc3485627d, type: 3}
   groundPiecePrefab: {fileID: 1779396524432991672, guid: bdba1c31bde7bf24d9053f90282db433, type: 3}
   harvestToolPrefab: {fileID: 0}

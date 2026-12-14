@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Turquoise
   saveId: turquoise
-  baseSellValue: 6
+  baseSellValue: 20
+  legacySellValue: 6
+  unlockCost: 60
+  standard: {health: 11, minDrops: 2, maxDrops: 3}
+  small: {health: 8, minDrops: 1, maxDrops: 2}
+  large: {health: 14, minDrops: 3, maxDrops: 4}
   stackVisualPrefab: {fileID: 9160725095264011625, guid: 78bac911ca94a3d49b84b2aff15e62eb, type: 3}
   groundPiecePrefab: {fileID: 8824034237653947012, guid: 516fdbb0decc6f441a639daa14a82d01, type: 3}
   harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}

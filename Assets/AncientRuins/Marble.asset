@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Ancient Marble
   saveId: ancient_marble
-  baseSellValue: 16
+  baseSellValue: 40
+  legacySellValue: 16
+  unlockCost: 100
+  standard: {health: 14, minDrops: 1, maxDrops: 2}
+  small: {health: 10, minDrops: 1, maxDrops: 1}
+  large: {health: 18, minDrops: 2, maxDrops: 2}
   stackVisualPrefab: {fileID: 7972492776185678483, guid: b1fb93d628af39943b662be60a86f560, type: 3}
   groundPiecePrefab: {fileID: 7871089489221606125, guid: 21c30103392a24e4fbcc91232ddb6164, type: 3}
   harvestToolPrefab: {fileID: 5402651216300614618, guid: dd071d37dac5550409711749c4897fde, type: 3}

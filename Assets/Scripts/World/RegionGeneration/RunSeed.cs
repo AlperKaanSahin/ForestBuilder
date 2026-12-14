@@ -4,23 +4,24 @@ using UnityEngine;
 
 public static class RunSeed
 {
-    public const int LatestGenerationVersion = 9;
+    public const int LatestGenerationVersion = 10;
+    public static bool UsesResourceEconomy => GenerationVersion >= 10;
     public static int GenerationVersion { get; private set; } = LatestGenerationVersion;
     // Bit positions are the append-only order in DefaultRegionGenerationSettings.
     // Zero preserves the full generation-specific pool of pre-profile seeds.
     public static int BiomeMask { get; private set; }
     public static string Code => BiomeMask != 0
         ? FormattableString.Invariant($"v{GenerationVersion}:{Value}:{BiomeMask:X5}")
-        : GenerationVersion == LatestGenerationVersion ? Value.ToString(CultureInfo.InvariantCulture)
+        : GenerationVersion == 9 ? Value.ToString(CultureInfo.InvariantCulture)
         : FormattableString.Invariant($"v{GenerationVersion}:{Value}");
 
     public static bool ValidPool(int version, int mask) =>
-        mask == 0 || (version == 9 && (mask & 0x33) == 0x33 && (mask & ~0xFFFFF) == 0);
+        mask == 0 || (version >= 9 && version <= LatestGenerationVersion && (mask & 0x33) == 0x33 && (mask & ~0xFFFFF) == 0);
 
     public static bool TryParse(string code, out int seed, out int version, out int mask)
     {
         seed = mask = 0;
-        version = LatestGenerationVersion;
+        version = 9; // Unversioned codes were issued by v9.
         string[] parts = code.Trim().Split(':');
         if (parts.Length > 3) return false;
         if (parts.Length > 1 && (!parts[0].StartsWith("v", System.StringComparison.Ordinal) ||

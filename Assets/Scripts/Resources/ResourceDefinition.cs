@@ -11,7 +11,36 @@ public class ResourceDefinition : ScriptableObject
     [SerializeField] private string saveId;
 
     [Header("Economy")]
-    [SerializeField] private int baseSellValue = 1;
+    [SerializeField, Min(1)] private int baseSellValue = 1;
+    [SerializeField, HideInInspector] private int legacySellValue;
+    [SerializeField, Min(0)] private int unlockCost;
+
+    [System.Serializable]
+    public struct Harvest
+    {
+        [Min(1)] public int health;
+        [Min(1)] public int minDrops;
+        [Min(1)] public int maxDrops;
+
+        public int Roll(SeededRandom random) =>
+            random.Range(minDrops, Mathf.Max(minDrops, maxDrops) + 1);
+    }
+
+    [Header("Harvest per node")]
+    [SerializeField] private Harvest standard = new Harvest { health = 1, minDrops = 1, maxDrops = 1 };
+    [Tooltip("Trees and mineral spawners only. Zero health uses Standard.")]
+    [SerializeField] private Harvest small;
+    [Tooltip("Trees and mineral spawners only. Zero health uses Standard.")]
+    [SerializeField] private Harvest large;
+
+    public int UnlockCost => unlockCost;
+    public Harvest Standard => standard;
+    public Harvest ForScale(float scale, float largeThreshold)
+    {
+        if (scale < 0.95f && small.health > 0) return small;
+        if (scale >= largeThreshold && large.health > 0) return large;
+        return standard;
+    }
 
     [Header("Visual")]
     [SerializeField] private GameObject stackVisualPrefab;
@@ -36,7 +65,8 @@ public class ResourceDefinition : ScriptableObject
 
     public string DisplayName => displayName;
     public string SaveId => saveId;
-    public int BaseSellValue => baseSellValue;
+    public int BaseSellValue => RunSeed.UsesResourceEconomy || legacySellValue == 0
+        ? baseSellValue : legacySellValue;
     public GameObject StackVisualPrefab => stackVisualPrefab;
     public ResourcePiece GroundPiecePrefab => groundPiecePrefab;
     public GameObject HarvestToolPrefab => harvestToolPrefab;

@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Pumpkin
   saveId: pumpkin
-  baseSellValue: 6
+  baseSellValue: 7
+  legacySellValue: 6
+  unlockCost: 45
+  standard: {health: 3, minDrops: 1, maxDrops: 2}
+  small: {health: 2, minDrops: 1, maxDrops: 1}
+  large: {health: 4, minDrops: 2, maxDrops: 3}
   stackVisualPrefab: {fileID: 4278627688456137974, guid: 49ddd1eef3aa40b44bf5ace6f987493e, type: 3}
   groundPiecePrefab: {fileID: 445262974450712680, guid: a4e767febba360248bee2379c0ae9539, type: 3}
   harvestToolPrefab: {fileID: 0}

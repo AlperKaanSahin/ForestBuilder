@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
   displayName: Pearl
   saveId: pearl
-  baseSellValue: 11
+  baseSellValue: 28
+  legacySellValue: 11
+  unlockCost: 85
+  standard: {health: 5, minDrops: 1, maxDrops: 1}
   carryInRows: 1
   stackVisualPrefab: {fileID: 7917339823309634809, guid: eea97c037f1bf3247bdde6a10a0dd6b7, type: 3}
   groundPiecePrefab: {fileID: 1642552597213043641, guid: f506ae11f5763e445a42b70180bcaa66, type: 3}
