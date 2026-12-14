@@ -24,6 +24,6 @@ public class InventoryCounterUI : MonoBehaviour
     private void UpdateInventoryText()
     {
         inventoryText.text =
-            $"{playerInventory.TotalAmount} / {playerInventory.MaxCapacity}";
+            $"{playerInventory.UsedCapacity} / {playerInventory.MaxCapacity}";
     }
 }

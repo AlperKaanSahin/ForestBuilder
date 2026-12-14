@@ -159,10 +159,13 @@ public class DeveloperPanel : MonoBehaviour
                 continue;
 
             int count = Mathf.Clamp(amount, 1, 10);
+            var box = resource.GroundPiecePrefab.GetComponent<BoxCollider>();
+            var size = box ? Vector3.Scale(box.size, box.transform.localScale) : Vector3.zero;
+            float spacing = Mathf.Max(.35f, Mathf.Max(size.x, size.z) + .05f);
             for (int j = 0; j < count; j++)
             {
-                Vector3 offset = player.right * ((j % 3 - 1) * .35f) +
-                                 Vector3.up * (.5f + .4f * (j / 3));
+                Vector3 offset = player.right * ((j % 3 - 1) * spacing) +
+                                 Vector3.up * (.5f + Mathf.Max(.4f, size.y + .05f) * (j / 3));
                 Instantiate(resource.GroundPiecePrefab, hit.point + offset, Quaternion.identity);
             }
             return count;

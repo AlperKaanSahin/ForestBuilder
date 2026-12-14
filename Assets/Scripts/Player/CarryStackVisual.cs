@@ -42,6 +42,7 @@ public class CarryStackVisual : MonoBehaviour
             transform
         );
 
+        visual.transform.localScale *= resource.CarryScale;
         items.Add(
             new CarryStackItem(resource, visual)
         );
@@ -136,12 +137,12 @@ public class CarryStackVisual : MonoBehaviour
                 position = new Vector3(Variation(stackIndex) * .025f,
                     stackHeight, -extension + Variation(stackIndex) * .018f);
                 float height = item.Resource.CarryLayerHeight;
-                stackHeight += height > 0f ? height : verticalSpacing;
+                stackHeight += (height > 0f ? height : verticalSpacing) * item.Resource.CarryScale;
                 stackIndex++;
             }
 
             item.Visual.transform.SetLocalPositionAndRotation(
-                position + item.Resource.CarryPositionOffset,
+                position + item.Resource.CarryPositionOffset * item.Resource.CarryScale,
                 Quaternion.Euler(rotation));
         }
     }

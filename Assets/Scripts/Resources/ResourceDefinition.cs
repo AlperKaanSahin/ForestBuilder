@@ -38,14 +38,28 @@ public class ResourceDefinition : ScriptableObject
     public Harvest ForScale(float scale, float largeThreshold)
     {
         if (scale < 0.95f && small.health > 0) return small;
-        if (scale >= largeThreshold && large.health > 0) return large;
-        return standard;
+        bool isLarge = scale >= largeThreshold && large.health > 0;
+        var rule = isLarge ? large : standard;
+        // v10 marble used 1-2 drops for medium deposits and 2 for large ones.
+        if (RunSeed.GenerationVersion == 10 && saveId == "ancient_marble")
+        {
+            rule.minDrops = isLarge ? 2 : 1;
+            rule.maxDrops = 2;
+        }
+        return rule;
     }
 
     [Header("Visual")]
     [SerializeField] private GameObject stackVisualPrefab;
     [SerializeField] private ResourcePiece groundPiecePrefab;
     [SerializeField] private GameObject harvestToolPrefab;
+
+    [Header("Carry Settings")]
+    [SerializeField, Min(1)] private int carryWeight = 1;
+    [SerializeField, Min(0.01f)] private float carryScale = 1f;
+
+    public int CarryWeight => RunSeed.GenerationVersion >= 11 ? Mathf.Max(1, carryWeight) : 1;
+    public float CarryScale => RunSeed.GenerationVersion >= 11 ? carryScale : 1f;
 
     [Header("Carry Visual Settings")]
     [SerializeField] private bool carryInRows;

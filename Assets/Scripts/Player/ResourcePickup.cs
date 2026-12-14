@@ -47,10 +47,6 @@ public class ResourcePickup : MonoBehaviour
 
                 resourcePiece.Collect();
             }
-            else
-            {
-                break;
-            }
         }
     }
 }

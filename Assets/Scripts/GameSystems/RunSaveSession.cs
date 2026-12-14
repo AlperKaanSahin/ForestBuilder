@@ -131,7 +131,6 @@ public sealed class RunSaveSession : MonoBehaviour
         foreach (SavedAmount entry in snapshot.inventory)
         {
             if (string.IsNullOrEmpty(entry.id) || !resourcesById.TryGetValue(entry.id, out ResourceDefinition resource) ||
-                entry.amount <= 0 || entry.amount > inventory.MaxCapacity - inventory.TotalAmount ||
                 !inventory.TryAddResource(resource, entry.amount))
                 continue;
 

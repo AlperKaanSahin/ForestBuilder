@@ -19,6 +19,9 @@ public static class LocalSaveCheck
     private static string SavePath => Path.Combine(Application.persistentDataPath,
         SessionState.GetString(SaveNameKey, ""));
     private static int phase;
+    private static int expectedCoins;
+    private static ResourceDefinition Marble => AssetDatabase.LoadAssetAtPath<ResourceDefinition>(
+        "Assets/AncientRuins/Marble.asset");
     private static int seed;
     private static string sharedCode;
     private static string[] firstCards, rerolledCards, secondCards, originalWorld;
@@ -115,8 +118,12 @@ public static class LocalSaveCheck
                     capacity.RestoreLevel(1);
                     var inventory = Object.FindFirstObjectByType<PlayerInventory>();
                     var carry = Object.FindFirstObjectByType<CarryStackVisual>();
-                    AddResource(inventory, carry, "Wood", 3);
+                    AddResource(inventory, carry, "Wood", 4);
                     AddResource(inventory, carry, "Stone", 2);
+                    Require(inventory.TryAddResource(Marble, 3), "Could not load marble.");
+                    for (int i = 0; i < 3; i++) carry.AddResource(Marble);
+                    Require(inventory.UsedCapacity == 21 && !inventory.TryAddResource(Marble, 1),
+                        "Marble must require five free slots.");
                     var controller = Object.FindFirstObjectByType<CharacterController>();
                     controller.enabled = false;
                     controller.transform.SetPositionAndRotation(testPosition, Quaternion.Euler(0f, 71f, 0f));
@@ -156,8 +163,10 @@ public static class LocalSaveCheck
                     Require(RunSeed.Code == sharedCode, "Continue changed pool.");
                     Require(run.Seed == seed && run.CurrentCoins == SavedCoins && run.ElapsedSeconds >= 42.375,
                         "Continue did not restore seed, coins and elapsed time.");
-                    Require(Object.FindFirstObjectByType<PlayerInventory>().TotalAmount == 5 &&
-                        Object.FindFirstObjectByType<CarryStackVisual>().Count == 5 &&
+                    var bag = Object.FindFirstObjectByType<PlayerInventory>();
+                    var stack = Object.FindFirstObjectByType<CarryStackVisual>();
+                    Require(bag.TotalAmount == 9 && bag.GetAmount(Marble) == 3 && bag.UsedCapacity == 21 &&
+                        bag.MaxCapacity == 25 && stack.Count == 9 &&
                         Object.FindFirstObjectByType<CarryCapacityUpgrade>(FindObjectsInactive.Include).CurrentLevel == 1,
                         "Continue did not restore inventory, visual stack or capacity upgrade.");
                     var player = Object.FindFirstObjectByType<CharacterController>().transform;
@@ -177,6 +186,7 @@ public static class LocalSaveCheck
                         destinationRegion.GeneratedNodes[damagedNodeIndex].RemainingHealth == damagedHealth,
                         "The partially harvested node recovered health after Continue.");
                     VerifyGroundPieces(RunSaveStore.Load());
+                    VerifyMarble(stack, player.position);
                     VerifyRestoredPickup(run, player.position);
                     var restoredOffer = restored.GetOrCreateOffer(FrontierHex);
                     Require(restoredOffer.RerollIndex == 1 && expectedOffer.SequenceEqual(OfferSignature(restoredOffer)) &&
@@ -187,10 +197,20 @@ public static class LocalSaveCheck
                     Require(restored.TryReroll(FrontierHex) && restoredOffer.RerollIndex == 2 &&
                         nextCandidates.Select(CardSignature).SequenceEqual(OfferSignature(restoredOffer)),
                         "The next reroll after Continue diverged.");
+                    expectedCoins = run.CurrentCoins + bag.Resources.Sum(e => e.Key.BaseSellValue * e.Value);
+                    var shop = Object.FindFirstObjectByType<SellZone>().GetComponent<BoxCollider>();
+                    var motor = player.GetComponent<CharacterController>();
+                    motor.enabled = false;
+                    player.position = shop.bounds.center;
+                    motor.enabled = true;
                     run.gameObject.SendMessage("OnApplicationFocus", true);
                     phase++;
                     break;
-                case 4 when run != null && run.ElapsedSeconds > 42.375:
+                case 4 when run != null && run.ElapsedSeconds > 42.375 && run.CurrentCoins >= expectedCoins:
+                    Require(run.CurrentCoins == expectedCoins &&
+                        Object.FindFirstObjectByType<PlayerInventory>().UsedCapacity == 0,
+                        "Sale did not free the weighted capacity or paid per slot.");
+                    Debug.Log("Marble check passed: 21/25 restored, pickup, scale, drop and sale.");
                     SceneManager.LoadSceneAsync("MainMenu");
                     phase++;
                     break;
@@ -287,6 +307,36 @@ public static class LocalSaveCheck
                 Vector3.Distance(actual.visualScale, expected.visualScale) < 0.001f),
                 "A ground piece changed state when restored.");
         }
+    }
+
+    private static void VerifyMarble(CarryStackVisual stack, Vector3 position)
+    {
+        var marble = Marble;
+        var visuals = stack.GetComponentsInChildren<Transform>()
+            .Where(t => t.name == marble.StackVisualPrefab.name + "(Clone)").ToArray();
+        Require(visuals.Length == 3 && visuals.All(t =>
+            t.localScale == marble.StackVisualPrefab.transform.localScale * 1.5f), "Marble carry scale changed.");
+        var vein = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/AncientRuins/MarbleVein.prefab"));
+        vein.GetComponent<ResourceCluster>().SpawnResources(12345);
+        var deposits = vein.GetComponentsInChildren<ResourceNode>().Where(n => n.Resource == marble).ToArray();
+        Require(deposits.Length > 0 && deposits.All(n => n.GetComponent<ResourceDropper>().DropCount == 1),
+            "Expected one marble per deposit.");
+        deposits[0].TakeDamage(deposits[0].InitialHealth);
+        vein.SetActive(false);
+        Object.Destroy(vein);
+        var drop = Object.FindObjectsByType<ResourcePiece>(FindObjectsSortMode.None).Single(p => p.Resource == marble);
+        Require(drop.Amount == 1, "Marble drop count changed.");
+        var ground = drop.GetComponentInChildren<MeshFilter>();
+        var carried = visuals[0].GetComponentInChildren<MeshFilter>();
+        var groundSize = Vector3.Scale(ground.sharedMesh.bounds.size, ground.transform.lossyScale);
+        var carriedSize = Vector3.Scale(carried.sharedMesh.bounds.size, carried.transform.lossyScale);
+        Require(Vector3.Distance(groundSize, carriedSize) < 0.001f, $"Marble size mismatch: {groundSize} vs {carriedSize}");
+        drop.transform.position = position + Vector3.up * 0.25f;
+        drop.RestorePickupState(1, true);
+        Physics.SyncTransforms();
+        Object.FindFirstObjectByType<ResourcePickup>().SendMessage("Update");
+        Require(drop.gameObject.activeSelf && drop.IsCollectible, "An overweight marble was collected.");
+        drop.Collect();
     }
 
     private static void VerifyRestoredPickup(GameCompletionSystem run, Vector3 playerPosition)

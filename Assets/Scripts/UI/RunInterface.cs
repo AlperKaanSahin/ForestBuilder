@@ -82,9 +82,9 @@ public sealed class RunInterface : MonoBehaviour
         if (upgrading)
             FitUpgradePanel(recoveryVisible ? 394f : 238f);
 
-        if (shownCarry != inventory.TotalAmount || shownCapacity != inventory.MaxCapacity)
+        if (shownCarry != inventory.UsedCapacity || shownCapacity != inventory.MaxCapacity)
         {
-            shownCarry = inventory.TotalAmount;
+            shownCarry = inventory.UsedCapacity;
             shownCapacity = inventory.MaxCapacity;
             carryValue.text = $"{shownCarry} / {shownCapacity}";
         }
