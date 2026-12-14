@@ -13,7 +13,6 @@ public class ResourceDefinition : ScriptableObject
     [Header("Economy")]
     [SerializeField, Min(1)] private int baseSellValue = 1;
     [SerializeField, HideInInspector] private int legacySellValue;
-    [SerializeField, Min(0)] private int unlockCost;
 
     [System.Serializable]
     public struct Harvest
@@ -33,7 +32,6 @@ public class ResourceDefinition : ScriptableObject
     [Tooltip("Trees and mineral spawners only. Zero health uses Standard.")]
     [SerializeField] private Harvest large;
 
-    public int UnlockCost => unlockCost;
     public Harvest Standard => standard;
     public Harvest ForScale(float scale, float largeThreshold)
     {

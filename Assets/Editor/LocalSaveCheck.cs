@@ -156,6 +156,10 @@ public static class LocalSaveCheck
                     var desert = AssetDatabase.LoadAssetAtPath<BiomeDefinition>("Assets/ScriptableObjects/Biomes/DesertBiome.asset");
                     Require(PlayerProfile.TryRewardCompletion(directory, "fixture") &&
                         PlayerProfile.LoadOrCreate(directory).TryUnlock(directory, desert), "Profile change failed.");
+                    // Older runs included a paid resource list. Ignore it without changing the biome pool.
+                    string savedJson = File.ReadAllText(SavePath);
+                    Require(!savedJson.Contains("\"unlocks\""), "New runs still store resource locks.");
+                    File.WriteAllText(SavePath, savedJson.Insert(1, "\"unlocks\":[\"wood\",\"stone\"],"));
                     continueButton.onClick.Invoke();
                     phase++;
                     break;

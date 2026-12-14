@@ -7,14 +7,13 @@ public class GameCompletionSystem : MonoBehaviour
     [SerializeField] private RegionManager regionManager;
     [SerializeField] private PlayerCurrency playerCurrency;
     [SerializeField] private ExpansionSystem expansion;
-    [SerializeField] private ResourceUnlockSystem resourceUnlocks;
     [SerializeField] private PlayerInventory inventory;
 
     [Header("Victory Requirements")]
     [SerializeField, Min(1)] private int requiredRegions = 10;
     [SerializeField, Min(0)] private int requiredCoins = 500;
 
-    public const int ScoreRulesVersion = 3;
+    public const int ScoreRulesVersion = 4;
     private double elapsedSeconds;
     private float previousTimeScale;
     private bool applicationPaused;
@@ -84,7 +83,7 @@ public class GameCompletionSystem : MonoBehaviour
 
             foreach (ResourceNode node in region.GeneratedNodes)
             {
-                if (node != null && node.RemainingHealth > 0 && resourceUnlocks.IsUnlocked(node.Resource))
+                if (node != null && node.RemainingHealth > 0)
                     return false;
             }
         }

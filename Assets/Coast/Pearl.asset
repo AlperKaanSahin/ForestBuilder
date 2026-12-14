@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: pearl
   baseSellValue: 28
   legacySellValue: 11
-  unlockCost: 85
   standard: {health: 5, minDrops: 1, maxDrops: 1}
   carryInRows: 1
   stackVisualPrefab: {fileID: 7917339823309634809, guid: eea97c037f1bf3247bdde6a10a0dd6b7, type: 3}

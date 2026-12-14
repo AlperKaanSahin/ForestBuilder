@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: clay
   baseSellValue: 4
   legacySellValue: 4
-  unlockCost: 35
   standard: {health: 3, minDrops: 2, maxDrops: 4}
   carryInRows: 1
   stackVisualPrefab: {fileID: 3505113793463860587, guid: 23970bd98b99c1f479438ced6f22a355, type: 3}

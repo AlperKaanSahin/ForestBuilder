@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: rubber
   baseSellValue: 11
   legacySellValue: 3
-  unlockCost: 35
   standard: {health: 7, minDrops: 2, maxDrops: 3}
   stackVisualPrefab: {fileID: 677936629078316232, guid: 85594f0f1579c8a4d8ae00c445f15e5a, type: 3}
   groundPiecePrefab: {fileID: 4696821061067010834, guid: 4da858757c5490d4881c0d2d52102409, type: 3}

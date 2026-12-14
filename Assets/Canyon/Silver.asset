@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: silver
   baseSellValue: 12
   legacySellValue: 6
-  unlockCost: 60
   standard: {health: 9, minDrops: 3, maxDrops: 4}
   small: {health: 7, minDrops: 2, maxDrops: 3}
   large: {health: 12, minDrops: 4, maxDrops: 5}

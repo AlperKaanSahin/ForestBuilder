@@ -102,18 +102,8 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
 
         RectTransform progressionRow = CreateRow("ProgressionRow");
 
-        CreateButton(progressionRow, "UNLOCK STONE", 235,
-            developerPanel.UnlockStone);
-
-        CreateButton(progressionRow, "+5 REROLLS", 235,
+        CreateButton(progressionRow, "+5 REROLLS", 300,
             developerPanel.AddRerolls);
-
-        // Unlock every resource for testing
-        RectTransform unlockRow = CreateRow("UnlockResourcesRow");
-
-        CreateButton(unlockRow, "UNLOCK ALL RESOURCES", 300,
-            developerPanel.UnlockAllResources);
-
 
         // Testing
         CreateSectionTitle("TESTING");
@@ -202,7 +192,7 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
         if (panelRoot == null || !panelRoot.gameObject.activeInHierarchy)
             return;
         Rect area = ((RectTransform)panelRoot.parent).rect;
-        float fit = Mathf.Min(1f, Mathf.Min(area.width / 730f, area.height / 1320f));
+        float fit = Mathf.Min(1f, Mathf.Min(area.width / 730f, area.height / 1220f));
         panelRoot.localScale = Vector3.one * fit;
     }
 
@@ -212,7 +202,7 @@ public class DeveloperPanelUIBuilder : MonoBehaviour
         panelRoot.anchorMax = new Vector2(0.5f, 0.5f);
         panelRoot.pivot = new Vector2(0.5f, 0.5f);
         panelRoot.anchoredPosition = Vector2.zero;
-        panelRoot.sizeDelta = new Vector2(700, 1290);
+        panelRoot.sizeDelta = new Vector2(700, 1190);
         panelRoot.localScale = Vector3.one;
 
         Image background = panelRoot.GetComponent<Image>();

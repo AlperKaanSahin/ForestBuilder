@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: crystal
   baseSellValue: 22
   legacySellValue: 13
-  unlockCost: 100
   standard: {health: 16, minDrops: 2, maxDrops: 4}
   small: {health: 12, minDrops: 1, maxDrops: 2}
   large: {health: 20, minDrops: 4, maxDrops: 5}

@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: obsidian
   baseSellValue: 16
   legacySellValue: 8
-  unlockCost: 65
   standard: {health: 18, minDrops: 4, maxDrops: 6}
   small: {health: 14, minDrops: 3, maxDrops: 4}
   large: {health: 22, minDrops: 6, maxDrops: 8}

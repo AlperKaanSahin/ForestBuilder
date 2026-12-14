@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: pumpkin
   baseSellValue: 7
   legacySellValue: 6
-  unlockCost: 45
   standard: {health: 3, minDrops: 1, maxDrops: 2}
   small: {health: 2, minDrops: 1, maxDrops: 1}
   large: {health: 4, minDrops: 2, maxDrops: 3}

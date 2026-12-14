@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: ancient_marble
   baseSellValue: 40
   legacySellValue: 16
-  unlockCost: 100
   standard: {health: 14, minDrops: 1, maxDrops: 1}
   small: {health: 10, minDrops: 1, maxDrops: 1}
   large: {health: 18, minDrops: 1, maxDrops: 1}

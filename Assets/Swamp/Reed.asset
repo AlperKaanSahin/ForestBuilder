@@ -16,7 +16,6 @@ MonoBehaviour:
   saveId: reed
   baseSellValue: 2
   legacySellValue: 3
-  unlockCost: 35
   standard: {health: 2, minDrops: 4, maxDrops: 6}
   stackVisualPrefab: {fileID: 2612235668155758977, guid: eb39c28bc028bd142b6cb5516074a54b, type: 3}
   groundPiecePrefab: {fileID: 7785899088198111040, guid: b00e0855dc1d34d41b0c083dff956b5d, type: 3}
