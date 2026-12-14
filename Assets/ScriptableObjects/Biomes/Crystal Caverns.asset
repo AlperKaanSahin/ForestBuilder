@@ -22,7 +22,9 @@ MonoBehaviour:
     maxCount: 3
   - prefab: {fileID: 5086671262748485652, guid: 34278b531c315b94c95347e9f2109f56, type: 3}
     minCount: 1
-    maxCount: 3
+    maxCount: 2
+    legacyMinCount: 1
+    legacyMaxCount: 3
   minimapColor: {r: 0.68, g: 0.47, b: 0.88, a: 1}
   groundMaterial: {fileID: 2100000, guid: 1bba4438dff26d14ab912aa880a9eb7e, type: 2}
   decorations:

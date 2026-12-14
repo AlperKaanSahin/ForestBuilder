@@ -15,8 +15,10 @@ MonoBehaviour:
   displayName: Tropical Jungle
   clusterDefinitions:
   - prefab: {fileID: 2118343865286014067, guid: 95e69d7469bc1324c8180fc582e506ed, type: 3}
-    minCount: 11
-    maxCount: 13
+    minCount: 5
+    maxCount: 7
+    legacyMinCount: 11
+    legacyMaxCount: 13
   minimapColor: {r: 0.08235294, g: 0.5254902, b: 0.34901962, a: 1}
   groundMaterial: {fileID: 2100000, guid: e8146ac11e4e6b0419dea6171cd82e26, type: 2}
   decorations:

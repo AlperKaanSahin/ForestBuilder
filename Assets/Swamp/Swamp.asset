@@ -15,11 +15,15 @@ MonoBehaviour:
   displayName: Swamp
   clusterDefinitions:
   - prefab: {fileID: 3774998526317602676, guid: 5f01cbad42f2e0348a21501bb386253e, type: 3}
-    minCount: 5
-    maxCount: 6
+    minCount: 3
+    maxCount: 4
+    legacyMinCount: 5
+    legacyMaxCount: 6
   - prefab: {fileID: 792751245492758165, guid: 65748a3efd19a914e81213f7aeb0a9b0, type: 3}
-    minCount: 6
-    maxCount: 8
+    minCount: 4
+    maxCount: 5
+    legacyMinCount: 6
+    legacyMaxCount: 8
   minimapColor: {r: 0.26666668, g: 0.47058824, b: 0.37254903, a: 1}
   groundMaterial: {fileID: 2100000, guid: 732290c291c40104fa2bc35161139bf8, type: 2}
   decorations:

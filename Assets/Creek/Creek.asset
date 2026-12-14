@@ -15,8 +15,10 @@ MonoBehaviour:
   displayName: Creek
   clusterDefinitions:
   - prefab: {fileID: 4117777231357868793, guid: ff793bd5a6bbbe548afdb71bca00169f, type: 3}
-    minCount: 1
-    maxCount: 1
+    minCount: 3
+    maxCount: 4
+    legacyMinCount: 1
+    legacyMaxCount: 1
   minimapColor: {r: 0.20, g: 0.62, b: 0.85, a: 1}
   groundMaterial: {fileID: 2100000, guid: 1895c4dcb9190e2429fc08659fb3bc6d, type: 2}
   decorations: []

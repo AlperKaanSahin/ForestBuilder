@@ -15,8 +15,10 @@ MonoBehaviour:
   displayName: Forest
   clusterDefinitions:
   - prefab: {fileID: 729669830499964064, guid: 2d8c3a69ed19ab44c9403b7cdf108d93, type: 3}
-    minCount: 3
-    maxCount: 5
+    minCount: 4
+    maxCount: 6
+    legacyMinCount: 3
+    legacyMaxCount: 5
   - prefab: {fileID: 5086671262748485652, guid: eb8e516906e7fac469dab8f2d10fbd18, type: 3}
     minCount: 1
     maxCount: 2

@@ -15,8 +15,10 @@ MonoBehaviour:
   displayName: Bamboo Forest
   clusterDefinitions:
   - prefab: {fileID: 4090712273133351509, guid: b60d03064e7a7084b8eeda83c65bdad0, type: 3}
-    minCount: 11
-    maxCount: 13
+    minCount: 5
+    maxCount: 6
+    legacyMinCount: 11
+    legacyMaxCount: 13
   minimapColor: {r: 0.69803923, g: 0.7764706, b: 0.2784314, a: 1}
   groundMaterial: {fileID: 2100000, guid: 97859e98b50bd4c40b987ad4f610f27a, type: 2}
   decorations:

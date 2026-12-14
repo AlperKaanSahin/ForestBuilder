@@ -4,7 +4,7 @@ using UnityEngine;
 
 public static class RunSeed
 {
-    public const int LatestGenerationVersion = 11;
+    public const int LatestGenerationVersion = 12;
     public static bool UsesResourceEconomy => GenerationVersion >= 10;
     public static int GenerationVersion { get; private set; } = LatestGenerationVersion;
     // Bit positions are the append-only order in DefaultRegionGenerationSettings.
