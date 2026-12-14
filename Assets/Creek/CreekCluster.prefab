@@ -2993,6 +2993,7 @@ GameObject:
   - component: {fileID: 3476458243324596484}
   - component: {fileID: 3565774544082014873}
   - component: {fileID: 9203464191949759593}
+  - component: {fileID: 8349524582515850333}
   m_Layer: 0
   m_Name: Shallow edges
   m_TagString: Untagged
@@ -3072,6 +3073,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8349524582515850333
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7874040604641287766}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 2dbf61e012472ed4e8b08e34836ff32d, type: 2}
 --- !u!1 &8715934485761743585
 GameObject:
   m_ObjectHideFlags: 0
